@@ -169,10 +169,12 @@
   background: #F8F9FD;
   border: 1px solid rgba(109, 44, 249, 0.15);
   border-radius: 8px;
-  padding: 14px 16px;
+  padding: 10px 14px;
+  max-width: 280px;
+  margin-left: auto;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
 }
 
 .line-items-summary-row {
@@ -184,12 +186,12 @@
 }
 
 .line-items-summary-total {
-  font-size: 1rem;
-  font-weight: 800;
+  font-size: 0.875rem;
+  font-weight: 700;
   color: #0F071D;
   border-top: 1px solid rgba(109, 44, 249, 0.15);
-  padding-top: 8px;
-  margin-top: 4px;
+  padding-top: 6px;
+  margin-top: 2px;
 }
 
 /* Printable Invoice Modal Styles */
@@ -356,4 +358,184 @@
 @media (max-width: 480px) {
   .admin-invoices-stat-grid { grid-template-columns: 1fr 1fr; }
   .invoice-stat-icon-wrapper{ width: 28px; height: 28px; }
+}
+
+/* ==========================================================================
+   AdminInvoicesPage Extracted Styles
+   ========================================================================== */
+
+.admininv-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.admininv-page-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.admininv-count-pill {
+  font-size: 0.6875rem;
+  background: rgba(109, 44, 249, 0.1);
+  color: #6D2CF9;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.admininv-page-subtitle {
+  color: var(--text-muted);
+  font-size: 0.6875rem;
+  margin-top: 2px;
+  margin-bottom: 0;
+}
+
+.admininv-stat-val {
+  font-size: 0.9375rem;
+  font-weight: 800;
+}
+
+.admininv-stat-val-dark { color: #0F071D; }
+.admininv-stat-val-mint { color: #047857; }
+.admininv-stat-val-amber { color: #B45309; }
+.admininv-stat-val-red { color: #B91C1C; }
+
+.admininv-stat-label {
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.admininv-search-wrap {
+  position: relative;
+}
+
+.admininv-search-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+}
+
+.admininv-search-input,
+.form-input.admininv-search-input {
+  width: 175px;
+  font-size: 0.75rem;
+  padding: 5px 8px 5px 28px;
+  height: 32px;
+  box-sizing: border-box;
+}
+
+.admininv-filter-select,
+.form-select.admininv-filter-select {
+  font-size: 0.75rem;
+  padding: 5px 26px 5px 8px;
+  height: 32px;
+  box-sizing: border-box;
+}
+
+.admininv-filter-company,
+.form-select.admininv-filter-company { width: 165px; }
+.admininv-filter-status,
+.form-select.admininv-filter-status { width: 125px; }
+
+@media (max-width: 640px) {
+  .admininv-search-wrap,
+  .form-input.admininv-search-input,
+  .form-select.admininv-filter-company,
+  .form-select.admininv-filter-status {
+    width: 100%;
+  }
+}
+
+.admininv-new-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.admininv-col-index { width: 40px; }
+.admininv-col-num { width: 160px; }
+.admininv-col-company { width: 140px; }
+.admininv-col-amount { width: 120px; }
+.admininv-col-date { width: 120px; }
+.admininv-col-due { width: 120px; }
+.admininv-col-status { width: 130px; }
+.admininv-col-actions {
+  text-align: right;
+  width: 100px;
+}
+
+.admininv-table-empty {
+  text-align: center;
+  padding: 40px;
+  color: var(--text-muted);
+}
+
+.admininv-loading-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.admininv-cell-index {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.admininv-clickable {
+  cursor: pointer;
+}
+
+.admininv-company-name {
+  font-size: 0.75rem;
+  color: var(--text-main);
+}
+
+.admininv-date-cell {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.admininv-due-cell {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.admininv-due-overdue {
+  color: #EF4444;
+  font-weight: 700;
+}
+
+.admininv-cell-right {
+  text-align: right;
+}
+
+.admininv-actions-group {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.admininv-action-btn {
+  padding: 5px 7px;
+}
+
+.admininv-action-btn-danger {
+  color: #EF4444;
+}
+
+.admininv-action-icon-purple {
+  color: #6D2CF9;
 }

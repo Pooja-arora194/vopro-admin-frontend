@@ -1,0 +1,396 @@
+/* Admin Document Modals Styles */
+
+.adm-modal-600 {
+  max-width: 600px;
+}
+
+.adm-modal-650 {
+  max-width: 650px;
+}
+
+.adm-header-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.adm-icon-purple-12 {
+  background: rgba(109, 44, 249, 0.12);
+  color: #6D2CF9;
+}
+
+.adm-icon-cyan-10 {
+  background: rgba(6, 182, 212, 0.1);
+  color: #0891B2;
+}
+
+.adm-header-title-sm {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.adm-header-title-sm-700 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.adm-header-subtitle {
+  margin: 2px 0 0;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.adm-error-banner {
+  background: var(--danger-light);
+  color: var(--danger);
+  margin-bottom: 14px;
+}
+
+.adm-mb-12 {
+  margin-bottom: 12px;
+}
+
+.adm-input-error {
+  border-color: #EF4444;
+}
+
+.adm-field-error {
+  color: #EF4444;
+  font-size: 0.75rem;
+  margin-top: 4px;
+  display: block;
+}
+
+.adm-body-scroll-75 {
+  max-height: 75vh;
+  overflow-y: auto;
+}
+
+.adm-body-scroll-65 {
+  max-height: 65vh;
+  overflow-y: auto;
+}
+
+.adm-dropzone-active {
+  background: rgba(109, 44, 249, 0.04);
+  border-color: #6D2CF9;
+}
+
+.adm-dropzone-error {
+  border-color: #EF4444;
+}
+
+.adm-file-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.adm-shrink-0 {
+  flex-shrink: 0;
+}
+
+.adm-file-name-truncate {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-main);
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.adm-file-size-purple {
+  font-size: 0.6875rem;
+  color: #6D2CF9;
+  flex-shrink: 0;
+}
+
+.adm-file-size-muted {
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.adm-file-replace-label {
+  font-size: 0.6875rem;
+  color: #6D2CF9;
+  flex-shrink: 0;
+  font-weight: 600;
+}
+
+.adm-file-clear-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #EF4444;
+  display: flex;
+  padding: 0;
+}
+
+.adm-hidden-input {
+  display: none;
+}
+
+/* Upload Modal Dropzone internals */
+.adm-upload-file-icon {
+  margin: 0 auto 8px;
+}
+
+.adm-upload-file-name {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.adm-upload-file-meta {
+  font-size: 0.75rem;
+  color: #6D2CF9;
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+.adm-upload-remove-btn {
+  margin-top: 10px;
+  background: #FEE2E2;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #EF4444;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.adm-upload-placeholder-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.adm-upload-placeholder-text {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* CompanyDocumentsModal */
+.adm-loading-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 40px;
+  color: var(--text-muted);
+}
+
+.adm-empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-muted);
+}
+
+.adm-empty-icon {
+  opacity: 0.3;
+  margin-bottom: 8px;
+}
+
+.adm-empty-title {
+  font-weight: 600;
+  font-size: 0.875rem;
+  margin-bottom: 12px;
+}
+
+.adm-docs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.adm-doc-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #FAFBFF;
+  border: 1px solid rgba(109, 44, 249, 0.1);
+  border-radius: 10px;
+}
+
+.adm-doc-icon-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: rgba(6, 182, 212, 0.08);
+  color: #0891B2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.adm-doc-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.adm-doc-title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 3px;
+}
+
+.adm-doc-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.adm-cat-badge {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 4px;
+}
+
+.adm-cat-agreement {
+  background: rgba(109, 44, 249, 0.08);
+  color: #6D2CF9;
+}
+
+.adm-cat-sla {
+  background: rgba(6, 182, 212, 0.08);
+  color: #0891B2;
+}
+
+.adm-cat-amendment {
+  background: rgba(255, 102, 51, 0.08);
+  color: #EA580C;
+}
+
+.adm-cat-compliance {
+  background: rgba(16, 185, 129, 0.08);
+  color: #059669;
+}
+
+.adm-cat-supporting {
+  background: rgba(100, 116, 139, 0.08);
+  color: #475569;
+}
+
+.adm-cat-other {
+  background: #F1F5F9;
+  color: #64748B;
+}
+
+.adm-doc-version {
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+}
+
+.adm-doc-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+}
+
+.adm-doc-view-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: rgba(109, 44, 249, 0.07);
+  color: #6D2CF9;
+  border: 1px solid rgba(109, 44, 249, 0.15);
+  cursor: pointer;
+}
+
+/* DocumentModal */
+.adm-docmodal-title {
+  font-size: 1.0625rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.adm-docmodal-subrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.adm-docmodal-version {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.adm-meta-label {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.adm-meta-value {
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: var(--text-main);
+  margin-top: 2px;
+}
+
+.adm-visibility-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  margin-top: 2px;
+}
+
+.adm-vis-published {
+  color: var(--success);
+}
+
+.adm-vis-internal {
+  color: var(--text-muted);
+}
+
+.adm-desc-section {
+  margin-bottom: 20px;
+}
+
+.adm-desc-heading {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.adm-desc-body {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.adm-certified-text {
+  font-size: 0.75rem;
+  color: #065F46;
+}
+
+.adm-mr-auto {
+  margin-right: auto;
+}

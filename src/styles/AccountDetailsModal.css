@@ -298,3 +298,205 @@
     }
   }
 }
+
+/* ==========================================================================
+   Shared Modal Helpers for AdminAccountDetailsModal & AdminAccountEditModal
+   ========================================================================== */
+
+.accd-modal-680 {
+  max-width: 680px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.accd-modal-720 {
+  max-width: 720px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.accd-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.accd-header-icon-purple {
+  background: rgba(109, 44, 249, 0.1);
+  color: #6D2CF9;
+}
+
+.accd-header-title {
+  font-size: 0.9375rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.accd-header-sub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.accd-modal-body {
+  overflow-y: auto;
+  padding: 20px;
+  flex: 1;
+}
+
+.accd-fetching {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 40px;
+  color: var(--text-muted);
+}
+
+.accd-no-mb {
+  margin-bottom: 0;
+}
+
+.accd-mb-10 {
+  margin-bottom: 10px;
+}
+
+.accd-mb-12 {
+  margin-bottom: 12px;
+}
+
+.accd-mb-14 {
+  margin-bottom: 14px;
+}
+
+.accd-mb-16 {
+  margin-bottom: 16px;
+}
+
+.accd-contact-form-box {
+  background: #F8FAFF;
+  border: 1px solid #E8EDFF;
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 16px;
+}
+
+.accd-contact-form-box.accd-mb-14 {
+  margin-bottom: 14px;
+}
+
+.accd-contact-form-title {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 10px;
+}
+
+.accd-grid-3col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.accd-col-span-2 {
+  grid-column: span 2;
+}
+
+.accd-section-divider {
+  padding-top: 16px;
+  border-top: 1px solid #F1F5F9;
+}
+
+.accd-section-divider-mb {
+  margin-bottom: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #F1F5F9;
+}
+
+.accd-contacts-title-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.accd-input-error {
+  border-color: #EF4444;
+}
+
+.accd-input-error-ring {
+  border-color: #EF4444;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.15);
+}
+
+.accd-field-error {
+  color: #EF4444;
+  font-size: 0.72rem;
+  margin-top: 4px;
+}
+
+.accd-pw-wrap {
+  position: relative;
+}
+
+.accd-pw-input {
+  padding-right: 34px;
+}
+
+.accd-pw-toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #64748B;
+  display: flex;
+  align-items: center;
+  padding: 2px;
+}
+
+.accd-actions-row {
+  display: flex;
+  gap: 8px;
+}
+
+.accd-contact-jobtitle {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #6D2CF9;
+  margin-left: 8px;
+}
+
+.accd-contact-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.accd-btn-edit-contact {
+  padding: 4px 7px;
+}
+
+.accd-icon-purple {
+  color: #6D2CF9;
+}
+
+@media (max-width: 720px) {
+  .accd-grid-3col {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .accd-col-span-2 {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 480px) {
+  .accd-grid-3col {
+    grid-template-columns: 1fr;
+  }
+  .accd-col-span-2 {
+    grid-column: span 1;
+  }
+}

@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import api from '../services/api';
-import Toast from '../components/Toast';
+import toast from 'react-hot-toast';
+import DeleteConfirmModal from '../components/DeleteConfirmModal';
 import {
   Building2,
   ArrowLeft,
@@ -30,6 +31,9 @@ import {
   Edit2,
   ChevronDown,
   ChevronUp,
+  ChevronRight,
+  ChevronsDown,
+  ChevronsUp,
   ShieldCheck,
   AlertTriangle,
   FileText,
@@ -69,17 +73,35 @@ const AdminCompanyDetailsPage = () => {
   const [showNoteModal, setShowNoteModal] = useState(false);
   const [editingNote, setEditingNote] = useState(null);
   const [expandedAmendments, setExpandedAmendments] = useState({});
+  const [expandedNotes, setExpandedNotes] = useState({});
+
+  const sortedCompanyNotes = [...companyNotes].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+  const allCompanyNotesExpanded = sortedCompanyNotes.length > 0 && sortedCompanyNotes.every(n => !!expandedNotes[n._id]);
+  const toggleNote = (noteId) => setExpandedNotes(prev => ({ ...prev, [noteId]: !prev[noteId] }));
+  const toggleAllNotes = () => {
+    if (allCompanyNotesExpanded) {
+      setExpandedNotes({});
+    } else {
+      const next = {};
+      sortedCompanyNotes.forEach(n => { next[n._id] = true; });
+      setExpandedNotes(next);
+    }
+  };
 
   // Documents State
   const [companyDocs, setCompanyDocs] = useState([]);
   const [docsLoading, setDocsLoading] = useState(false);
   const [showUploadModal, setShowUploadModal] = useState(false);
-  const [noteFeedback, setNoteFeedback] = useState(null);
 
   // Modals
   const [showEditModal, setShowEditModal] = useState(false);
   const [showCustomerEditModal, setShowCustomerEditModal] = useState(false);
   const [showDetailsModal, setShowDetailsModal] = useState(false);
+  const [editingContactTarget, setEditingContactTarget] = useState(null);
+  const [showBillingModal, setShowBillingModal] = useState(false);
+  const [billingForm, setBillingForm] = useState({ monthlyAmount: '', billingDate: '', dueDate: '', creditPeriod: '' });
+  const [billingSaving, setBillingSaving] = useState(false);
+  const [companySectionExpanded, setCompanySectionExpanded] = useState(false);
 
   // Add Contact Form State
   const [showAddContact, setShowAddContact] = useState(false);
@@ -96,6 +118,7 @@ const AdminCompanyDetailsPage = () => {
   });
   const [contactSubmitting, setContactSubmitting] = useState(false);
   const [contactError, setContactError] = useState(null);
+  const [contactToDelete, setContactToDelete] = useState(null);
 
   const fetchActivities = async () => {
     if (!id) return;
@@ -182,7 +205,7 @@ const AdminCompanyDetailsPage = () => {
         window.open(doc.fileUrl, '_blank');
       }
     } catch (e) {
-      alert('Could not open document: ' + (e.response?.data?.message || e.message));
+      toast.error('Could not open document: ' + (e.response?.data?.message || e.message));
     }
   };
 
@@ -307,13 +330,13 @@ const AdminCompanyDetailsPage = () => {
     try {
       const res = await api.delete(`/internal-notes/${noteId}`);
       if (res.data.success) {
-        setNoteFeedback(`Note "${noteTitle}" deleted permanently.`);
+        toast.success(`Note "${noteTitle}" deleted permanently.`);
 
         fetchCompanyNotes();
         fetchActivities();
       }
     } catch (err) {
-      alert(err.response?.data?.message || 'Failed to delete note.');
+      toast.error(err.response?.data?.message || 'Failed to delete note.');
     }
   };
 
@@ -322,6 +345,40 @@ const AdminCompanyDetailsPage = () => {
       ...prev,
       [noteId]: !prev[noteId]
     }));
+  };
+
+  const openBillingModal = () => {
+    setBillingForm({
+      monthlyAmount: company?.billingSummary?.monthlyAmount ?? '',
+      billingDate: company?.billingSummary?.billingDate || '',
+      dueDate: company?.billingSummary?.dueDate || '',
+      creditPeriod: company?.billingSummary?.creditPeriod || '',
+    });
+    setShowBillingModal(true);
+  };
+
+  const handleSaveBillingSummary = async (e) => {
+    e.preventDefault();
+    setBillingSaving(true);
+    try {
+      const res = await api.put(`/admin/companies/${company._id}`, {
+        monthlyAmount: Number(billingForm.monthlyAmount) || 0,
+        billingDate: billingForm.billingDate,
+        dueDate: billingForm.dueDate,
+        creditPeriod: billingForm.creditPeriod,
+      });
+      if (res.data.success) {
+        if (res.data.company) setCompany(res.data.company);
+        setShowBillingModal(false);
+        toast.success('Billing summary updated successfully.');
+        fetchCompanyDetails();
+        fetchActivities();
+      }
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to update billing summary.');
+    } finally {
+      setBillingSaving(false);
+    }
   };
 
   const handleAddContactSubmit = async (e) => {
@@ -351,6 +408,21 @@ const AdminCompanyDetailsPage = () => {
       setContactError(err.response?.data?.message || 'Failed to add contact.');
     } finally {
       setContactSubmitting(false);
+    }
+  };
+
+  const handleDeleteAssignedContact = async () => {
+    if (!contactToDelete?._id || !company?._id) return;
+    try {
+      await api.delete(`/companies/${company._id}/contacts/${contactToDelete._id}`);
+      setContacts(prev => prev.filter(c => String(c._id) !== String(contactToDelete._id)));
+      toast.success(`Contact "${contactToDelete.name}" deleted.`);
+      setContactToDelete(null);
+      fetchCompanyDetails();
+      fetchActivities();
+    } catch (err) {
+      setContactToDelete(null);
+      toast.error(err.response?.data?.message || 'Failed to delete contact.');
     }
   };
 
@@ -390,149 +462,218 @@ const AdminCompanyDetailsPage = () => {
           <span>Customer Accounts</span>
         </button>
         <span className="acd-breadcrumb-sep">›</span>
-        <span className="acd-breadcrumb-current capitalize-first">{contacts.find(c => c.isPrimaryContact)?.name || company?.companyName || '—'}</span>
+        <span className="acd-breadcrumb-current capitalize-first">{company?.companyName || contacts.find(c => c.isPrimaryContact)?.name || '—'}</span>
       </div>
-
-      {/* Toast */}
-      <Toast message={noteFeedback} type={noteFeedback?.includes('delet') ? 'delete' : 'success'} onClose={() => setNoteFeedback(null)} />
 
       {/* New Profile Layout */}
-      <div className="acd-layout">
-
-        {/* Left sidebar */}
-        <div className="acd-sidebar">
-          <div className="acd-avatar-box">
-            <div className="acd-avatar-circle">
-              <Building2 size={40} color="#6D2CF9" />
-            </div>
-            <div className="acd-sidebar-name">
-              {contacts.find(c => c.isPrimaryContact)?.name || company?.companyName || '—'}
-            </div>
-            {company?.address?.city && (
-              <div className="acd-sidebar-meta">
-                <MapPin size={12} />{company.address.city}{company.address.country ? `, ${company.address.country}` : ''}
-              </div>
-            )}
-            {contacts.find(c => c.isPrimaryContact)?.email && (
-              <div className="acd-sidebar-meta">
-                <Mail size={12} />{contacts.find(c => c.isPrimaryContact).email}
-              </div>
-            )}
-            {contacts.find(c => c.isPrimaryContact)?.phone && (
-              <div className="acd-sidebar-meta">
-                <Phone size={12} />{contacts.find(c => c.isPrimaryContact).phone}
-              </div>
-            )}
-            <span className={`acd-status-badge ${company?.accountStatus === 'Active' ? 'acd-status-active' : 'acd-status-inactive'}`}>
-              {company?.accountStatus}
-            </span>
-            {/* <button className="btn btn-secondary btn-sm" style={{ marginTop: '8px', width: '100%', justifyContent: 'center' }} onClick={() => setShowCustomerEditModal(true)}>
-              <Edit3 size={13} /><span>Edit Details</span>
-            </button> */}
-            <button className="btn btn-primary btn-sm" style={{ width: '100%', justifyContent: 'center' }} onClick={() => setShowCustomerEditModal(true)}>
-              <PlusCircle size={13} /><span>Edit Details</span>
-            </button>
+      {/* Company Details Card (Table + Collapsible Billing Summary & Assigned Contacts) */}
+      <div className="acd-card acd-company-card">
+        <div className="acd-card-header acd-card-header-compact">
+          <div className="acd-card-title">
+            <GradientIcon icon={Building2} size={16} />
+            <span>Company Details</span>
           </div>
+          <span className={`acd-status-badge ${company?.accountStatus === 'Active' ? 'acd-status-active' : 'acd-status-inactive'}`}>
+            {company?.accountStatus}
+          </span>
         </div>
 
-        {/* RIGHT CONTENT — Cards Grid */}
-        <div className="acd-content">
-
-          {/* Row 1: Company Details + Billing Contact */}
-          <div className="acd-cards-row">
-
-            {/* Company Details */}
-            <div className="acd-card">
-              <div className="acd-card-header">
-                <div className="acd-card-title">
-                  <GradientIcon icon={Building2} size={16} />
-                  <span>Company Information</span>
-                </div>
-                <button className="acd-edit-btn" onClick={() => setShowEditModal(prev => (!prev ? true : prev))}>
-                  <Edit3 size={13} />
-                </button>
-              </div>
-              <div className="acd-fields">
-                <div className="acd-row"><span className="acd-label">Company Name</span><span className="acd-val">{company?.companyName || '—'}</span></div>
-                <div className="acd-row"><span className="acd-label">Industry / Sector</span><span className="acd-val">{company?.industry || '—'}</span></div>
-                <div className="acd-row"><span className="acd-label">Company Registration No.</span><span className="acd-val acd-mono">{company?.registrationNumber || <span className="cd-empty">Not registered</span>}</span></div>
-                <div className="acd-row"><span className="acd-label">VAT Number</span><span className="acd-val acd-mono">{company?.vatNumber || <span className="cd-empty">Not registered</span>}</span></div>
-                <div className="acd-row"><span className="acd-label">Website</span><span className="acd-val">
+        <div className="table-responsive acd-table-wrap">
+          <table className="vopro-table-compact acd-table">
+            <thead>
+              <tr>
+                <th className="acd-th-company">Company Name</th>
+                <th>Main Email</th>
+                <th>Company Address</th>
+                <th>Telephone</th>
+                <th>Website</th>
+                <th>GSTIN</th>
+                <th className="acd-th-actions">More</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                className="acd-row-clickable"
+                onClick={() => setCompanySectionExpanded(prev => !prev)}
+              >
+                <td className="acd-td-company">
+                  {company?.companyName || '—'}
+                </td>
+                <td className="acd-td-text acd-no-transform">
+                  {company?.mainContactEmail || <span className="cd-empty">—</span>}
+                </td>
+                <td className="acd-td-text">
+                  {[company?.address?.street, company?.address?.city, company?.address?.state, company?.address?.postalCode, company?.address?.country].filter(Boolean).join(', ') || <span className="cd-empty">—</span>}
+                </td>
+                <td className="acd-td-text">
+                  {company?.phone || <span className="cd-empty">—</span>}
+                </td>
+                <td className="acd-td-website" onClick={(e) => e.stopPropagation()}>
                   {company?.website
-                    ? <a href={company.website} target="_blank" rel="noreferrer" className="admin-website-link">{company.website}</a>
-                    : <span className="cd-empty">Not registered</span>}
-                </span></div>
-                <div className="acd-row"><span className="acd-label">Registered Address</span><span className="acd-val">
-                  {[company?.address?.street, company?.address?.city, company?.address?.postalCode, company?.address?.country].filter(Boolean).join(', ') || <span className="cd-empty">—</span>}
-                </span></div>
-              </div>
-            </div>
-
-            {/* Billing Contact */}
-            <div className="acd-card">
-              <div className="acd-card-header">
-                <div className="acd-card-title">
-                  <GradientIcon icon={CreditCard} size={16} />
-                  <span>Billing Contact</span>
-                </div>
-              </div>
-              <div className="acd-fields">
-                <div className="acd-row"><span className="acd-label">Name</span><span className="acd-val">{company?.billingContact?.name || <span className="cd-empty">Not registered</span>}</span></div>
-                <div className="acd-row"><span className="acd-label">Email</span><span className="acd-val">{company?.billingContact?.email || <span className="cd-empty">—</span>}</span></div>
-                <div className="acd-row"><span className="acd-label">Phone</span><span className="acd-val">{company?.billingContact?.phone || <span className="cd-empty">—</span>}</span></div>
-                <div className="acd-row"><span className="acd-label">Address</span><span className="acd-val">{company?.billingContact?.address || <span className="cd-empty">—</span>}</span></div>
-              </div>
-            </div>
-
-          </div>
-
-          {/* Row 2: Main Contact + Authorized Contacts */}
-          <div className="acd-cards-row">
-
-            {/* Main Contact */}
-            <div className="acd-card">
-              <div className="acd-card-header">
-                <div className="acd-card-title">
-                  <GradientIcon icon={Phone} size={16} />
-                  <span>Main Contact</span>
-                </div>
-              </div>
-              <div className="acd-fields">
-                <div className="acd-row"><span className="acd-label">Contact Number</span><span className="acd-val">{company?.phone || <span className="cd-empty">Not registered</span>}</span></div>
-                <div className="acd-row"><span className="acd-label">Email Address</span><span className="acd-val">{company?.mainContactEmail || <span className="cd-empty">Not registered</span>}</span></div>
-              </div>
-            </div>
-
-            {/* Authorized Contacts */}
-            <div className="acd-card">
-              <div className="acd-card-header">
-                <div className="acd-card-title">
-                  <GradientIcon icon={Users} size={16} />
-                  <span>Authorized Contacts ({contacts.filter(c => !c.isPrimaryContact).length})</span>
-                </div>
-              </div>
-              {contacts.filter(c => !c.isPrimaryContact).length === 0 ? (
-                <div className="cd-empty-state">No authorized contacts added yet</div>
-              ) : (
-                <div className="admin-contacts-list">
-                  {contacts.filter(c => !c.isPrimaryContact).map(c => (
-                    <div key={c._id} className="admin-contact-card">
-                      <div>
-                        <div className="admin-contact-name-row">
-                          <span className="admin-contact-name capitalize-first">{c.name}</span>
-                        </div>
-                        <div className="admin-contact-email-row capitalize-first">{c.email}{c.phone && ` • ${c.phone}`}</div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-
-          </div>
+                    ? <a href={company.website} target="_blank" rel="noreferrer" className="admin-website-link acd-no-transform">{company.website}</a>
+                    : <span className="cd-empty">—</span>}
+                </td>
+                <td className="acd-mono acd-td-mono">
+                  {company?.gstin || company?.vatNumber || <span className="cd-empty">—</span>}
+                </td>
+                <td className="acd-td-right">
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm acd-more-btn"
+                    onClick={(e) => { e.stopPropagation(); setCompanySectionExpanded(prev => !prev); }}
+                  >
+                    {companySectionExpanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-      </div>
 
+        {companySectionExpanded && (
+          <div className="acd-expanded-section">
+
+            {/* Billing Summary */}
+            <div>
+              <div className="acd-billing-grid">
+                <div className="acd-billing-stat-card acd-billing-stat-primary">
+                  <div className="acd-billing-stat-icon acd-billing-icon-purple">
+                    <CreditCard size={14} />
+                  </div>
+                  <div className="acd-billing-stat-body">
+                    <div className="acd-billing-stat-label">
+                      Billing / Month
+                    </div>
+                    <div className="acd-billing-stat-amount">
+                      £{Number(company?.billingSummary?.monthlyAmount || 0).toFixed(2)}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="acd-billing-stat-card">
+                  <div className="acd-billing-stat-icon acd-billing-icon-cyan">
+                    <Clock size={14} />
+                  </div>
+                  <div className="acd-billing-stat-body">
+                    <div className="acd-billing-stat-label">
+                      Billing Date
+                    </div>
+                    <div className="acd-billing-stat-val">
+                      {company?.billingSummary?.billingDate || <span className="cd-empty">Not set</span>}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="acd-billing-stat-card">
+                  <div className="acd-billing-stat-icon acd-billing-icon-orange">
+                    <AlertCircle size={14} />
+                  </div>
+                  <div className="acd-billing-stat-body">
+                    <div className="acd-billing-stat-label">
+                      Due Date
+                    </div>
+                    <div className="acd-billing-stat-val">
+                      {company?.billingSummary?.dueDate || <span className="cd-empty">Not set</span>}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="acd-billing-stat-card">
+                  <div className="acd-billing-stat-icon acd-billing-icon-green">
+                    <ShieldCheck size={14} />
+                  </div>
+                  <div className="acd-billing-stat-body">
+                    <div className="acd-billing-stat-label">
+                      Credit Period
+                    </div>
+                    <div className="acd-billing-stat-val">
+                      {company?.billingSummary?.creditPeriod || <span className="cd-empty">Not set</span>}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Assigned Contacts */}
+            <div className="acd-assigned-contacts-block">
+        <div className="acd-card-header acd-card-header-compact">
+          <div className="acd-card-title">
+            <GradientIcon icon={Users} size={16} />
+            <span>Assigned Contacts ({contacts.filter(c => !c.isPrimaryContact).length})</span>
+          </div>
+          <button
+            type="button"
+            className="btn btn-primary btn-sm acd-btn-inline"
+            onClick={() => { setEditingContactTarget(null); setShowDetailsModal(true); }}
+          >
+            <PlusCircle size={13} />
+            <span>Add Contact</span>
+          </button>
+        </div>
+
+        {contacts.filter(c => !c.isPrimaryContact).length === 0 ? (
+          <div className="cd-empty-state">No contacts assigned to this company yet</div>
+        ) : (
+          <div className="table-responsive acd-table-wrap">
+            <table className="vopro-table-compact acd-table">
+              <thead>
+                <tr>
+                  <th className="acd-th-index">#</th>
+                  <th>Name</th>
+                  <th>Position</th>
+                  <th>Email</th>
+                  <th>Telephone</th>
+                  <th>Mobile</th>
+                  <th className="acd-th-actions">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {contacts.filter(c => !c.isPrimaryContact).map((c, idx) => (
+                  <tr
+                    key={c._id}
+                    className="acd-row-clickable"
+                    onClick={() => { setEditingContactTarget(c); setShowDetailsModal(true); }}
+                  >
+                    <td className="acd-td-index">{idx + 1}</td>
+                    <td className="capitalize-first acd-td-name">{c.name}</td>
+                    <td>
+                      {c.jobTitle
+                        ? <span className="acd-job-badge">{c.jobTitle}</span>
+                        : <span className="cd-empty">—</span>}
+                    </td>
+                    <td className="acd-td-text">{c.email}</td>
+                    <td className="acd-td-text">{c.phone || <span className="cd-empty">—</span>}</td>
+                    <td className="acd-td-text">{c.mobile || <span className="cd-empty">—</span>}</td>
+                    <td className="acd-td-right" onClick={(e) => e.stopPropagation()}>
+                      <div className="acd-contact-actions">
+                        <button
+                          type="button"
+                          className="btn btn-secondary btn-sm acd-contact-action-btn"
+                          title="Open / Edit Contact"
+                          onClick={() => { setEditingContactTarget(c); setShowDetailsModal(true); }}
+                        >
+                          <Edit2 size={12} className="acd-icon-purple" />
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-secondary btn-sm acd-contact-action-btn acd-contact-delete-btn"
+                          title="Delete Contact"
+                          onClick={() => setContactToDelete(c)}
+                        >
+                          <Trash2 size={12} className="acd-icon-danger" />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+            </div>
+          </div>
+        )}
+      </div>
 
       {/* Internal Notes Section */}
       <div className="acd-card acd-notes-section">
@@ -544,6 +685,16 @@ const AdminCompanyDetailsPage = () => {
               <span className="acd-notes-count">{companyNotes.length}</span>
             )}
           </div>
+          {sortedCompanyNotes.length > 0 && (
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm acd-btn-inline"
+              onClick={toggleAllNotes}
+            >
+              {allCompanyNotesExpanded ? <ChevronsUp size={13} /> : <ChevronsDown size={13} />}
+              <span>{allCompanyNotesExpanded ? 'Collapse All' : 'Expand All'}</span>
+            </button>
+          )}
         </div>
 
         {notesLoading ? (
@@ -555,32 +706,40 @@ const AdminCompanyDetailsPage = () => {
           </div>
         ) : companyNotes.length === 0 ? (
           <div className="admin-notes-empty">
-            <StickyNote size={28} color="#FF6633" className="admin-notes-empty-icon" style={{ opacity: 0.5 }} />
+            <StickyNote size={28} color="#FF6633" className="admin-notes-empty-icon acd-notes-empty-icon" />
             <div className="admin-notes-empty-title">No internal notes yet</div>
             <div className="admin-notes-empty-desc">Notes added from Internal Notes page will appear here.</div>
           </div>
         ) : (
-          <div className="acd-notes-grid">
-            {companyNotes.map(note => {
+          <div className="notes-list">
+            {sortedCompanyNotes.map(note => {
               const hasAmendments = note.amendments?.length > 0;
               const isExpanded = !!expandedAmendments[note._id];
+              const isNoteExpanded = !!expandedNotes[note._id];
               const author = note.author?.name || note.authorName || 'VoPro Staff';
               return (
                 <div key={note._id} className={`note-item ${note.pinned ? 'note-item-pinned' : ''}`}>
-                  <div className="note-item-top">
-                    <div className="note-item-tags">
-                      {note.pinned && <Pin size={12} color="#FF6633" />}
-                      {note.company && (
-                        <span className="note-company-tag">
-                          <Building2 size={10} />
-                          {note.company.companyName}
-                        </span>
-                      )}
+                  <div className="note-collapse-header" onClick={() => toggleNote(note._id)}>
+                    <div className="note-collapse-left">
+                      {isNoteExpanded
+                        ? <ChevronDown size={15} color="#6D2CF9" className="acd-icon-shrink0" />
+                        : <ChevronRight size={15} color="#64748B" className="acd-icon-shrink0" />
+                      }
+                      {note.pinned && <Pin size={12} color="#FF6633" className="acd-icon-shrink0" />}
+                      <span className="note-item-title acd-note-title">{note.title}</span>
                     </div>
-                    <div className="note-item-actions">
+                    <div className="note-item-actions" onClick={(e) => e.stopPropagation()}>
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm note-action-btn"
+                        title={isNoteExpanded ? 'Collapse' : 'Expand'}
+                        onClick={() => toggleNote(note._id)}
+                      >
+                        {isNoteExpanded ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
+                      </button>
                       <button className="btn btn-secondary btn-sm note-action-btn"
                         onClick={() => handleEditNote(note)}>
-                        <Edit2 size={12} style={{ color: '#6D2CF9' }} />
+                        <Edit2 size={12} className="acd-icon-purple" />
                       </button>
                       <button className="btn btn-secondary btn-sm note-action-btn note-delete-btn"
                         onClick={() => handleDeleteNote(note._id, note.title)}>
@@ -588,40 +747,43 @@ const AdminCompanyDetailsPage = () => {
                       </button>
                     </div>
                   </div>
-                  <div className="note-item-title" style={{ marginBottom: '6px' }}>{note.title}</div>
-                  <div className="note-item-content">{note.content}</div>
-                  <div className="note-item-footer">
-                    <div className="note-item-meta">
-                      <span className="note-item-author">
-                        <User size={12} color="#6D2CF9" />
-                        <span>{author}</span>
-                      </span>
-                      <span className="note-meta-sep">·</span>
-                      <span className="note-item-time">
-                        <Clock size={11} />
-                        {new Date(note.createdAt).toLocaleString()}
-                      </span>
-                    </div>
-                    {hasAmendments && (
-                      <button className="note-amendments-btn" onClick={() => toggleAmendments(note._id)}>
-                        <History size={11} />
-                        <span>{note.amendments.length} Amendment{note.amendments.length > 1 ? 's' : ''}</span>
-                        {isExpanded ? <ChevronUp size={11} /> : <ChevronDown size={11} />}
-                      </button>
-                    )}
-                  </div>
-                  {hasAmendments && isExpanded && (
-                    <div className="note-amendments-trail">
-                      {[...note.amendments].reverse().map((am, i) => (
-                        <div key={i} className="note-amendment-item">
-                          <div className="note-amendment-header">
-                            <span className="note-amendment-by">{am.amendedByName || am.amendedBy?.name || 'VoPro Staff'}</span>
-                            <span className="note-amendment-time"><Clock size={10} />{new Date(am.amendedAt).toLocaleString()}</span>
-                          </div>
-                          {am.reason && <div className="note-amendment-reason">Reason: {am.reason}</div>}
-                          <div className="note-amendment-prev">"{am.previousContent}"</div>
+                  {isNoteExpanded && (
+                    <div className="note-item-body">
+                      <div className="note-item-content">{note.content}</div>
+                      <div className="note-item-footer">
+                        <div className="note-item-meta">
+                          <span className="note-item-author">
+                            <User size={12} color="#6D2CF9" />
+                            <span>{author}</span>
+                          </span>
+                          <span className="note-meta-sep">·</span>
+                          <span className="note-item-time">
+                            <Clock size={11} />
+                            {new Date(note.createdAt).toLocaleString()}
+                          </span>
                         </div>
-                      ))}
+                        {hasAmendments && (
+                          <button className="note-amendments-btn" onClick={() => toggleAmendments(note._id)}>
+                            <History size={11} />
+                            <span>{note.amendments.length} Amendment{note.amendments.length > 1 ? 's' : ''}</span>
+                            {isExpanded ? <ChevronUp size={11} /> : <ChevronDown size={11} />}
+                          </button>
+                        )}
+                      </div>
+                      {hasAmendments && isExpanded && (
+                        <div className="note-amendments-trail">
+                          {[...note.amendments].reverse().map((am, i) => (
+                            <div key={i} className="note-amendment-item">
+                              <div className="note-amendment-header">
+                                <span className="note-amendment-by">{am.amendedByName || am.amendedBy?.name || 'VoPro Staff'}</span>
+                                <span className="note-amendment-time"><Clock size={10} />{new Date(am.amendedAt).toLocaleString()}</span>
+                              </div>
+                              {am.reason && <div className="note-amendment-reason">Reason: {am.reason}</div>}
+                              <div className="note-amendment-prev">"{am.previousContent}"</div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>
@@ -633,13 +795,13 @@ const AdminCompanyDetailsPage = () => {
 
       {/* Documents + Activity — one row */}
       <div className="acd-cards-row">
-        <div className="acd-card" style={{ borderColor: 'rgba(6,182,212,0.2)' }}>
+        <div className="acd-card acd-docs-card">
           <div className="acd-card-header">
             <div className="acd-card-title">
               <FileText size={15} color="#0891B2" />
               <span>Documents</span>
               {companyDocs.length > 0 && (
-                <span className="acd-notes-count" style={{ background: 'rgba(6,182,212,0.1)', color: '#0891B2' }}>
+                <span className="acd-notes-count acd-count-cyan">
                   {companyDocs.length}
                 </span>
               )}
@@ -655,30 +817,26 @@ const AdminCompanyDetailsPage = () => {
             </div>
           ) : companyDocs.length === 0 ? (
             <div className="admin-notes-empty">
-              <FileText size={28} color="#0891B2" style={{ opacity: 0.4, margin: '0 auto 6px' }} />
+              <FileText size={28} color="#0891B2" className="acd-empty-section-icon" />
               <div className="admin-notes-empty-title">No documents yet</div>
               <div className="admin-notes-empty-desc">Upload contracts, SLAs or compliance files.</div>
             </div>
           ) : (
             <div className="acd-notes-grid">
               {companyDocs.map(doc => (
-                <div key={doc._id} style={{
-                  display: 'flex', alignItems: 'center', gap: '10px',
-                  padding: '10px 12px', background: '#FAFBFF',
-                  border: '1px solid rgba(6,182,212,0.12)', borderRadius: '10px',
-                }}>
-                  <div style={{ width: '32px', height: '32px', borderRadius: '7px', background: 'rgba(6,182,212,0.08)', color: '#0891B2', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <div key={doc._id} className="acd-doc-item">
+                  <div className="acd-doc-icon-box">
                     <FileText size={14} />
                   </div>
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontSize: '0.75rem', fontWeight: '600', color: 'var(--text-main)', marginBottom: '2px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  <div className="acd-doc-info">
+                    <div className="acd-doc-title">
                       {doc.title}
                     </div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                      <span style={{ fontSize: '0.625rem', fontWeight: '700', padding: '1px 6px', borderRadius: '4px', background: 'rgba(6,182,212,0.08)', color: '#0891B2' }}>
+                    <div className="acd-doc-meta">
+                      <span className="acd-doc-category-badge">
                         {doc.category}
                       </span>
-                      <span style={{ fontSize: '0.625rem', color: 'var(--text-muted)' }}>
+                      <span className="acd-doc-date">
                         {new Date(doc.createdAt).toLocaleDateString()}
                       </span>
                     </div>
@@ -687,7 +845,7 @@ const AdminCompanyDetailsPage = () => {
                     type="button"
                     onClick={() => handleViewDoc(doc)}
                     title="View Document"
-                    style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '26px', height: '26px', borderRadius: '6px', background: 'rgba(109,44,249,0.07)', color: '#6D2CF9', border: '1px solid rgba(109,44,249,0.15)', cursor: 'pointer', flexShrink: 0 }}>
+                    className="acd-doc-view-btn">
                     <Eye size={12} />
                   </button>
                 </div>
@@ -703,7 +861,7 @@ const AdminCompanyDetailsPage = () => {
               <History size={15} color="#6D2CF9" />
               <span>Recent Activity</span>
               {activities.length > 0 && (
-                <span className="acd-notes-count" style={{ background: 'rgba(109,44,249,0.1)', color: '#6D2CF9' }}>
+                <span className="acd-notes-count acd-count-purple">
                   {activities.length}
                 </span>
               )}
@@ -719,11 +877,11 @@ const AdminCompanyDetailsPage = () => {
             </div>
           ) : activities.length === 0 ? (
             <div className="admin-notes-empty">
-              <History size={28} color="#6D2CF9" style={{ opacity: 0.4, margin: '0 auto 6px' }} />
+              <History size={28} color="#6D2CF9" className="acd-empty-section-icon" />
               <div className="admin-notes-empty-title">No activity yet</div>
             </div>
           ) : (
-            <div className="acd-activity-list" style={{ maxHeight: '320px', overflowY: 'auto', paddingRight: '4px' }}>
+            <div className="acd-activity-list acd-activity-list-scroll">
               {activities.slice(0, 10).map((act, i) => {
                 const info = getActivityBadgeInfo(act.actionType);
                 return (
@@ -762,7 +920,7 @@ const AdminCompanyDetailsPage = () => {
           companies={[company]}
           defaultCompanyId={company?._id}
           onClose={() => setShowUploadModal(false)}
-          onSuccess={() => { setShowUploadModal(false); fetchCompanyDocs(); setNoteFeedback('Document uploaded successfully.'); }}
+          onSuccess={() => { setShowUploadModal(false); fetchCompanyDocs(); toast.success('Document uploaded successfully.'); }}
         />
       )}
 
@@ -775,7 +933,7 @@ const AdminCompanyDetailsPage = () => {
           onSuccess={(savedNote, msg) => {
             fetchCompanyNotes();
             fetchActivities();
-            setNoteFeedback(msg || 'Private internal note saved.');
+            toast.success(msg || 'Private internal note saved.');
           }}
         />
       )}
@@ -790,6 +948,7 @@ const AdminCompanyDetailsPage = () => {
             if (updated) setCompany(updated);
             fetchCompanyDetails();
             setShowCustomerEditModal(false);
+            toast.success('Customer details updated successfully.');
           }}
         />
       )}
@@ -804,22 +963,115 @@ const AdminCompanyDetailsPage = () => {
             setCompany(updated);
             fetchCompanyDetails();
             fetchActivities();
+            toast.success('Account details updated successfully.');
           }}
         />
       )}
 
-      {/* Add Account Details Modal */}
+      {/* Assigned Contacts Modal */}
       {showDetailsModal && (
         <AdminAccountDetailsModal
           companyId={company?._id}
           company={company}
-          onClose={() => setShowDetailsModal(false)}
+          initialContact={editingContactTarget}
+          onClose={() => { setShowDetailsModal(false); setEditingContactTarget(null); }}
           onSuccess={(updated) => {
-            setCompany(updated);
+            if (updated) setCompany(updated);
             fetchCompanyDetails();
             fetchActivities();
+            toast.success('Contact saved successfully.');
           }}
         />
+      )}
+
+      {/* Delete Assigned Contact Confirm Modal */}
+      {contactToDelete && (
+        <DeleteConfirmModal
+          title="Delete Contact"
+          subtitle="This contact will lose portal access"
+          message="Are you sure you want to delete"
+          itemName={contactToDelete.name}
+          onConfirm={handleDeleteAssignedContact}
+          onCancel={() => setContactToDelete(null)}
+        />
+      )}
+
+      {/* Edit Billing Summary Modal */}
+      {showBillingModal && (
+        <div className="modal-overlay" onClick={() => setShowBillingModal(false)}>
+          <div className="modal-content acd-billing-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <div className="acd-billing-modal-title-group">
+                <div className="modal-header-icon-box acd-billing-modal-icon">
+                  <CreditCard size={17} />
+                </div>
+                <div>
+                  <h3 className="acd-billing-modal-title">
+                    Billing Summary
+                  </h3>
+                  <p className="acd-billing-modal-subtitle">
+                    Set monthly billing amount, cycle dates &amp; credit period
+                  </p>
+                </div>
+              </div>
+              <button className="modal-close-btn" onClick={() => setShowBillingModal(false)}>×</button>
+            </div>
+            <form onSubmit={handleSaveBillingSummary}>
+              <div className="modal-body">
+                <div className="modal-grid-2col">
+                  <div className="form-group">
+                    <label className="form-label">Billing per Month (£)</label>
+                    <input
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      className="form-input"
+                      placeholder="e.g. 1500.00"
+                      value={billingForm.monthlyAmount}
+                      onChange={(e) => setBillingForm(p => ({ ...p, monthlyAmount: e.target.value }))}
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label className="form-label">Credit Period</label>
+                    <input
+                      type="text"
+                      className="form-input"
+                      placeholder="e.g. 30 Days / Net 30"
+                      value={billingForm.creditPeriod}
+                      onChange={(e) => setBillingForm(p => ({ ...p, creditPeriod: e.target.value }))}
+                    />
+                  </div>
+                </div>
+                <div className="modal-grid-2col">
+                  <div className="form-group acd-form-group-flush">
+                    <label className="form-label">Billing Cycle (Billing Date)</label>
+                    <input
+                      type="date"
+                      className="form-input"
+                      value={billingForm.billingDate}
+                      onChange={(e) => setBillingForm(p => ({ ...p, billingDate: e.target.value }))}
+                    />
+                  </div>
+                  <div className="form-group acd-form-group-flush">
+                    <label className="form-label">Due Date</label>
+                    <input
+                      type="date"
+                      className="form-input"
+                      value={billingForm.dueDate}
+                      onChange={(e) => setBillingForm(p => ({ ...p, dueDate: e.target.value }))}
+                    />
+                  </div>
+                </div>
+              </div>
+              <div className="modal-footer">
+                <button type="button" className="btn btn-secondary btn-sm" onClick={() => setShowBillingModal(false)}>Cancel</button>
+                <button type="submit" className="btn btn-primary btn-sm" disabled={billingSaving}>
+                  {billingSaving ? <><Loader2 size={13} className="spin-icon" /><span>Saving...</span></> : <span>Save Billing Summary</span>}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
       )}
     </div>
   );

@@ -298,12 +298,19 @@ button, input, select, textarea {
   width: 100%;
   padding: 8px 12px;
   font-size: 0.8125rem;
+  line-height: 1.4;
+  box-sizing: border-box;
   background: #FFFFFF;
   border: 1px solid #D1D5DB;
   border-radius: var(--radius-md);
   color: var(--text-main);
   outline: none;
   transition: all 0.2s ease;
+}
+
+.form-input, .form-select {
+  height: 34px;
+  padding: 6px 10px;
 }
 
 /* Universal Search Input Box with Centered Icon */

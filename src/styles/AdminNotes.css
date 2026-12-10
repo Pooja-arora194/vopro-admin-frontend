@@ -173,6 +173,31 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 8px;
+  align-items: start;
+}
+
+.note-collapse-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.note-collapse-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.note-item-body {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #F1F5F9;
 }
 
 /* Note card */
@@ -312,6 +337,8 @@
   color: var(--text-muted);
   white-space: nowrap;
 }
+
+.note-amendments-btn {
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -417,4 +444,105 @@
   .note-item          { padding: 12px; }
   .note-item-title    { font-size: 0.8125rem; }
   .note-item-content  { font-size: 0.75rem; }
+}
+
+/* ==========================================================================
+   AdminNotesPage Extracted Styles
+   ========================================================================== */
+
+.admnotes-filter-select,
+.form-select.admnotes-filter-select {
+  font-size: 0.75rem;
+  padding: 5px 26px 5px 8px;
+  height: 32px;
+  box-sizing: border-box;
+}
+
+.admnotes-filter-company,
+.form-select.admnotes-filter-company { width: 165px; }
+.admnotes-filter-category,
+.form-select.admnotes-filter-category { width: 145px; }
+
+.admnotes-search-input,
+.form-select.admnotes-search-input,
+.form-input.admnotes-search-input {
+  width: 170px;
+  font-size: 0.75rem;
+  padding: 5px 8px 5px 28px;
+  height: 32px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 640px) {
+  .form-select.admnotes-filter-company,
+  .form-select.admnotes-filter-category,
+  .form-select.admnotes-search-input,
+  .form-input.admnotes-search-input {
+    width: 100%;
+  }
+  .admnotes-expand-all-btn {
+    margin-left: 0;
+  }
+}
+
+.admnotes-expand-all-btn {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.admnotes-empty-icon {
+  opacity: 0.5;
+}
+
+.admnotes-icon-shrink {
+  flex-shrink: 0;
+}
+
+.admnotes-item-title {
+  font-size: 0.8125rem;
+}
+
+.admnotes-edit-icon {
+  color: #6D2CF9;
+}
+
+.admnotes-delete-modal {
+  max-width: 400px;
+}
+
+.admnotes-delete-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admnotes-delete-icon-box {
+  background: rgba(239, 68, 68, 0.1);
+  color: #EF4444;
+}
+
+.admnotes-delete-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.admnotes-delete-subtitle {
+  margin: 2px 0 0;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.admnotes-delete-msg {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.admnotes-delete-confirm-btn {
+  background: #EF4444;
+  color: #fff;
+  border: none;
 }

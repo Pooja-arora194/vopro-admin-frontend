@@ -1,0 +1,235 @@
+/* ==========================================================================
+   VoPro Admin - Customer Accounts Page Styles (AdminCompaniesPage.jsx)
+   ========================================================================== */
+
+.acp-header-row {
+  align-items: flex-end;
+  margin-bottom: 16px;
+}
+
+.acp-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.acp-title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.acp-count-badge {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(109, 44, 249, 0.15);
+  color: #6D2CF9;
+  border: 1px solid rgba(109, 44, 249, 0.3);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.acp-subtitle {
+  color: var(--text-muted);
+  font-size: 0.6875rem;
+  margin-top: 2px;
+}
+
+.acp-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.acp-search-box {
+  width: 185px;
+  min-width: 140px;
+}
+
+.acp-search-input,
+.form-input.acp-search-input {
+  font-size: 0.75rem;
+  padding: 5px 8px 5px 28px;
+  height: 32px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 640px) {
+  .acp-search-box {
+    width: 100%;
+  }
+}
+
+/* Table columns & rows */
+.acp-col-index {
+  width: 40px;
+}
+
+.acp-col-customer {
+  width: 220px;
+}
+
+.acp-col-status {
+  width: 110px;
+}
+
+.acp-col-actions {
+  text-align: right;
+  width: 220px;
+}
+
+.acp-table-state-cell {
+  text-align: center;
+  padding: 28px;
+  color: var(--text-muted);
+}
+
+.acp-loading-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.acp-table-row {
+  cursor: pointer;
+}
+
+.acp-cell-index {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.acp-customer-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.acp-customer-name-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.acp-customer-name {
+  font-weight: 700;
+  color: var(--text-main);
+  font-size: 0.8125rem;
+}
+
+.acp-quick-actions {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.acp-quick-btn {
+  padding: 3px 6px;
+}
+
+.acp-cell-text {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.acp-actions-cell {
+  text-align: right;
+}
+
+.acp-actions-group {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.acp-action-btn {
+  padding: 5px 8px;
+}
+
+/* Icon colors */
+.acp-icon-purple { color: #6D2CF9; }
+.acp-icon-cyan { color: #0891B2; }
+.acp-icon-orange { color: #EA580C; }
+.acp-icon-violet { color: #7C3AED; }
+.acp-icon-danger { color: #EF4444; }
+
+/* Create Company Modal */
+.acp-create-modal {
+  max-width: 620px;
+}
+
+.acp-create-modal-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid #F1F5F9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.acp-create-modal-title {
+  font-size: 0.9375rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.acp-create-modal-subtitle {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.acp-modal-close-btn {
+  background: #F1F5F9;
+  border: none;
+  border-radius: 8px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.acp-create-error-banner {
+  background: var(--danger-light);
+  color: var(--danger);
+  margin: 14px 16px 0;
+}
+
+.acp-create-modal-body {
+  max-height: 72vh;
+  overflow-y: auto;
+}
+
+.acp-input-error {
+  border-color: #EF4444;
+}
+
+.acp-field-error {
+  color: #EF4444;
+  font-size: 0.75rem;
+  margin-top: 4px;
+  display: block;
+}
+
+.acp-form-group-flush {
+  margin-bottom: 0;
+}
+
+.acp-billing-section {
+  border-top: 1px solid #F1F5F9;
+}
+
+.acp-billing-title {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 10px;
+}

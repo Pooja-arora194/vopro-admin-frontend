@@ -1,0 +1,114 @@
+/* EditCustomerModal styles */
+
+.ecm-modal-content {
+  max-width: 620px;
+}
+
+.ecm-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid #F1F5F9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ecm-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ecm-header-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(109, 44, 249, 0.1);
+  border: 1px solid rgba(109, 44, 249, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6D2CF9;
+  flex-shrink: 0;
+}
+
+.ecm-header-title {
+  font-size: 0.9375rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.ecm-header-sub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.ecm-close-btn {
+  background: #F1F5F9;
+  border: none;
+  border-radius: 8px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.ecm-modal-body {
+  max-height: 72vh;
+  overflow-y: auto;
+}
+
+.ecm-fetching {
+  text-align: center;
+  padding: 30px;
+  color: var(--text-muted);
+}
+
+.ecm-fetching-spinner {
+  margin: 0 auto 10px;
+}
+
+.ecm-fetching-text {
+  font-size: 0.8125rem;
+}
+
+.ecm-banner-error {
+  background: var(--danger-light);
+  color: var(--danger);
+  margin-bottom: 14px;
+}
+
+.ecm-banner-success {
+  background: var(--success-light);
+  color: var(--success);
+  margin-bottom: 14px;
+}
+
+.ecm-input-error {
+  border-color: #EF4444;
+}
+
+.ecm-field-error {
+  color: #EF4444;
+  font-size: 0.75rem;
+  margin-top: 4px;
+  display: block;
+}
+
+.ecm-form-group-no-mb {
+  margin-bottom: 0;
+}
+
+.ecm-billing-section {
+  border-top: 1px solid #F1F5F9;
+}
+
+.ecm-billing-title {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 10px;
+}

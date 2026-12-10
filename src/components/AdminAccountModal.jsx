@@ -278,7 +278,7 @@ const AdminAccountModal = ({ companyId, initialTab = 'overview', onClose, onComp
             </div>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div className="adm-top-actions">
             <button
               className="btn btn-secondary btn-sm"
               title="Open Internal Notes for this Account"
@@ -287,7 +287,7 @@ const AdminAccountModal = ({ companyId, initialTab = 'overview', onClose, onComp
                 navigate(`/admin/notes?companyId=${companyId}`);
               }}
             >
-              <StickyNote size={14} style={{ color: '#FF6633' }} />
+              <StickyNote size={14} className="adm-icon-orange" />
               <span>Notes</span>
             </button>
             <button className="btn-close" onClick={onClose} title="Close window">
@@ -340,12 +340,12 @@ const AdminAccountModal = ({ companyId, initialTab = 'overview', onClose, onComp
         {/* Modal Scrollable Body */}
         <div className="admin-modal-body">
           {loading ? (
-            <div style={{ textAlign: 'center', padding: '60px 20px', color: 'var(--text-muted)' }}>
-              <Loader2 size={24} className="spin-icon" style={{ margin: '0 auto 12px' }} />
+            <div className="adm-loading-state">
+              <Loader2 size={24} className="spin-icon adm-loading-spinner" />
               <div>Loading customer account profile...</div>
             </div>
           ) : error && !company ? (
-            <div className="scan-progress-banner" style={{ background: 'var(--danger-light)', color: 'var(--danger)' }}>
+            <div className="scan-progress-banner adm-banner-error">
               <AlertCircle size={18} />
               <span>{error}</span>
             </div>
@@ -353,14 +353,14 @@ const AdminAccountModal = ({ companyId, initialTab = 'overview', onClose, onComp
             <>
               {/* Feedback Notifications */}
               {successMessage && (
-                <div className="scan-progress-banner" style={{ background: 'var(--success-light)', color: 'var(--success)', border: '1px solid var(--success-border)', marginBottom: '16px' }}>
+                <div className="scan-progress-banner adm-banner-success-mb">
                   <CheckCircle2 size={16} />
                   <span>{successMessage}</span>
                 </div>
               )}
 
               {error && (
-                <div className="scan-progress-banner" style={{ background: 'var(--danger-light)', color: 'var(--danger)', border: '1px solid var(--danger-border)', marginBottom: '16px' }}>
+                <div className="scan-progress-banner adm-banner-error-mb">
                   <AlertCircle size={16} />
                   <span>{error}</span>
                 </div>
@@ -370,17 +370,17 @@ const AdminAccountModal = ({ companyId, initialTab = 'overview', onClose, onComp
               {activeTab === 'overview' && (
                 <div>
                   {/* Top Highlight Banner */}
-                  <div className="admin-plan-highlight-card" style={{ marginBottom: '20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '14px' }}>
+                  <div className="admin-plan-highlight-card adm-plan-highlight-row">
                     <div>
                       <div className="admin-plan-badge">Service Plan & Provisioning</div>
                       <div className="admin-plan-title">{company?.servicePlan}</div>
-                      <div style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                      <div className="adm-renewal-row">
                         <Calendar size={14} color="#6D2CF9" />
                         <span>Contract Renewal: <strong>{company?.renewalDate ? new Date(company.renewalDate).toLocaleDateString() : 'Annual'}</strong></span>
                       </div>
                     </div>
 
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                    <div className="adm-plan-actions">
                       <button
                         className="btn btn-primary btn-sm"
                         onClick={() => setActiveTab('edit')}
@@ -400,7 +400,7 @@ const AdminAccountModal = ({ companyId, initialTab = 'overview', onClose, onComp
 
                   {/* Resource Counts Quick Bar */}
                   {stats && (
-                    <div className="admin-stats-pills-row" style={{ marginBottom: '20px' }}>
+                    <div className="admin-stats-pills-row adm-mb-20">
                       <div className="admin-stat-pill">
                         <FileText size={14} color="#6D2CF9" />
                         <span>Documents: <strong>{stats.documentCount}</strong></span>
@@ -457,18 +457,18 @@ const AdminAccountModal = ({ companyId, initialTab = 'overview', onClose, onComp
                         </div>
                       </div>
 
-                      <div style={{ marginTop: '16px', paddingTop: '14px', borderTop: '1px solid rgba(109, 44, 249, 0.08)' }}>
+                      <div className="adm-office-section">
                         <span className="admin-detail-label">Office Location & Contact</span>
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '8px', fontSize: '0.8125rem' }}>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <div className="adm-office-list">
+                          <div className="adm-info-row">
                             <Phone size={14} color="#6D2CF9" />
                             <span>{company?.phone || 'No telephone registered'}</span>
                           </div>
 
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                          <div className="adm-info-row">
                             <Globe size={14} color="#6D2CF9" />
                             {company?.website ? (
-                              <a href={company.website} target="_blank" rel="noreferrer" style={{ color: '#6D2CF9', textDecoration: 'none', fontWeight: '600' }}>
+                              <a href={company.website} target="_blank" rel="noreferrer" className="adm-website-link">
                                 {company.website}
                               </a>
                             ) : (
@@ -476,8 +476,8 @@ const AdminAccountModal = ({ companyId, initialTab = 'overview', onClose, onComp
                             )}
                           </div>
 
-                          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px' }}>
-                            <MapPin size={14} color="#6D2CF9" style={{ marginTop: '2px' }} />
+                          <div className="adm-info-row-start">
+                            <MapPin size={14} color="#6D2CF9" className="adm-pin-icon" />
                             <span>
                               {[company?.address?.street, company?.address?.city, company?.address?.postalCode, company?.address?.country]
                                 .filter(Boolean)
@@ -489,7 +489,7 @@ const AdminAccountModal = ({ companyId, initialTab = 'overview', onClose, onComp
                     </div>
 
                     {/* Right: Accounts Payable & VoPro Management */}
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                    <div className="adm-right-col-stack">
                       {/* Billing Contact */}
                       <div className="admin-view-section-card">
                         <div className="admin-section-header">
@@ -499,26 +499,26 @@ const AdminAccountModal = ({ companyId, initialTab = 'overview', onClose, onComp
                           </div>
                         </div>
 
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '0.8125rem' }}>
+                        <div className="adm-billing-list">
                           <div>
                             <span className="admin-detail-label">Billing Contact Officer</span>
-                            <div style={{ fontWeight: '700', color: 'var(--text-main)', marginTop: '2px' }}>
+                            <div className="adm-billing-officer-name">
                               {company?.billingContact?.name || 'Accounts Department'}
                             </div>
                           </div>
 
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-secondary)' }}>
+                          <div className="adm-info-row-muted">
                             <Mail size={14} color="var(--text-muted)" />
                             <span>{company?.billingContact?.email || 'accounts@company.co.uk'}</span>
                           </div>
 
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-secondary)' }}>
+                          <div className="adm-info-row-muted">
                             <Phone size={14} color="var(--text-muted)" />
                             <span>{company?.billingContact?.phone || company?.phone || '—'}</span>
                           </div>
 
-                          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', color: 'var(--text-secondary)' }}>
-                            <MapPin size={14} color="var(--text-muted)" style={{ marginTop: '2px' }} />
+                          <div className="adm-info-row-start-muted">
+                            <MapPin size={14} color="var(--text-muted)" className="adm-pin-icon" />
                             <span>{company?.billingContact?.address || company?.address?.street || 'Accounts Payable Dept'}</span>
                           </div>
                         </div>
@@ -533,11 +533,11 @@ const AdminAccountModal = ({ companyId, initialTab = 'overview', onClose, onComp
                           </div>
                         </div>
 
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '0.8125rem' }}>
-                          <div style={{ fontWeight: '700', color: 'var(--text-main)' }}>
+                        <div className="adm-manager-list">
+                          <div className="adm-manager-name">
                             {company?.accountManager?.name || 'VoPro Enterprise Support'}
                           </div>
-                          <div style={{ color: 'var(--text-muted)', fontSize: '0.75rem' }}>
+                          <div className="adm-manager-meta">
                             {company?.accountManager?.email || 'accounts@vopro.co.uk'} • {company?.accountManager?.phone || '+44 (0) 20 7946 0199'}
                           </div>
                         </div>
@@ -819,7 +819,7 @@ const AdminAccountModal = ({ companyId, initialTab = 'overview', onClose, onComp
                   </div>
 
                   {/* Save Footer Bar inside form */}
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '10px', marginTop: '16px' }}>
+                  <div className="adm-form-actions">
                     <button
                       type="button"
                       className="btn btn-secondary"
@@ -852,12 +852,12 @@ const AdminAccountModal = ({ companyId, initialTab = 'overview', onClose, onComp
               {/* TAB 3: AUTHORIZED CONTACTS */}
               {activeTab === 'contacts' && (
                 <div>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
+                  <div className="adm-contacts-header">
                     <div>
-                      <h4 style={{ margin: 0, fontSize: '0.9375rem', fontWeight: '800' }}>
+                      <h4 className="adm-tab-heading">
                         Customer Portal Authorized Users
                       </h4>
-                      <p style={{ margin: '2px 0 0', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                      <p className="adm-tab-sub">
                         Staff members authorized to log in, view invoices, download contracts, and submit files for this account.
                       </p>
                     </div>
@@ -873,13 +873,13 @@ const AdminAccountModal = ({ companyId, initialTab = 'overview', onClose, onComp
 
                   {/* Add Contact Inline Form */}
                   {showAddContact && (
-                    <form onSubmit={handleAddContactSubmit} className="admin-edit-form-section" style={{ background: '#F8F9FD', marginBottom: '18px' }}>
-                      <div style={{ fontWeight: '700', fontSize: '0.8125rem', marginBottom: '12px', color: '#6D2CF9' }}>
+                    <form onSubmit={handleAddContactSubmit} className="admin-edit-form-section">
+                      <div className="adm-add-contact-title">
                         New Authorized Contact Information
                       </div>
 
                       {contactError && (
-                        <div className="scan-progress-banner" style={{ background: 'var(--danger-light)', color: 'var(--danger)', marginBottom: '12px' }}>
+                        <div className="scan-progress-banner adm-banner-error-mb12">
                           <AlertCircle size={14} />
                           <span>{contactError}</span>
                         </div>
@@ -946,8 +946,8 @@ const AdminAccountModal = ({ companyId, initialTab = 'overview', onClose, onComp
                         </div>
                       </div>
 
-                      <div style={{ display: 'flex', gap: '20px', margin: '10px 0 14px', flexWrap: 'wrap' }}>
-                        <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.75rem', cursor: 'pointer' }}>
+                      <div className="adm-checkbox-row">
+                        <label className="adm-checkbox-label">
                           <input
                             type="checkbox"
                             checked={newContact.isPrimaryContact}
@@ -956,7 +956,7 @@ const AdminAccountModal = ({ companyId, initialTab = 'overview', onClose, onComp
                           <span>Primary Account Contact</span>
                         </label>
 
-                        <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.75rem', cursor: 'pointer' }}>
+                        <label className="adm-checkbox-label">
                           <input
                             type="checkbox"
                             checked={newContact.isBillingContact}
@@ -965,7 +965,7 @@ const AdminAccountModal = ({ companyId, initialTab = 'overview', onClose, onComp
                           <span>Billing / Invoicing Contact</span>
                         </label>
 
-                        <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.75rem', cursor: 'pointer' }}>
+                        <label className="adm-checkbox-label">
                           <input
                             type="checkbox"
                             checked={newContact.isAuthorizedSignatory}
@@ -975,7 +975,7 @@ const AdminAccountModal = ({ companyId, initialTab = 'overview', onClose, onComp
                         </label>
                       </div>
 
-                      <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
+                      <div className="adm-add-contact-actions">
                         <button
                           type="button"
                           className="btn btn-secondary btn-sm"
@@ -996,7 +996,7 @@ const AdminAccountModal = ({ companyId, initialTab = 'overview', onClose, onComp
 
                   {/* Contacts List */}
                   {contacts.length === 0 ? (
-                    <div style={{ textAlign: 'center', padding: '36px', color: 'var(--text-muted)' }}>
+                    <div className="adm-contacts-empty">
                       No authorized contacts registered for this customer account.
                     </div>
                   ) : (
@@ -1010,17 +1010,17 @@ const AdminAccountModal = ({ companyId, initialTab = 'overview', onClose, onComp
                             <div className="admin-contact-name-title">
                               <span>{c.name}</span>
                               {c.isPrimaryContact && (
-                                <span style={{ fontSize: '0.625rem', padding: '1px 6px', borderRadius: '4px', background: 'rgba(109, 44, 249, 0.15)', color: '#6D2CF9', fontWeight: '700' }}>
+                                <span className="adm-role-badge adm-badge-primary">
                                   Primary
                                 </span>
                               )}
                               {c.isBillingContact && (
-                                <span style={{ fontSize: '0.625rem', padding: '1px 6px', borderRadius: '4px', background: 'rgba(16, 185, 129, 0.15)', color: '#10B981', fontWeight: '700' }}>
+                                <span className="adm-role-badge adm-badge-billing">
                                   Billing
                                 </span>
                               )}
                               {c.isAuthorizedSignatory && (
-                                <span style={{ fontSize: '0.625rem', padding: '1px 6px', borderRadius: '4px', background: 'rgba(255, 102, 51, 0.15)', color: '#FF6633', fontWeight: '700' }}>
+                                <span className="adm-role-badge adm-badge-signatory">
                                   Signatory
                                 </span>
                               )}
@@ -1033,8 +1033,8 @@ const AdminAccountModal = ({ companyId, initialTab = 'overview', onClose, onComp
                           </div>
                         </div>
 
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                          <span style={{ fontSize: '0.6875rem', fontWeight: '600', color: 'var(--text-muted)' }}>
+                        <div className="adm-contact-right">
+                          <span className="adm-contact-role-label">
                             {c.role === 'customer_admin' ? 'Customer Admin' : 'Customer User'}
                           </span>
                           <StatusBadge status={c.status} />
@@ -1048,20 +1048,20 @@ const AdminAccountModal = ({ companyId, initialTab = 'overview', onClose, onComp
               {/* TAB 4: AUDIT TRAIL & CHANGE HISTORY */}
               {activeTab === 'history' && (
                 <div>
-                  <div style={{ marginBottom: '14px' }}>
-                    <h4 style={{ margin: 0, fontSize: '0.9375rem', fontWeight: '800' }}>
+                  <div className="adm-history-header">
+                    <h4 className="adm-tab-heading">
                       Permanent Account Change Audit Trail
                     </h4>
-                    <p style={{ margin: '2px 0 0', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                    <p className="adm-tab-sub">
                       Every amendment made to this account by customers or VoPro administration is recorded here with timestamp and author.
                     </p>
                   </div>
 
-                  <div className="table-responsive" style={{ border: '1px solid rgba(109, 44, 249, 0.12)', borderRadius: '10px' }}>
+                  <div className="table-responsive adm-audit-table-wrap">
                     <table className="admin-audit-table">
                       <thead>
                         <tr>
-                          <th style={{ width: '150px' }}>Timestamp</th>
+                          <th className="adm-audit-col-ts">Timestamp</th>
                           <th>Field / Modified Target</th>
                           <th>Previous Value</th>
                           <th>Updated Value</th>
@@ -1072,16 +1072,16 @@ const AdminAccountModal = ({ companyId, initialTab = 'overview', onClose, onComp
                         {company?.contactHistory && company.contactHistory.length > 0 ? (
                           [...company.contactHistory].reverse().map((hist, idx) => (
                             <tr key={idx}>
-                              <td style={{ whiteSpace: 'nowrap', color: 'var(--text-muted)', fontSize: '0.75rem' }}>
+                              <td className="adm-audit-ts">
                                 {new Date(hist.changedAt).toLocaleString()}
                               </td>
                               <td>
-                                <strong style={{ color: 'var(--text-main)' }}>{hist.field}</strong>
+                                <strong className="adm-audit-field">{hist.field}</strong>
                               </td>
-                              <td style={{ color: '#94A3B8' }}>{hist.oldValue || '—'}</td>
-                              <td style={{ color: '#6D2CF9', fontWeight: '600' }}>{hist.newValue}</td>
+                              <td className="adm-audit-old">{hist.oldValue || '—'}</td>
+                              <td className="adm-audit-new">{hist.newValue}</td>
                               <td>
-                                <span style={{ fontSize: '0.6875rem', padding: '2px 6px', borderRadius: '4px', background: '#F1F5F9', color: '#475569', fontWeight: '600', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                                <span className="adm-audit-author">
                                   <UserCheck size={11} />
                                   {hist.changedBy}
                                 </span>
@@ -1090,7 +1090,7 @@ const AdminAccountModal = ({ companyId, initialTab = 'overview', onClose, onComp
                           ))
                         ) : (
                           <tr>
-                            <td colSpan={5} style={{ textAlign: 'center', padding: '24px', color: 'var(--text-muted)' }}>
+                            <td colSpan={5} className="adm-audit-empty">
                               No modification history recorded yet for this customer account.
                             </td>
                           </tr>
@@ -1106,11 +1106,11 @@ const AdminAccountModal = ({ companyId, initialTab = 'overview', onClose, onComp
 
         {/* Modal Bottom Footer Bar */}
         <div className="admin-modal-footer">
-          <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-            Account ID: <strong style={{ color: '#6D2CF9' }}>{company?.accountNumber || '—'}</strong>
+          <div className="adm-footer-account-id">
+            Account ID: <strong className="adm-footer-account-num">{company?.accountNumber || '—'}</strong>
           </div>
 
-          <div style={{ display: 'flex', gap: '10px' }}>
+          <div className="adm-footer-actions">
             <button className="btn btn-secondary btn-sm" onClick={onClose}>
               Close Window
             </button>

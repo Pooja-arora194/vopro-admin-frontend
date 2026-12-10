@@ -499,3 +499,60 @@
   .store-row     { grid-template-columns: 80px 1fr 36px; }
   .store-name    { font-size: 0.6875rem; }
 }
+
+/* ==========================================================================
+   Auth Loading Screen & Dashboard Chart/Legend Modifiers
+   ========================================================================== */
+.app-auth-loading {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  color: #0F071D;
+}
+
+.chart-legend-group {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.chart-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.chart-legend-item-paid { color: #10B981; }
+.chart-legend-item-due { color: #F59E0B; }
+.chart-legend-item-overdue { color: #EF4444; }
+
+.chart-legend-line {
+  width: 10px;
+  height: 3px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.chart-legend-line-paid { background: #10B981; }
+.chart-legend-line-due { background: #F59E0B; }
+.chart-legend-line-overdue { background: #EF4444; }
+
+.legend-color-paid { background: #10B981; }
+.legend-color-due { background: #F59E0B; }
+.legend-color-overdue { background: #EF4444; }
+.legend-color-visible { background: #6D2CF9; }
+.legend-color-hidden {
+  background: #E2E8F0;
+  border: 1px solid #CBD5E1;
+}
+
+.stores-empty-state {
+  text-align: center;
+  padding: 20px;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+}

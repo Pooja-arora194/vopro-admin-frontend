@@ -24,10 +24,11 @@ import InternalNoteModal from '../components/InternalNoteModal';
 import CompanyActivityModal from '../components/CompanyActivityModal';
 import CompanyDocumentsModal from '../components/CompanyDocumentsModal';
 import AdminAccountDetailsModal from '../components/AdminAccountDetailsModal';
-import Toast from '../components/Toast';
+import toast from 'react-hot-toast';
 import AdminAccountEditModal from '../components/AdminAccountEditModal';
 import Pagination from '../components/Pagination';
 import '../styles/AdminDashboard.css';
+import '../styles/AdminCompaniesPage.css';
 import '../styles/Modals.css';
 
 const AdminCompaniesPage = () => {
@@ -52,18 +53,28 @@ const AdminCompaniesPage = () => {
   const [detailsCompany, setDetailsCompany] = useState(null);
   const [compPage, setCompPage] = useState(1);
   const COMP_PER_PAGE = 10;
-  const [toast, setToast] = useState({ msg: '', type: 'success' });
-  const showToast = (msg, type = 'success') => setToast({ msg, type });
+  const showToast = (msg, type = 'success') => {
+    if (type === 'delete' || type === 'error') toast.error(msg);
+    else toast.success(msg);
+  };
   const [formErrors, setFormErrors] = useState({});
 
   // Form state for creating new company
   const [companyName, setCompanyName] = useState('');
-  const [contactName, setContactName] = useState('');
-  const [contactEmail, setContactEmail] = useState('');
-  const [contactPassword, setContactPassword] = useState('');
+  const [companyStreet, setCompanyStreet] = useState('');
+  const [companyCity, setCompanyCity] = useState('');
+  const [companyState, setCompanyState] = useState('');
+  const [companyPostalCode, setCompanyPostalCode] = useState('');
+  const [companyCountry, setCompanyCountry] = useState('United Kingdom');
+  const [companyWebsite, setCompanyWebsite] = useState('');
+  const [companyPhone, setCompanyPhone] = useState('');
+  const [companyEmail, setCompanyEmail] = useState('');
+  const [companyGstin, setCompanyGstin] = useState('');
+  const [monthlyAmount, setMonthlyAmount] = useState('');
+  const [billingDate, setBillingDate] = useState('');
+  const [dueDate, setDueDate] = useState('');
+  const [creditPeriod, setCreditPeriod] = useState('');
   const [contactStatus, setContactStatus] = useState('Active');
-  const [contactPhone, setContactPhone] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
   const [createLoading, setCreateLoading] = useState(false);
   const [createError, setCreateError] = useState(null);
 
@@ -89,37 +100,59 @@ const AdminCompaniesPage = () => {
     e.preventDefault();
     setCreateError(null);
     const errs = {};
-    if (!contactName.trim() || contactName.trim().length < 2) errs.contactName = 'Name must be at least 2 characters';
-    if (!contactEmail.trim()) errs.contactEmail = 'Email is required';
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail.trim())) errs.contactEmail = 'Email is invalid';
-    if (!contactPassword.trim() || contactPassword.length < 6) errs.contactPassword = 'Password must be at least 6 characters';
-    if (!contactPhone.trim()) errs.contactPhone = 'Contact number is required';
-    else if (!/^[\d\s+\-]{7,}$/.test(contactPhone.trim())) errs.contactPhone = 'Enter a valid phone number (min 7 digits)';
+    if (!companyName.trim() || companyName.trim().length < 2) errs.companyName = 'Company name must be at least 2 characters';
+    if (!companyEmail.trim()) errs.companyEmail = 'Main email is required';
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(companyEmail.trim())) errs.companyEmail = 'Email is invalid';
+    if (!companyPhone.trim()) errs.companyPhone = 'Telephone is required';
+    else if (!/^[\d\s+\-()]{7,}$/.test(companyPhone.trim())) errs.companyPhone = 'Enter a valid telephone number (min 7 digits)';
+    if (companyWebsite.trim() && !/^https?:\/\/[^\s$.?#].[^\s]*$/i.test(companyWebsite.trim())) {
+      errs.companyWebsite = 'Enter a valid URL (include http:// or https://)';
+    }
     setFormErrors(errs);
     if (Object.keys(errs).length > 0) return;
     setCreateLoading(true);
     try {
       const res = await api.post('/admin/companies', {
-        companyName: contactName,
-        contactName,
-        contactEmail,
-        contactPassword,
-        contactStatus,
-        contactPhone,
+        companyName: companyName.trim(),
+        street: companyStreet.trim(),
+        city: companyCity.trim(),
+        state: companyState.trim(),
+        postalCode: companyPostalCode.trim(),
+        country: companyCountry.trim(),
+        website: companyWebsite.trim(),
+        phone: companyPhone.trim(),
+        mainContactEmail: companyEmail.trim(),
+        gstin: companyGstin.trim(),
+        accountStatus: contactStatus,
+        monthlyAmount: Number(monthlyAmount) || 0,
+        billingDate: billingDate.trim(),
+        dueDate: dueDate.trim(),
+        creditPeriod: creditPeriod.trim(),
       });
 
       if (res.data.success) {
         setShowCreateModal(false);
         setFormErrors({});
         setCompanyName('');
-        setContactName(''); setContactEmail('');
-        setContactPassword('');
+        setCompanyStreet('');
+        setCompanyCity('');
+        setCompanyState('');
+        setCompanyPostalCode('');
+        setCompanyCountry('United Kingdom');
+        setCompanyWebsite('');
+        setCompanyPhone('');
+        setCompanyEmail('');
+        setCompanyGstin('');
+        setMonthlyAmount('');
+        setBillingDate('');
+        setDueDate('');
+        setCreditPeriod('');
         setContactStatus('Active');
-        setContactPhone('');
         fetchCompanies();
+        showToast('Company account created successfully.');
       }
     } catch (err) {
-      setCreateError(err.response?.data?.message || 'Failed to create customer account.');
+      setCreateError(err.response?.data?.message || 'Failed to create company account.');
     } finally {
       setCreateLoading(false);
     }
@@ -167,29 +200,28 @@ const AdminCompaniesPage = () => {
   return (
     <div className="page-container">
       {/* Header and Controls */}
-      <div className="page-header-row" style={{ alignItems: 'flex-end', marginBottom: '16px' }}>
+      <div className="page-header-row acp-header-row">
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <h1 style={{ fontSize: '1rem', fontWeight: '700', margin: 0 }}>
+          <div className="acp-title-row">
+            <h1 className="acp-title">
               Customer Accounts
             </h1>
-            <span style={{ fontSize: '0.6875rem', fontWeight: '700', padding: '2px 8px', borderRadius: '999px', background: 'rgba(109, 44, 249, 0.15)', color: '#6D2CF9', border: '1px solid rgba(109, 44, 249, 0.3)' }}>
+            <span className="acp-count-badge">
               {companies.length} Accounts
             </span>
           </div>
-          <p style={{ color: 'var(--text-muted)', fontSize: '0.6875rem', marginTop: '2px' }}>
+          <p className="acp-subtitle">
             Manage customer accounts and internal information.
           </p>
         </div>
 
         {/* Compact Right Controls: Search + Add */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-          <div className="search-input-box" style={{ width: '180px', minWidth: '140px' }}>
+        <div className="acp-controls">
+          <div className="search-input-box acp-search-box">
             <Search size={13} className="search-icon-inside" />
             <input
               type="text"
-              className="form-input"
-              style={{ fontSize: '0.75rem', padding: '5px 8px 5px 28px', height: 'auto' }}
+              className="form-input acp-search-input"
               placeholder="Search by name or ID..."
               value={searchTerm}
               onChange={(e) => { setSearchTerm(e.target.value); setCompPage(1); }}
@@ -209,19 +241,19 @@ const AdminCompaniesPage = () => {
           <table className="vopro-table-compact">
             <thead>
               <tr>
-                <th style={{ width: '40px' }}>#</th>
-                <th style={{ width: '220px' }}>Customer</th>
+                <th className="acp-col-index">#</th>
+                <th className="acp-col-customer">Customer</th>
                 <th>Email</th>
                 <th>Contact Number</th>
-                <th style={{ width: '110px' }}>Status</th>
-                <th style={{ textAlign: 'right', width: '220px' }}>Actions</th>
+                <th className="acp-col-status">Status</th>
+                <th className="acp-col-actions">Actions</th>
               </tr>
             </thead>
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan={5} style={{ textAlign: 'center', padding: '28px', color: 'var(--text-muted)' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+                  <td colSpan={5} className="acp-table-state-cell">
+                    <div className="acp-loading-inner">
                       <Loader2 size={16} className="spin-icon" />
                       <span>Loading customer accounts...</span>
                     </div>
@@ -229,7 +261,7 @@ const AdminCompaniesPage = () => {
                 </tr>
               ) : filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={5} style={{ textAlign: 'center', padding: '28px', color: 'var(--text-muted)' }}>
+                  <td colSpan={5} className="acp-table-state-cell">
                     No customer accounts found matching "{searchTerm}".
                   </td>
                 </tr>
@@ -237,51 +269,47 @@ const AdminCompaniesPage = () => {
                 paginated.map((comp) => {
                   const isActive = comp.accountStatus === 'Active';
                   return (
-                    <tr key={comp._id} style={{ cursor: 'pointer' }} onClick={() => navigate(`/admin/companies/${comp._id}`)}>
-                      <td style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: '500' }}>
+                    <tr key={comp._id} className="acp-table-row" onClick={() => navigate(`/admin/companies/${comp._id}`)}>
+                      <td className="acp-cell-index">
                         {(compPage - 1) * COMP_PER_PAGE + paginated.indexOf(comp) + 1}
                       </td>{/* Customer ID + Name combined */}
                       <td>
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                        <div className="acp-customer-cell">
                           {/* Name + (ID) on one line */}
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                            <span style={{ fontWeight: '700', color: 'var(--text-main)', fontSize: '0.8125rem' }} className="capitalize-first">
-                              {comp.primaryUserName || comp.companyName || '—'}
+                          <div className="acp-customer-name-row">
+                            <span className="capitalize-first acp-customer-name">
+                              {comp.companyName || comp.primaryUserName || '—'}
                             </span>
                           </div>
                           {/* Icons just below */}
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '3px' }} onClick={e => e.stopPropagation()}>
+                          <div className="acp-quick-actions" onClick={e => e.stopPropagation()}>
                             <button
-                              className="btn btn-secondary btn-sm"
-                              style={{ padding: '3px 6px' }}
+                              className="btn btn-secondary btn-sm acp-quick-btn"
                               title="Activity"
                               onClick={() => setActivityCompany(comp)}
                             >
-                              <History size={11} style={{ color: '#6D2CF9' }} />
+                              <History size={11} className="acp-icon-purple" />
                             </button>
                             <button
-                              className="btn btn-secondary btn-sm"
-                              style={{ padding: '3px 6px' }}
+                              className="btn btn-secondary btn-sm acp-quick-btn"
                               title="Upload Document"
                               onClick={() => setUploadDocCompany(comp)}
                             >
-                              <UploadCloud size={11} style={{ color: '#0891B2' }} />
+                              <UploadCloud size={11} className="acp-icon-cyan" />
                             </button>
                             <button
-                              className="btn btn-secondary btn-sm"
-                              style={{ padding: '3px 6px' }}
+                              className="btn btn-secondary btn-sm acp-quick-btn"
                               title="Notes"
                               onClick={() => setNoteCompany(comp)}
                             >
-                              <StickyNote size={11} style={{ color: '#EA580C' }} />
+                              <StickyNote size={11} className="acp-icon-orange" />
                             </button>
                             <button
-                              className="btn btn-secondary btn-sm"
-                              style={{ padding: '3px 6px' }}
+                              className="btn btn-secondary btn-sm acp-quick-btn"
                               title="Documents"
                               onClick={() => setDocsCompany(comp)}
                             >
-                              <FileText size={11} style={{ color: '#0891B2' }} />
+                              <FileText size={11} className="acp-icon-cyan" />
                             </button>
                           </div>
                         </div>
@@ -289,9 +317,9 @@ const AdminCompaniesPage = () => {
 
                       {/* Email */}
                       <td>
-                        <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
+                        <span className="acp-cell-text">
                           {(() => {
-                            const e = comp.primaryUserEmail || comp.billingContact?.email || '—';
+                            const e = comp.mainContactEmail || comp.primaryUserEmail || comp.billingContact?.email || '—';
                             return e === '—' ? e : e.charAt(0).toUpperCase() + e.slice(1);
                           })()}
                         </span>
@@ -299,8 +327,8 @@ const AdminCompaniesPage = () => {
 
                       {/* Contact Number */}
                       <td>
-                        <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
-                          {comp.primaryUserPhone || comp.phone || comp.billingContact?.phone || '—'}
+                        <span className="acp-cell-text">
+                          {comp.phone || comp.primaryUserPhone || comp.billingContact?.phone || '—'}
                         </span>
                       </td>
 
@@ -313,39 +341,35 @@ const AdminCompaniesPage = () => {
                       </td>
 
                       {/* Actions */}
-                      <td style={{ textAlign: 'right' }} onClick={e => e.stopPropagation()}>
-                        <div style={{ display: 'inline-flex', gap: '6px', alignItems: 'center' }}>
+                      <td className="acp-actions-cell" onClick={e => e.stopPropagation()}>
+                        <div className="acp-actions-group">
                           <button
-                            className="btn btn-secondary btn-sm"
-                            style={{ padding: '5px 8px' }}
+                            className="btn btn-secondary btn-sm acp-action-btn"
                             title="View Account"
                             onClick={() => navigate(`/admin/companies/${comp._id}`)}
                           >
-                            <Eye size={13} style={{ color: '#6D2CF9' }} />
+                            <Eye size={13} className="acp-icon-purple" />
                           </button>
                           <button
-                            className="btn btn-secondary btn-sm"
-                            style={{ padding: '5px 8px' }}
+                            className="btn btn-secondary btn-sm acp-action-btn"
                             title="Edit Account"
                             onClick={() => setEditingCompanyId(comp._id)}
                           >
-                            <Edit3 size={13} style={{ color: '#6D2CF9' }} />
+                            <Edit3 size={13} className="acp-icon-purple" />
                           </button>
                           <button
-                            className="btn btn-secondary btn-sm"
-                            style={{ padding: '5px 8px' }}
+                            className="btn btn-secondary btn-sm acp-action-btn"
                             title="Add Account Details"
                             onClick={() => setDetailsCompany(comp)}
                           >
-                            <PlusCircle size={13} style={{ color: '#7C3AED' }} />
+                            <PlusCircle size={13} className="acp-icon-violet" />
                           </button>
                           <button
-                            className="btn btn-secondary btn-sm"
-                            style={{ padding: '5px 8px' }}
+                            className="btn btn-secondary btn-sm acp-action-btn"
                             title="Delete Customer"
                             onClick={() => handleDeleteCompany(comp._id, comp.primaryUserName || comp.companyName)}
                           >
-                            <Trash2 size={13} style={{ color: '#EF4444' }} />
+                            <Trash2 size={13} className="acp-icon-danger" />
                           </button>
                           <div className="status-switch-group" onClick={e => e.stopPropagation()}>
                             <button
@@ -458,103 +482,202 @@ const AdminCompaniesPage = () => {
         />
       )}
 
-      {/* Toast */}
-      <Toast message={toast.msg} type={toast.type} onClose={() => setToast({ msg: '', type: 'success' })} />
-
-      {/* Simple Add Customer Modal */}
+      {/* Add Customer (Company-Based) Modal */}
       {showCreateModal && (
         <div className="modal-overlay" onClick={() => setShowCreateModal(false)}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            <div style={{
-              padding: '16px 20px',
-              borderBottom: '1px solid #F1F5F9',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-            }}>
+          <div className="modal-content acp-create-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="acp-create-modal-header">
               <div>
-                <div style={{ fontSize: '0.9375rem', fontWeight: '800', color: 'var(--text-main)' }}>Add Customer</div>
-                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '2px' }}>Create a new customer account</div>
+                <div className="acp-create-modal-title">Add Customer Company</div>
+                <div className="acp-create-modal-subtitle">Create a company-based customer account</div>
               </div>
               <button
                 onClick={() => setShowCreateModal(false)}
-                style={{ background: '#F1F5F9', border: 'none', borderRadius: '8px', width: '28px', height: '28px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: 'var(--text-muted)' }}
+                className="acp-modal-close-btn"
               >
                 <X size={15} />
               </button>
             </div>
 
             {createError && (
-              <div className="scan-progress-banner" style={{ background: 'var(--danger-light)', color: 'var(--danger)', margin: '14px 16px 0' }}>
+              <div className="scan-progress-banner acp-create-error-banner">
                 <AlertCircle size={14} />
                 <span>{createError}</span>
               </div>
             )}
 
             <form onSubmit={handleCreateCompany}>
-              <div className="modal-body">
-                <div className="form-group">
-                  <label className="form-label">Customer Name *</label>
-                  <input
-                    type="text" className="form-input"
-                    style={formErrors.contactName ? { borderColor: '#EF4444' } : {}}
-                    placeholder="e.g. John Davis"
-                    value={contactName}
-                    onChange={(e) => { setContactName(e.target.value); setFormErrors(p => ({ ...p, contactName: '' })); }}
-                  />
-                  {formErrors.contactName && <span style={{ color: '#EF4444', fontSize: '0.75rem', marginTop: '4px', display: 'block' }}>{formErrors.contactName}</span>}
-                </div>
-
-                <div className="form-group">
-                  <label className="form-label">Email *</label>
-                  <input
-                    type="text" className="form-input"
-                    style={formErrors.contactEmail ? { borderColor: '#EF4444' } : {}}
-                    placeholder="e.g. john@acmetelecom.co.uk"
-                    value={contactEmail}
-                    onChange={(e) => { setContactEmail(e.target.value); setFormErrors(p => ({ ...p, contactEmail: '' })); }}
-                  />
-                  {formErrors.contactEmail && <span style={{ color: '#EF4444', fontSize: '0.75rem', marginTop: '4px', display: 'block' }}>{formErrors.contactEmail}</span>}
-                </div>
-
-                <div className="form-group">
-                  <label className="form-label">Password *</label>
-                  <div style={{ position: 'relative' }}>
+              <div className="modal-body acp-create-modal-body">
+                <div className="modal-grid-2col">
+                  <div className="form-group">
+                    <label className="form-label">Company Name *</label>
                     <input
-                      type={showPassword ? 'text' : 'password'}
-                      className="form-input"
-                      style={formErrors.contactPassword ? { borderColor: '#EF4444', paddingRight: '40px' } : { paddingRight: '40px' }}
-                      placeholder="Min. 6 characters"
-                      value={contactPassword}
-                      onChange={(e) => { setContactPassword(e.target.value); setFormErrors(p => ({ ...p, contactPassword: '' })); }}
+                      type="text"
+                      className={`form-input ${formErrors.companyName ? 'acp-input-error' : ''}`}
+                      placeholder="e.g. Acme Telecom Ltd"
+                      value={companyName}
+                      onChange={(e) => { setCompanyName(e.target.value); setFormErrors(p => ({ ...p, companyName: '' })); }}
                     />
-                    <button type="button" onClick={() => setShowPassword(!showPassword)}
-                      style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)', display: 'flex', alignItems: 'center' }}>
-                      {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
-                    </button>
+                    {formErrors.companyName && <span className="acp-field-error">{formErrors.companyName}</span>}
                   </div>
-                  {formErrors.contactPassword && <span style={{ color: '#EF4444', fontSize: '0.75rem', marginTop: '4px', display: 'block' }}>{formErrors.contactPassword}</span>}
+
+                  <div className="form-group">
+                    <label className="form-label">GSTIN</label>
+                    <input
+                      type="text" className="form-input"
+                      placeholder="e.g. 22AAAAA0000A1Z5"
+                      value={companyGstin}
+                      onChange={(e) => setCompanyGstin(e.target.value)}
+                    />
+                  </div>
+                </div>
+
+                <div className="modal-grid-2col">
+                  <div className="form-group">
+                    <label className="form-label">Main Email *</label>
+                    <input
+                      type="email"
+                      className={`form-input ${formErrors.companyEmail ? 'acp-input-error' : ''}`}
+                      placeholder="e.g. info@acmetelecom.co.uk"
+                      value={companyEmail}
+                      onChange={(e) => { setCompanyEmail(e.target.value); setFormErrors(p => ({ ...p, companyEmail: '' })); }}
+                    />
+                    {formErrors.companyEmail && <span className="acp-field-error">{formErrors.companyEmail}</span>}
+                  </div>
+
+                  <div className="form-group">
+                    <label className="form-label">Telephone *</label>
+                    <input
+                      type="text"
+                      className={`form-input ${formErrors.companyPhone ? 'acp-input-error' : ''}`}
+                      placeholder="e.g. +44 121 496 0888"
+                      value={companyPhone}
+                      onChange={(e) => { setCompanyPhone(e.target.value); setFormErrors(p => ({ ...p, companyPhone: '' })); }}
+                    />
+                    {formErrors.companyPhone && <span className="acp-field-error">{formErrors.companyPhone}</span>}
+                  </div>
+                </div>
+
+                <div className="modal-grid-2col">
+                  <div className="form-group">
+                    <label className="form-label">Website</label>
+                    <input
+                      type="text"
+                      className={`form-input ${formErrors.companyWebsite ? 'acp-input-error' : ''}`}
+                      placeholder="e.g. https://acmetelecom.co.uk"
+                      value={companyWebsite}
+                      onChange={(e) => { setCompanyWebsite(e.target.value); setFormErrors(p => ({ ...p, companyWebsite: '' })); }}
+                    />
+                    {formErrors.companyWebsite && <span className="acp-field-error">{formErrors.companyWebsite}</span>}
+                  </div>
+
+                  <div className="form-group">
+                    <label className="form-label">Status</label>
+                    <select className="form-select" value={contactStatus} onChange={(e) => setContactStatus(e.target.value)}>
+                      <option value="Active">Active</option>
+                      <option value="Pending Verification">Pending Verification</option>
+                      <option value="Suspended">Suspended</option>
+                      <option value="Inactive">Inactive</option>
+                    </select>
+                  </div>
                 </div>
 
                 <div className="form-group">
-                  <label className="form-label">Status</label>
-                  <select className="form-select" value={contactStatus} onChange={(e) => setContactStatus(e.target.value)}>
-                    <option value="Active">Active</option>
-                    <option value="Invited">Invited</option>
-                    <option value="Suspended">Suspended</option>
-                  </select>
-                </div>
-
-                <div className="form-group">
-                  <label className="form-label">Contact Number *</label>
+                  <label className="form-label">Company Address (Street)</label>
                   <input
                     type="text" className="form-input"
-                    style={formErrors.contactPhone ? { borderColor: '#EF4444' } : {}}
-                    placeholder="e.g. +44 121 496 0888"
-                    value={contactPhone}
-                    onChange={(e) => { setContactPhone(e.target.value); setFormErrors(p => ({ ...p, contactPhone: '' })); }}
+                    placeholder="e.g. 12 Corporate Way"
+                    value={companyStreet}
+                    onChange={(e) => setCompanyStreet(e.target.value)}
                   />
-                  {formErrors.contactPhone && <span style={{ color: '#EF4444', fontSize: '0.75rem', marginTop: '4px', display: 'block' }}>{formErrors.contactPhone}</span>}
+                </div>
+
+                <div className="modal-grid-2col">
+                  <div className="form-group">
+                    <label className="form-label">City</label>
+                    <input
+                      type="text" className="form-input"
+                      placeholder="e.g. London"
+                      value={companyCity}
+                      onChange={(e) => setCompanyCity(e.target.value)}
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label className="form-label">State / Province</label>
+                    <input
+                      type="text" className="form-input"
+                      placeholder="e.g. Greater London"
+                      value={companyState}
+                      onChange={(e) => setCompanyState(e.target.value)}
+                    />
+                  </div>
+                </div>
+
+                <div className="modal-grid-2col">
+                  <div className="form-group acp-form-group-flush">
+                    <label className="form-label">Postal Code</label>
+                    <input
+                      type="text" className="form-input"
+                      placeholder="e.g. EC1A 1BB"
+                      value={companyPostalCode}
+                      onChange={(e) => setCompanyPostalCode(e.target.value)}
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label className="form-label">Country</label>
+                    <input
+                      type="text" className="form-input"
+                      placeholder="e.g. United Kingdom"
+                      value={companyCountry}
+                      onChange={(e) => setCompanyCountry(e.target.value)}
+                    />
+                  </div>
+                </div>
+
+                <div className="acp-billing-section">
+                  <div className="acp-billing-title">
+                    Billing Summary
+                  </div>
+                  <div className="modal-grid-2col">
+                    <div className="form-group">
+                      <label className="form-label">Billing per Month (£)</label>
+                      <input
+                        type="number" min="0" step="0.01" className="form-input"
+                        placeholder="e.g. 1500.00"
+                        value={monthlyAmount}
+                        onChange={(e) => setMonthlyAmount(e.target.value)}
+                      />
+                    </div>
+                    <div className="form-group">
+                      <label className="form-label">Credit Period</label>
+                      <input
+                        type="text" className="form-input"
+                        placeholder="e.g. 30 Days / Net 30"
+                        value={creditPeriod}
+                        onChange={(e) => setCreditPeriod(e.target.value)}
+                      />
+                    </div>
+                  </div>
+                  <div className="modal-grid-2col">
+                    <div className="form-group acp-form-group-flush">
+                      <label className="form-label">Billing Cycle (Billing Date)</label>
+                      <input
+                        type="date"
+                        className="form-input"
+                        value={billingDate}
+                        onChange={(e) => setBillingDate(e.target.value)}
+                      />
+                    </div>
+                    <div className="form-group acp-form-group-flush">
+                      <label className="form-label">Due Date</label>
+                      <input
+                        type="date"
+                        className="form-input"
+                        value={dueDate}
+                        onChange={(e) => setDueDate(e.target.value)}
+                      />
+                    </div>
+                  </div>
                 </div>
               </div>
 

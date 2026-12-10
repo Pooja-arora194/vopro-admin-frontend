@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { X, UploadCloud, ShieldCheck, AlertCircle, Loader2 } from 'lucide-react';
 import api from '../services/api';
 import '../styles/Modals.css';
+import '../styles/AdminSharedComponents.css';
 
 const FileUploadModal = ({ onClose, onSuccess, targetCompanyId = null, isAdmin = false }) => {
   const [selectedFile, setSelectedFile] = useState(null);
@@ -84,10 +85,10 @@ const FileUploadModal = ({ onClose, onSuccess, targetCompanyId = null, isAdmin =
       <div className="modal-content" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
           <div>
-            <h3 style={{ fontSize: '1.125rem', fontWeight: '800', color: 'var(--text-main)', margin: 0 }}>
+            <h3 className="admsc-upload-title">
               Secure Document Exchange Upload
             </h3>
-            <p style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', margin: '2px 0 0' }}>
+            <p className="admsc-modal-subtitle">
               All uploaded files undergo automated anti-malware and antivirus validation.
             </p>
           </div>
@@ -99,7 +100,7 @@ const FileUploadModal = ({ onClose, onSuccess, targetCompanyId = null, isAdmin =
         <form onSubmit={handleSubmit}>
           <div className="modal-body">
             {error && (
-              <div className="scan-progress-banner" style={{ background: 'var(--danger-light)', color: 'var(--danger)', border: '1px solid var(--danger-border)', marginBottom: '18px' }}>
+              <div className="scan-progress-banner admsc-scan-error-banner">
                 <AlertCircle size={18} />
                 <span>{error}</span>
               </div>
@@ -113,7 +114,7 @@ const FileUploadModal = ({ onClose, onSuccess, targetCompanyId = null, isAdmin =
               <input
                 id="file-upload-input"
                 type="file"
-                style={{ display: 'none' }}
+                className="admsc-hidden-input"
                 onChange={handleFileChange}
                 accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.png,.jpg,.jpeg,.zip"
               />
@@ -124,19 +125,19 @@ const FileUploadModal = ({ onClose, onSuccess, targetCompanyId = null, isAdmin =
 
               {selectedFile ? (
                 <div>
-                  <div style={{ fontWeight: '700', color: 'var(--text-main)', fontSize: '0.9375rem' }}>
+                  <div className="admsc-upload-drop-title">
                     {selectedFile.name}
                   </div>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '2px' }}>
+                  <div className="admsc-upload-drop-sub-sm">
                     {(selectedFile.size / 1024).toFixed(1)} KB — Ready to upload
                   </div>
                 </div>
               ) : (
                 <div>
-                  <div style={{ fontWeight: '700', color: 'var(--text-main)', fontSize: '0.9375rem' }}>
+                  <div className="admsc-upload-drop-title">
                     Click to select file or drag & drop here
                   </div>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '4px' }}>
+                  <div className="admsc-upload-drop-sub">
                     Supported: PDF, Word, Excel, CSV, Images, ZIP (Max 15MB)
                   </div>
                 </div>
@@ -171,12 +172,12 @@ const FileUploadModal = ({ onClose, onSuccess, targetCompanyId = null, isAdmin =
 
             {/* Admin Visibility Toggle */}
             {isAdmin && (
-              <div className="modal-highlight-box" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <div className="modal-highlight-box admsc-upload-vis-box">
                 <div>
-                  <div style={{ fontSize: '0.8125rem', fontWeight: '700', color: 'var(--text-main)' }}>
+                  <div className="admsc-upload-vis-title">
                     Make Visible to Customer
                   </div>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                  <div className="admsc-upload-vis-sub">
                     Customer will be able to see and download this file once security scan passes.
                   </div>
                 </div>
@@ -196,7 +197,7 @@ const FileUploadModal = ({ onClose, onSuccess, targetCompanyId = null, isAdmin =
                 {scanStep === 'scanning' && <Loader2 size={20} className="spin-icon" color="var(--warning)" />}
                 {scanStep === 'clean' && <ShieldCheck size={20} color="var(--success)" />}
 
-                <div style={{ fontSize: '0.8125rem' }}>
+                <div className="admsc-scan-text">
                   {scanStep === 'uploading' && <strong>Encrypting and transmitting file securely...</strong>}
                   {scanStep === 'scanning' && (
                     <span>
@@ -204,7 +205,7 @@ const FileUploadModal = ({ onClose, onSuccess, targetCompanyId = null, isAdmin =
                     </span>
                   )}
                   {scanStep === 'clean' && (
-                    <strong style={{ color: '#065F46' }}>
+                    <strong className="admsc-scan-clean-text">
                       Security check passed! 0 threats detected. File published.
                     </strong>
                   )}

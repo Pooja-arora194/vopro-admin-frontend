@@ -3,6 +3,7 @@ import { X, Printer, Download, Receipt, Building2, Calendar } from 'lucide-react
 import StatusBadge from './StatusBadge';
 import '../styles/Modals.css';
 import '../styles/AdminInvoices.css';
+import '../styles/AdminInvoiceModals.css';
 
 const AdminInvoiceViewModal = ({
   invoice,
@@ -24,30 +25,28 @@ const AdminInvoiceViewModal = ({
   return (
     <div className="modal-overlay" onClick={onClose}>
       <div
-        className="modal-content"
-        style={{ maxWidth: '800px', maxHeight: '92vh', display: 'flex', flexDirection: 'column' }}
+        className="modal-content aim-modal-800-flex"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Top Bar */}
         <div className="modal-header no-print">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <div className="modal-header-icon-box" style={{ background: 'rgba(109, 44, 249, 0.1)', color: '#6D2CF9' }}>
+          <div className="aim-header-title-row">
+            <div className="modal-header-icon-box aim-icon-purple">
               <Receipt size={18} />
             </div>
             <div>
-              <h3 style={{ margin: 0, fontSize: '1.0625rem', fontWeight: '800', color: 'var(--text-main)' }}>
+              <h3 className="aim-header-title-md">
                 Tax Invoice Statement: {invoice.invoiceNumber}
               </h3>
-              <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+              <p className="aim-header-subtitle">
                 Official customer billing document
               </p>
             </div>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div className="aim-header-actions">
             <button
-              className="btn btn-secondary btn-sm"
+              className="btn btn-secondary btn-sm aim-btn-icon-sm"
               onClick={handlePrint}
-              style={{ display: 'flex', alignItems: 'center', gap: '5px' }}
             >
               <Printer size={14} />
               <span>Print / PDF</span>
@@ -61,22 +60,21 @@ const AdminInvoiceViewModal = ({
         {/* Printable Invoice Target */}
         <div
           id="printable-invoice-target"
-          className="printable-invoice-container"
-          style={{ overflowY: 'auto', flex: 1 }}
+          className="printable-invoice-container aim-scroll-body"
         >
           {/* Brand Header — Customer info left, Invoice info right */}
           <div className="invoice-brand-row">
             <div>
-              <div style={{ fontSize: '0.875rem', fontWeight: '800', color: '#0F071D' }}>
+              <div className="aim-view-company-name">
                 {(() => {
                   const n = company.companyName || company.primaryUserName || '—';
                   return n === '—' ? n : n.charAt(0).toUpperCase() + n.slice(1);
                 })()}
               </div>
-              <div style={{ fontSize: '0.6875rem', color: '#475569', marginTop: '2px' }}>
-                Account Ref: <strong style={{ color: '#6D2CF9' }}>{company.accountNumber || ''}</strong>
+              <div className="aim-view-account-ref">
+                Account Ref: <strong className="aim-text-purple">{company.accountNumber || ''}</strong>
               </div>
-              <div style={{ fontSize: '0.6875rem', color: '#64748B', marginTop: '4px', lineHeight: '1.5' }}>
+              <div className="aim-view-company-details">
                 {company.billingContact?.name && <div>Attn: {company.billingContact.name}</div>}
                 {(company.billingContact?.email || company.email) && <div>{company.billingContact?.email || company.email}</div>}
                 {company.address?.street && <div>{company.address.street}</div>}
@@ -87,16 +85,16 @@ const AdminInvoiceViewModal = ({
               </div>
             </div>
 
-            <div style={{ textAlign: 'right' }}>
-              <div style={{ fontSize: '0.8125rem', fontWeight: '900', color: '#0F071D', letterSpacing: '0.04em' }}>
+            <div className="aim-text-right">
+              <div className="aim-view-tax-title">
                 TAX INVOICE
               </div>
-              <div style={{ fontFamily: 'monospace', fontSize: '0.75rem', fontWeight: '800', color: '#6D2CF9', marginTop: '2px' }}>
+              <div className="aim-view-inv-num">
                 {invoice.invoiceNumber}
               </div>
-              <div style={{ fontSize: '0.6875rem', color: '#64748B', marginTop: '4px', lineHeight: '1.5' }}>
+              <div className="aim-view-inv-dates">
                 Issued: <strong>{new Date(invoice.invoiceDate).toLocaleDateString()}</strong><br />
-                Due Date: <strong style={{ color: invoice.status === 'Overdue' ? '#EF4444' : '#0F071D' }}>
+                Due Date: <strong className={invoice.status === 'Overdue' ? 'aim-view-due-overdue' : 'aim-view-due-normal'}>
                   {new Date(invoice.dueDate).toLocaleDateString()}
                 </strong>
               </div>
@@ -107,10 +105,10 @@ const AdminInvoiceViewModal = ({
           <table className="invoice-preview-items">
             <thead>
               <tr>
-                <th style={{ width: '45%' }}>Description of Telecom Services</th>
-                <th style={{ textAlign: 'center', width: '15%' }}>Quantity</th>
-                <th style={{ textAlign: 'right', width: '20%' }}>Unit Price</th>
-                <th style={{ textAlign: 'right', width: '20%' }}>Amount</th>
+                <th className="aim-col-45">Description of Telecom Services</th>
+                <th className="aim-col-15-center">Quantity</th>
+                <th className="aim-col-20-right">Unit Price</th>
+                <th className="aim-col-20-right">Amount</th>
               </tr>
             </thead>
             <tbody>
@@ -118,23 +116,23 @@ const AdminInvoiceViewModal = ({
                 items.map((it, idx) => (
                   <tr key={idx}>
                     <td>
-                      <div style={{ color: '#0F071D' }}>{it.description}</div>
+                      <div className="aim-text-ink">{it.description}</div>
                     </td>
-                    <td style={{ textAlign: 'center', color: '#475569' }}>{it.quantity}</td>
-                    <td style={{ textAlign: 'right', fontFamily: 'monospace', color: '#475569' }}>
+                    <td className="aim-view-td-qty">{it.quantity}</td>
+                    <td className="aim-view-td-money">
                       £{Number(it.unitPrice || 0).toFixed(2)}
                     </td>
-                    <td style={{ textAlign: 'right', fontFamily: 'monospace', color: '#475569' }}>
+                    <td className="aim-view-td-money">
                       £{Number(it.total || (it.quantity * it.unitPrice) || 0).toFixed(2)}
                     </td>
                   </tr>
                 ))
               ) : (
                 <tr>
-                  <td style={{ color: '#0F071D' }}>Enterprise Telecommunications Billing Period</td>
-                  <td style={{ textAlign: 'center' }}>1</td>
-                  <td style={{ textAlign: 'right', fontFamily: 'monospace' }}>£{total.toFixed(2)}</td>
-                  <td style={{ textAlign: 'right', fontFamily: 'monospace' }}>£{total.toFixed(2)}</td>
+                  <td className="aim-text-ink">Enterprise Telecommunications Billing Period</td>
+                  <td className="aim-text-center">1</td>
+                  <td className="aim-view-td-money-plain">£{total.toFixed(2)}</td>
+                  <td className="aim-view-td-money-plain">£{total.toFixed(2)}</td>
                 </tr>
               )}
             </tbody>
@@ -143,17 +141,17 @@ const AdminInvoiceViewModal = ({
           {/* Totals Box */}
           <div className="invoice-preview-totals">
             <div className="invoice-preview-totals-box">
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.6875rem', color: '#475569' }}>
+              <div className="aim-view-total-row">
                 <span>Subtotal (Net):</span>
-                <span style={{ fontFamily: 'monospace' }}>£{Number(subtotal).toFixed(2)}</span>
+                <span className="aim-mono">£{Number(subtotal).toFixed(2)}</span>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.6875rem', color: '#475569' }}>
+              <div className="aim-view-total-row">
                 <span>VAT @ 20.0%:</span>
-                <span style={{ fontFamily: 'monospace' }}>£{Number(tax).toFixed(2)}</span>
+                <span className="aim-mono">£{Number(tax).toFixed(2)}</span>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', fontWeight: '600', color: '#0F071D', borderTop: '1px solid #E2E8F0', paddingTop: '8px', marginTop: '4px' }}>
+              <div className="aim-view-total-due-row">
                 <span>Total Amount Due:</span>
-                <span style={{ color: '#0F071D', fontFamily: 'monospace' }}>
+                <span className="aim-view-total-due-val">
                   £{Number(total).toFixed(2)}
                 </span>
               </div>
@@ -167,9 +165,8 @@ const AdminInvoiceViewModal = ({
             Close
           </button>
           <button
-            className="btn btn-primary"
+            className="btn btn-primary aim-btn-icon-md"
             onClick={handlePrint}
-            style={{ display: 'flex', alignItems: 'center', gap: '6px' }}
           >
             <Printer size={15} />
             <span>Print Tax Invoice</span>

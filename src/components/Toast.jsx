@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { CheckCircle2, Trash2, AlertCircle, X } from 'lucide-react';
+import '../styles/AdminSharedComponents.css';
 
 const icons = {
   success: <CheckCircle2 size={16} />,
@@ -7,10 +8,10 @@ const icons = {
   error:   <AlertCircle size={16} />,
 };
 
-const colors = {
-  success: { bg: '#F0FDF4', border: '#86EFAC', color: '#15803D' },
-  delete:  { bg: '#FEF2F2', border: '#FCA5A5', color: '#B91C1C' },
-  error:   { bg: '#FEF2F2', border: '#FCA5A5', color: '#B91C1C' },
+const toastTypeClass = {
+  success: 'admsc-toast-success',
+  delete:  'admsc-toast-delete',
+  error:   'admsc-toast-error',
 };
 
 const Toast = ({ message, type = 'success', onClose }) => {
@@ -22,43 +23,16 @@ const Toast = ({ message, type = 'success', onClose }) => {
 
   if (!message) return null;
 
-  const c = colors[type] || colors.success;
+  const variantClass = toastTypeClass[type] || toastTypeClass.success;
 
   return (
-    <>
-      <style>{`
-        @keyframes toastIn {
-          from { opacity: 0; transform: translateY(-16px); }
-          to   { opacity: 1; transform: translateY(0); }
-        }
-      `}</style>
-      <div style={{
-        position: 'fixed',
-        top: '24px',
-        right: '28px',
-        zIndex: 99999,
-        display: 'flex',
-        alignItems: 'center',
-        gap: '10px',
-        padding: '12px 16px',
-        background: c.bg,
-        border: `1px solid ${c.border}`,
-        borderRadius: '12px',
-        boxShadow: '0 8px 28px rgba(0,0,0,0.12)',
-        color: c.color,
-        fontSize: '0.875rem',
-        fontWeight: '600',
-        minWidth: '260px',
-        maxWidth: '400px',
-        animation: 'toastIn 0.2s ease',
-      }}>
-        <span style={{ flexShrink: 0 }}>{icons[type]}</span>
-        <span style={{ flex: 1 }}>{message}</span>
-        <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', color: c.color, padding: 0, display: 'flex', marginLeft: '4px' }}>
-          <X size={14} />
-        </button>
-      </div>
-    </>
+    <div className={`admsc-toast ${variantClass}`}>
+      <span className="admsc-shrink-0">{icons[type]}</span>
+      <span className="admsc-flex-1">{message}</span>
+      <button onClick={onClose} className="admsc-toast-close">
+        <X size={14} />
+      </button>
+    </div>
   );
 };
 

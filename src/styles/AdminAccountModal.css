@@ -407,3 +407,324 @@
   .acc-add-contact-form { padding: 12px; }
   .acc-contact-row   { flex-direction: column; align-items: flex-start; gap: 6px; }
 }
+
+/* ==========================================================================
+   AdminAccountModal Component Classes
+   ========================================================================== */
+
+.adm-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.adm-icon-orange {
+  color: #FF6633;
+}
+
+.adm-loading-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+
+.adm-loading-spinner {
+  margin: 0 auto 12px;
+}
+
+.adm-banner-error {
+  background: var(--danger-light);
+  color: var(--danger);
+}
+
+.adm-banner-error-mb {
+  background: var(--danger-light);
+  color: var(--danger);
+  border: 1px solid var(--danger-border);
+  margin-bottom: 16px;
+}
+
+.adm-banner-error-mb12 {
+  background: var(--danger-light);
+  color: var(--danger);
+  margin-bottom: 12px;
+}
+
+.adm-banner-success-mb {
+  background: var(--success-light);
+  color: var(--success);
+  border: 1px solid var(--success-border);
+  margin-bottom: 16px;
+}
+
+.adm-plan-highlight-row {
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.adm-renewal-row {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.adm-plan-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.adm-mb-20 {
+  margin-bottom: 20px;
+}
+
+.adm-office-section {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(109, 44, 249, 0.08);
+}
+
+.adm-office-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 0.8125rem;
+}
+
+.adm-info-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.adm-info-row-start {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.adm-info-row-muted {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+}
+
+.adm-info-row-start-muted {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--text-secondary);
+}
+
+.adm-pin-icon {
+  margin-top: 2px;
+}
+
+.adm-website-link {
+  color: #6D2CF9;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.adm-right-col-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.adm-billing-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.8125rem;
+}
+
+.adm-billing-officer-name {
+  font-weight: 700;
+  color: var(--text-main);
+  margin-top: 2px;
+}
+
+.adm-manager-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.8125rem;
+}
+
+.adm-manager-name {
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.adm-manager-meta {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.adm-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.adm-contacts-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.adm-tab-heading {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 800;
+}
+
+.adm-tab-sub {
+  margin: 2px 0 0;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.adm-add-contact-title {
+  font-weight: 700;
+  font-size: 0.8125rem;
+  margin-bottom: 12px;
+  color: #6D2CF9;
+}
+
+.adm-checkbox-row {
+  display: flex;
+  gap: 20px;
+  margin: 10px 0 14px;
+  flex-wrap: wrap;
+}
+
+.adm-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.adm-add-contact-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.adm-contacts-empty {
+  text-align: center;
+  padding: 36px;
+  color: var(--text-muted);
+}
+
+.adm-role-badge {
+  font-size: 0.625rem;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.adm-badge-primary {
+  background: rgba(109, 44, 249, 0.15);
+  color: #6D2CF9;
+}
+
+.adm-badge-billing {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10B981;
+}
+
+.adm-badge-signatory {
+  background: rgba(255, 102, 51, 0.15);
+  color: #FF6633;
+}
+
+.adm-contact-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.adm-contact-role-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.adm-history-header {
+  margin-bottom: 14px;
+}
+
+.adm-audit-table-wrap {
+  border: 1px solid rgba(109, 44, 249, 0.12);
+  border-radius: 10px;
+}
+
+.adm-audit-col-ts {
+  width: 150px;
+}
+
+.adm-audit-ts {
+  white-space: nowrap;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.adm-audit-field {
+  color: var(--text-main);
+}
+
+.adm-audit-old {
+  color: #94A3B8;
+}
+
+.adm-audit-new {
+  color: #6D2CF9;
+  font-weight: 600;
+}
+
+.adm-audit-author {
+  font-size: 0.6875rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #F1F5F9;
+  color: #475569;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.adm-audit-empty {
+  text-align: center;
+  padding: 24px;
+  color: var(--text-muted);
+}
+
+.adm-footer-account-id {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.adm-footer-account-num {
+  color: #6D2CF9;
+}
+
+.adm-footer-actions {
+  display: flex;
+  gap: 10px;
+}

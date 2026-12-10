@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import api from '../services/api';
-import Toast from '../components/Toast';
+import toast from 'react-hot-toast';
 import {
   StickyNote, PlusCircle, Lock, Pin, Clock,
   User, Edit2, Trash2, Building2, Loader2,
-  Search, History, ChevronDown, ChevronUp,
-  AlertTriangle, CheckCircle2, X
+  Search, History, ChevronDown, ChevronUp, ChevronRight,
+  ChevronsDown, ChevronsUp, AlertTriangle, CheckCircle2, X
 } from 'lucide-react';
 import InternalNoteModal from '../components/InternalNoteModal';
 import '../styles/AdminDashboard.css';
@@ -25,9 +25,8 @@ const AdminNotesPage = () => {
   const [loading, setLoading] = useState(true);
   const [showNoteModal, setShowNoteModal] = useState(false);
   const [editingNote, setEditingNote] = useState(null);
-  const [feedback, setFeedback] = useState('');
-  const [feedbackType, setFeedbackType] = useState('success');
   const [expandedAmendments, setExpandedAmendments] = useState({});
+  const [expandedNotes, setExpandedNotes] = useState({});
   const [deleteConfirm, setDeleteConfirm] = useState(null); // { id, title }
 
   useEffect(() => {
@@ -54,18 +53,37 @@ const AdminNotesPage = () => {
 
   useEffect(() => { fetchNotes(); }, [selectedCompId, categoryFilter, searchTerm]);
 
-  const showToast = (msg, type = 'success') => { setFeedback(msg); setFeedbackType(type); ; };
+  const showToast = (msg, type = 'success') => {
+    if (type === 'delete' || type === 'error') toast.error(msg);
+    else toast.success(msg);
+  };
 
   const handleDeleteNote = async (noteId, noteTitle) => {
     try {
       const res = await api.delete(`/internal-notes/${noteId}`);
       if (res.data.success) { showToast('Note deleted successfully.', 'delete'); fetchNotes(); }
-    } catch (err) { alert('Failed to delete note.'); }
+    } catch (err) { toast.error('Failed to delete note.'); }
     setDeleteConfirm(null);
   };
 
   const toggleAmendments = (noteId) =>
     setExpandedAmendments(prev => ({ ...prev, [noteId]: !prev[noteId] }));
+
+  const sortedNotes = [...notes].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+  const allNotesExpanded = sortedNotes.length > 0 && sortedNotes.every(n => !!expandedNotes[n._id]);
+
+  const toggleNote = (noteId) =>
+    setExpandedNotes(prev => ({ ...prev, [noteId]: !prev[noteId] }));
+
+  const toggleAllNotes = () => {
+    if (allNotesExpanded) {
+      setExpandedNotes({});
+    } else {
+      const next = {};
+      sortedNotes.forEach(n => { next[n._id] = true; });
+      setExpandedNotes(next);
+    }
+  };
 
   const totalNotes  = notes.length;
   const pinnedCount = notes.filter(n => n.pinned).length;
@@ -132,23 +150,18 @@ const AdminNotesPage = () => {
         </div>
       </div>
 
-      {/* Toast */}
-      <Toast message={feedback} type={feedbackType} onClose={() => setFeedback('')} />
-
       {/* Filters — single row */}
       <div className="notes-filter-bar">
         <select
-          className="form-select"
-          style={{ width: '150px', fontSize: '0.75rem', padding: '5px 8px', height: 'auto' }}
+          className="form-select admnotes-filter-select admnotes-filter-company"
           value={selectedCompId}
           onChange={e => setSelectedCompId(e.target.value)}>
-          <option value="All">All Customers</option>
-          {companies.map(c => <option key={c._id} value={c._id}>{c.primaryUserName || c.billingContact?.name || c.companyName || c.accountNumber}</option>)}
+          <option value="All">All Companies</option>
+          {companies.map(c => <option key={c._id} value={c._id}>{c.companyName || c.primaryUserName || c.billingContact?.name || c.accountNumber}</option>)}
         </select>
 
         <select
-          className="form-select"
-          style={{ width: '140px', fontSize: '0.75rem', padding: '5px 8px', height: 'auto' }}
+          className="form-select admnotes-filter-select admnotes-filter-category"
           value={categoryFilter}
           onChange={e => setCategoryFilter(e.target.value)}>
           {categories.map(c => <option key={c} value={c}>{c === 'All' ? 'All Categories' : c}</option>)}
@@ -157,8 +170,7 @@ const AdminNotesPage = () => {
         <div className="notes-search-box">
           <Search size={13} className="notes-search-icon" />
           <input type="text"
-            className="form-select"
-            style={{ width: '150px', fontSize: '0.75rem', padding: '5px 8px 5px 26px', height: 'auto' }}
+            className="form-select admnotes-search-input"
             placeholder="Search notes..."
             value={searchTerm} onChange={e => setSearchTerm(e.target.value)} />
         </div>
@@ -167,6 +179,17 @@ const AdminNotesPage = () => {
           <button className="btn btn-secondary btn-sm"
             onClick={() => { setSelectedCompId('All'); setCategoryFilter('All'); setSearchTerm(''); }}>
             Reset
+          </button>
+        )}
+
+        {sortedNotes.length > 0 && (
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm admnotes-expand-all-btn"
+            onClick={toggleAllNotes}
+          >
+            {allNotesExpanded ? <ChevronsUp size={13} /> : <ChevronsDown size={13} />}
+            <span>{allNotesExpanded ? 'Collapse All' : 'Expand All'}</span>
           </button>
         )}
       </div>
@@ -179,7 +202,7 @@ const AdminNotesPage = () => {
         </div>
       ) : notes.length === 0 ? (
         <div className="notes-empty">
-          <StickyNote size={32} color="#6D2CF9" style={{ opacity: 0.5 }} />
+          <StickyNote size={32} color="#6D2CF9" className="admnotes-empty-icon" />
           <div className="notes-empty-title">No notes found</div>
           <button className="btn btn-primary btn-sm"
             onClick={() => { setEditingNote(null); setShowNoteModal(true); }}>
@@ -188,34 +211,53 @@ const AdminNotesPage = () => {
         </div>
       ) : (
         <div className="notes-list">
-          {notes.map(note => {
+          {sortedNotes.map(note => {
             const hasAmendments = note.amendments?.length > 0;
             const isExpanded = !!expandedAmendments[note._id];
+            const isNoteExpanded = !!expandedNotes[note._id];
             const author = note.author?.name || note.authorName || 'VoPro Staff';
 
             return (
               <div key={note._id} className={`note-item ${note.pinned ? 'note-item-pinned' : ''}`}>
 
-                {/* Top row */}
-                <div className="note-item-top">
-                  <div className="note-item-tags">
-                    {note.pinned && (
-                      <Pin size={13} color="#FF6633" />
-                    )}
+                {/* Collapsible Header Row */}
+                <div className="note-collapse-header" onClick={() => toggleNote(note._id)}>
+                  <div className="note-collapse-left">
+                    {isNoteExpanded
+                      ? <ChevronDown size={15} color="#6D2CF9" className="admnotes-icon-shrink" />
+                      : <ChevronRight size={15} color="#64748B" className="admnotes-icon-shrink" />
+                    }
+                    {note.pinned && <Pin size={13} color="#FF6633" className="admnotes-icon-shrink" />}
+                    <span className="note-item-title capitalize-first admnotes-item-title">
+                      {note.title}
+                    </span>
                     {note.company && (
-                      <span className="note-company-tag"
-                        onClick={() => navigate(`/admin/companies/${note.company._id || note.company}`)}>
+                      <span
+                        className="note-company-tag"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          navigate(`/admin/companies/${note.company._id || note.company}`);
+                        }}
+                      >
                         <Building2 size={10} />
                         <span className="capitalize-first">
-                          {note.company.primaryUserName || note.company.billingContact?.name || note.company.companyName || note.company.accountNumber || '—'}
+                          {note.company.companyName || note.company.primaryUserName || note.company.billingContact?.name || note.company.accountNumber || '—'}
                         </span>
                       </span>
                     )}
                   </div>
-                  <div className="note-item-actions">
+                  <div className="note-item-actions" onClick={(e) => e.stopPropagation()}>
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm note-action-btn"
+                      title={isNoteExpanded ? 'Collapse' : 'Expand'}
+                      onClick={() => toggleNote(note._id)}
+                    >
+                      {isNoteExpanded ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
+                    </button>
                     <button className="btn btn-secondary btn-sm note-action-btn"
                       onClick={() => { setEditingNote(note); setShowNoteModal(true); }}>
-                      <Edit2 size={12} style={{ color: '#6D2CF9' }} />
+                      <Edit2 size={12} className="admnotes-edit-icon" />
                     </button>
                     <button className="btn btn-secondary btn-sm note-action-btn note-delete-btn"
                       onClick={() => setDeleteConfirm({ id: note._id, title: note.title })}>
@@ -224,49 +266,51 @@ const AdminNotesPage = () => {
                   </div>
                 </div>
 
-                {/* Title row */}
-                <div className="note-item-title capitalize-first" style={{ marginBottom: '6px' }}>{note.title}</div>
+                {/* Expanded Body */}
+                {isNoteExpanded && (
+                  <div className="note-item-body">
+                    {/* Content */}
+                    <div className="note-item-content">{note.content}</div>
 
-                {/* Content */}
-                <div className="note-item-content">{note.content}</div>
-
-                {/* Footer — date, author, amendments */}
-                <div className="note-item-footer">
-                  <div className="note-item-meta">
-                    <span className="note-item-author">
-                      <User size={12} color="#6D2CF9" />
-                      <span>{author}</span>
-                    </span>
-                    <span className="note-meta-sep">·</span>
-                    <span className="note-item-time">
-                      <Clock size={11} />
-                      {new Date(note.createdAt).toLocaleString()}
-                    </span>
-                  </div>
-
-                  {hasAmendments && (
-                    <button className="note-amendments-btn"
-                      onClick={() => toggleAmendments(note._id)}>
-                      <History size={11} />
-                      <span>{note.amendments.length} Amendment{note.amendments.length > 1 ? 's' : ''}</span>
-                      {isExpanded ? <ChevronUp size={11} /> : <ChevronDown size={11} />}
-                    </button>
-                  )}
-                </div>
-
-                {/* Amendments */}
-                {hasAmendments && isExpanded && (
-                  <div className="note-amendments-trail">
-                    {[...note.amendments].reverse().map((am, i) => (
-                      <div key={i} className="note-amendment-item">
-                        <div className="note-amendment-header">
-                          <span className="note-amendment-by">{am.amendedByName || am.amendedBy?.name || 'VoPro Staff'}</span>
-                          <span className="note-amendment-time"><Clock size={10} />{new Date(am.amendedAt).toLocaleString()}</span>
-                        </div>
-                        {am.reason && <div className="note-amendment-reason">Reason: {am.reason}</div>}
-                        <div className="note-amendment-prev">"{am.previousContent}"</div>
+                    {/* Footer — date, author, amendments */}
+                    <div className="note-item-footer">
+                      <div className="note-item-meta">
+                        <span className="note-item-author">
+                          <User size={12} color="#6D2CF9" />
+                          <span>{author}</span>
+                        </span>
+                        <span className="note-meta-sep">·</span>
+                        <span className="note-item-time">
+                          <Clock size={11} />
+                          {new Date(note.createdAt).toLocaleString()}
+                        </span>
                       </div>
-                    ))}
+
+                      {hasAmendments && (
+                        <button className="note-amendments-btn"
+                          onClick={() => toggleAmendments(note._id)}>
+                          <History size={11} />
+                          <span>{note.amendments.length} Amendment{note.amendments.length > 1 ? 's' : ''}</span>
+                          {isExpanded ? <ChevronUp size={11} /> : <ChevronDown size={11} />}
+                        </button>
+                      )}
+                    </div>
+
+                    {/* Amendments */}
+                    {hasAmendments && isExpanded && (
+                      <div className="note-amendments-trail">
+                        {[...note.amendments].reverse().map((am, i) => (
+                          <div key={i} className="note-amendment-item">
+                            <div className="note-amendment-header">
+                              <span className="note-amendment-by">{am.amendedByName || am.amendedBy?.name || 'VoPro Staff'}</span>
+                              <span className="note-amendment-time"><Clock size={10} />{new Date(am.amendedAt).toLocaleString()}</span>
+                            </div>
+                            {am.reason && <div className="note-amendment-reason">Reason: {am.reason}</div>}
+                            <div className="note-amendment-prev">"{am.previousContent}"</div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
@@ -288,27 +332,27 @@ const AdminNotesPage = () => {
       {/* Delete Confirm Modal */}
       {deleteConfirm && (
         <div className="modal-overlay" onClick={() => setDeleteConfirm(null)}>
-          <div className="modal-content" style={{ maxWidth: '400px' }} onClick={e => e.stopPropagation()}>
+          <div className="modal-content admnotes-delete-modal" onClick={e => e.stopPropagation()}>
             <div className="modal-header">
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <div className="modal-header-icon-box" style={{ background: 'rgba(239,68,68,0.1)', color: '#EF4444' }}>
+              <div className="admnotes-delete-header-left">
+                <div className="modal-header-icon-box admnotes-delete-icon-box">
                   <Trash2 size={18} />
                 </div>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: '700' }}>Delete Note</h3>
-                  <p style={{ margin: '2px 0 0', fontSize: '0.75rem', color: 'var(--text-muted)' }}>This action cannot be undone</p>
+                  <h3 className="admnotes-delete-title">Delete Note</h3>
+                  <p className="admnotes-delete-subtitle">This action cannot be undone</p>
                 </div>
               </div>
               <button className="modal-close-btn" onClick={() => setDeleteConfirm(null)}><X size={16} /></button>
             </div>
             <div className="modal-body">
-              <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', margin: 0 }}>
+              <p className="admnotes-delete-msg">
                 Are you sure you want to delete <strong>"{deleteConfirm.title}"</strong>?
               </p>
             </div>
             <div className="modal-footer">
               <button className="btn btn-secondary btn-sm" onClick={() => setDeleteConfirm(null)}>Cancel</button>
-              <button className="btn btn-sm" style={{ background: '#EF4444', color: '#fff', border: 'none' }}
+              <button className="btn btn-sm admnotes-delete-confirm-btn"
                 onClick={() => handleDeleteNote(deleteConfirm.id, deleteConfirm.title)}>
                 <Trash2 size={13} /> <span>Delete</span>
               </button>

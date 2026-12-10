@@ -2,6 +2,7 @@ import React from 'react';
 import { X, Printer } from 'lucide-react';
 import StatusBadge from './StatusBadge';
 import '../styles/Modals.css';
+import '../styles/AdminInvoiceModals.css';
 
 const InvoiceModal = ({ invoice, onClose }) => {
   if (!invoice) return null;
@@ -12,11 +13,11 @@ const InvoiceModal = ({ invoice, onClose }) => {
 
   return (
     <div className="modal-overlay" onClick={onClose}>
-      <div className="modal-content" style={{ maxWidth: '750px' }} onClick={(e) => e.stopPropagation()}>
+      <div className="modal-content aim-modal-750" onClick={(e) => e.stopPropagation()}>
         {/* Modal Header */}
         <div className="modal-header">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <h3 style={{ fontSize: '1.125rem', fontWeight: '800', color: 'var(--text-main)', margin: 0 }}>
+          <div className="aim-header-title-row">
+            <h3 className="aim-header-title-lg">
               Tax Invoice {invoice.invoiceNumber}
             </h3>
             <StatusBadge status={invoice.status} />
@@ -31,31 +32,31 @@ const InvoiceModal = ({ invoice, onClose }) => {
           {/* Header Banner */}
           <div className="invoice-brand-row">
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span style={{ fontSize: '1.5rem', fontWeight: '900', color: 'var(--primary)', letterSpacing: '-0.02em' }}>
+              <div className="aim-brand-title-row">
+                <span className="aim-brand-vopro">
                   VoPro
                 </span>
-                <span style={{ fontSize: '0.875rem', fontWeight: '700', color: 'var(--text-secondary)' }}>
+                <span className="aim-brand-sub">
                   Telecommunications Ltd
                 </span>
               </div>
-              <div style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', marginTop: '4px', lineHeight: '1.4' }}>
+              <div className="aim-brand-addr">
                 VoPro Tower, 100 Bishopsgate<br />
                 London EC2N 4AG, United Kingdom<br />
                 VAT Reg: GB 948 2018 33 | Co. Reg: 08392019
               </div>
             </div>
 
-            <div style={{ textAlign: 'right' }}>
-              <div style={{ fontSize: '1.25rem', fontWeight: '800', color: 'var(--text-main)' }}>
+            <div className="aim-text-right">
+              <div className="aim-invoice-label">
                 INVOICE
               </div>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.9375rem', fontWeight: '700', color: 'var(--primary)' }}>
+              <div className="aim-invoice-num-mono">
                 {invoice.invoiceNumber}
               </div>
-              <div style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', marginTop: '4px' }}>
+              <div className="aim-invoice-dates">
                 Issued: {new Date(invoice.invoiceDate).toLocaleDateString()}<br />
-                Due: <strong style={{ color: invoice.status === 'Overdue' ? 'var(--danger)' : 'var(--text-main)' }}>
+                Due: <strong className={invoice.status === 'Overdue' ? 'aim-due-overdue' : 'aim-due-normal'}>
                   {new Date(invoice.dueDate).toLocaleDateString()}
                 </strong>
               </div>
@@ -63,34 +64,34 @@ const InvoiceModal = ({ invoice, onClose }) => {
           </div>
 
           {/* Billed To / Account Information */}
-          <div className="modal-highlight-box modal-grid-2col" style={{ gap: '20px' }}>
+          <div className="modal-highlight-box modal-grid-2col aim-gap-20">
             <div>
-              <div style={{ fontSize: '0.6875rem', fontWeight: '700', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '4px' }}>
+              <div className="aim-meta-kicker">
                 Billed To Customer:
               </div>
-              <div style={{ fontWeight: '700', fontSize: '0.9375rem', color: 'var(--text-main)' }}>
+              <div className="aim-billed-company">
                 {invoice.company?.companyName || 'Apex Logistics UK Ltd'}
               </div>
-              <div style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
+              <div className="aim-billed-ref">
                 Account Ref: <strong>{invoice.company?.accountNumber || 'VP-CUST'}</strong>
               </div>
-              <div style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', marginTop: '2px' }}>
+              <div className="aim-billed-addr">
                 {invoice.company?.billingContact?.address || 'United Kingdom'}
               </div>
             </div>
 
-            <div style={{ textAlign: 'right' }}>
-              <div style={{ fontSize: '0.6875rem', fontWeight: '700', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '4px' }}>
+            <div className="aim-text-right">
+              <div className="aim-meta-kicker">
                 Payment Status:
               </div>
-              <div style={{ marginBottom: '6px' }}>
+              <div className="aim-mb-6">
                 <StatusBadge status={invoice.status} />
               </div>
-              <div style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
+              <div className="aim-terms-text">
                 Terms: <strong>Net 30 Days</strong>
               </div>
               {invoice.paidAt && (
-                <div style={{ fontSize: '0.75rem', color: 'var(--success)', marginTop: '4px', fontWeight: '600' }}>
+                <div className="aim-settled-text">
                   Settled on {new Date(invoice.paidAt).toLocaleDateString()}
                 </div>
               )}
@@ -98,13 +99,13 @@ const InvoiceModal = ({ invoice, onClose }) => {
           </div>
 
           {/* Itemized Breakdown Table */}
-          <table className="vopro-table" style={{ marginBottom: '24px' }}>
+          <table className="vopro-table aim-mb-24">
             <thead>
               <tr>
-                <th style={{ width: '55%' }}>Description / Service Provision</th>
-                <th style={{ textAlign: 'center' }}>Qty</th>
-                <th style={{ textAlign: 'right' }}>Unit Price</th>
-                <th style={{ textAlign: 'right' }}>Amount</th>
+                <th className="aim-col-55">Description / Service Provision</th>
+                <th className="aim-text-center">Qty</th>
+                <th className="aim-text-right">Unit Price</th>
+                <th className="aim-text-right">Amount</th>
               </tr>
             </thead>
             <tbody>
@@ -112,17 +113,17 @@ const InvoiceModal = ({ invoice, onClose }) => {
                 invoice.items.map((item, idx) => (
                   <tr key={idx}>
                     <td>
-                      <div style={{ fontWeight: '600', color: 'var(--text-main)' }}>
+                      <div className="aim-item-desc">
                         {item.description}
                       </div>
                     </td>
-                    <td style={{ textAlign: 'center', color: 'var(--text-secondary)' }}>
+                    <td className="aim-item-qty">
                       {item.quantity}
                     </td>
-                    <td style={{ textAlign: 'right', fontFamily: 'var(--font-mono)' }}>
+                    <td className="aim-item-price">
                       £{Number(item.unitPrice).toFixed(2)}
                     </td>
-                    <td style={{ textAlign: 'right', fontWeight: '700', fontFamily: 'var(--font-mono)' }}>
+                    <td className="aim-item-total">
                       £{Number(item.total).toFixed(2)}
                     </td>
                   </tr>
@@ -130,9 +131,9 @@ const InvoiceModal = ({ invoice, onClose }) => {
               ) : (
                 <tr>
                   <td>VoPro Unified Telephony Recurring Cloud PBX & Trunking Retainer</td>
-                  <td style={{ textAlign: 'center' }}>1</td>
-                  <td style={{ textAlign: 'right' }}>£{Number(invoice.amount * 0.833).toFixed(2)}</td>
-                  <td style={{ textAlign: 'right' }}>£{Number(invoice.amount * 0.833).toFixed(2)}</td>
+                  <td className="aim-text-center">1</td>
+                  <td className="aim-text-right">£{Number(invoice.amount * 0.833).toFixed(2)}</td>
+                  <td className="aim-text-right">£{Number(invoice.amount * 0.833).toFixed(2)}</td>
                 </tr>
               )}
             </tbody>
@@ -143,19 +144,19 @@ const InvoiceModal = ({ invoice, onClose }) => {
             <div className="invoice-totals-box">
               <div className="invoice-total-line">
                 <span>Subtotal:</span>
-                <span style={{ fontFamily: 'var(--font-mono)' }}>
+                <span className="aim-font-mono">
                   £{Number(invoice.subtotal || invoice.amount * 0.833).toFixed(2)}
                 </span>
               </div>
               <div className="invoice-total-line">
                 <span>UK VAT (20.0%):</span>
-                <span style={{ fontFamily: 'var(--font-mono)' }}>
+                <span className="aim-font-mono">
                   £{Number(invoice.tax || invoice.amount * 0.167).toFixed(2)}
                 </span>
               </div>
               <div className="invoice-grand-total">
                 <span>Total Amount:</span>
-                <span style={{ color: 'var(--primary)', fontFamily: 'var(--font-mono)' }}>
+                <span className="aim-grand-total-val">
                   £{Number(invoice.amount).toFixed(2)}
                 </span>
               </div>
@@ -164,7 +165,7 @@ const InvoiceModal = ({ invoice, onClose }) => {
 
           {/* Bank Payment Information Box */}
           <div className="bank-details-box">
-            <div style={{ fontWeight: '700', color: 'var(--text-main)', marginBottom: '4px' }}>
+            <div className="aim-bank-title">
               BACS / Electronic Bank Transfer Instructions:
             </div>
             <div>Bank: Barclays Corporate Banking UK | Sort Code: 20-00-00 | Account No: 83920192</div>

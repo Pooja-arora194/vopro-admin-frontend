@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { X, Save, AlertCircle, History, Lock, Loader2, Building2, Clock, User } from 'lucide-react';
 import api from '../services/api';
 import '../styles/Modals.css';
+import '../styles/AdminSharedComponents.css';
 
 const InternalNoteModal = ({
   companyId: initialCompanyId = '',
@@ -61,7 +62,7 @@ const InternalNoteModal = ({
     e.preventDefault();
     setError(null);
     const errs = {};
-    if (!isEditing && !selectedCompanyId) errs.company = 'Please select a customer account';
+    if (!isEditing && !selectedCompanyId) errs.company = 'Please select a company';
     if (!title.trim() || title.trim().length < 3) errs.title = 'Subject must be at least 3 characters';
     if (!content.trim() || content.trim().length < 10) errs.content = 'Content must be at least 10 characters';
     if (isEditing && content.trim() !== note.content.trim() && !reason.trim()) errs.reason = 'Reason is required for amendments';
@@ -108,15 +109,15 @@ const InternalNoteModal = ({
 
   return (
     <div className="modal-overlay" onClick={onClose}>
-      <div className="modal-content" style={{ maxWidth: '720px', maxHeight: '92vh', display: 'flex', flexDirection: 'column' }} onClick={(e) => e.stopPropagation()}>
+      <div className="modal-content admsc-note-modal-content" onClick={(e) => e.stopPropagation()}>
         {/* Modal Header */}
         <div className="modal-header">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <div className="admsc-modal-title-row">
             <div className="modal-header-icon-box modal-header-icon-warning">
               <Lock size={18} />
             </div>
             <div>
-              <h3 style={{ fontSize: '1.0625rem', fontWeight: '800', color: 'var(--text-main)', margin: 0 }}>
+              <h3 className="admsc-modal-title-lg">
                 {isEditing ? 'Private Internal Note' : 'Add Private Internal Account Note'}
               </h3>
             </div>
@@ -127,22 +128,22 @@ const InternalNoteModal = ({
         </div>
 
         {/* Modal Form */}
-        <form onSubmit={handleSubmit} style={{ overflowY: 'auto', padding: '20px', flex: 1 }}>
+        <form onSubmit={handleSubmit} className="admsc-note-form">
           {error && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 14px', background: '#FEF2F2', border: '1px solid #FCA5A5', borderRadius: '8px', color: '#B91C1C', fontSize: '0.8125rem', marginBottom: '16px' }}>
-              <AlertCircle size={16} style={{ flexShrink: 0 }} />
+            <div className="admsc-error-banner">
+              <AlertCircle size={16} className="admsc-shrink-0" />
               <span>{error}</span>
             </div>
           )}
 
           {/* Row 1: Customer Account + Note Title */}
-          <div className="modal-grid-2col" style={{ marginBottom: '16px' }}>
+          <div className="modal-grid-2col admsc-mb-16">
             {/* Customer Account - always show when companies available */}
             {(companies.length > 0) ? (
               <div className="form-group">
-                <label className="form-label" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <label className="form-label admsc-label-icon-row">
                   <Building2 size={13} color="#6D2CF9" />
-                  <span>Customer Account *</span>
+                  <span>Company *</span>
                 </label>
                 {isEditing ? (
                   <select
@@ -152,7 +153,7 @@ const InternalNoteModal = ({
                   >
                     {companies.map((c) => (
                       <option key={c._id} value={c._id}>
-                        {c.primaryUserName || c.billingContact?.name || c.companyName} ({c.accountNumber})
+                        {c.companyName || c.primaryUserName || c.billingContact?.name} ({c.accountNumber})
                       </option>
                     ))}
                   </select>
@@ -161,12 +162,11 @@ const InternalNoteModal = ({
                     className="form-select"
                     value={selectedCompanyId}
                     onChange={(e) => setSelectedCompanyId(e.target.value)}
-
                   >
-                    <option value="">-- Select Customer Account --</option>
+                    <option value="">-- Select Company --</option>
                     {companies.map((c) => (
                       <option key={c._id} value={c._id}>
-                        {c.primaryUserName || c.billingContact?.name || c.companyName} ({c.accountNumber})
+                        {c.companyName || c.primaryUserName || c.billingContact?.name} ({c.accountNumber})
                       </option>
                     ))}
                   </select>
@@ -177,18 +177,17 @@ const InternalNoteModal = ({
               <label className="form-label">Note Subject / Interaction Title *</label>
               <input
                 type="text"
-                className="form-input"
-                style={fieldErrors.title ? { borderColor: '#EF4444' } : {}}
+                className={`form-input${fieldErrors.title ? ' admsc-input-error' : ''}`}
                 placeholder="Enter note subject"
                 value={title}
                 onChange={(e) => { setTitle(e.target.value); setFieldErrors(p => ({ ...p, title: '' })); }}
               />
-              {fieldErrors.title && <span style={{ color: '#EF4444', fontSize: '0.75rem', marginTop: '4px', display: 'block' }}>{fieldErrors.title}</span>}
+              {fieldErrors.title && <span className="admsc-field-error">{fieldErrors.title}</span>}
             </div>
           </div>
 
           {/* Row 2: Category + Priority */}
-          <div className="modal-grid-2col" style={{ marginBottom: '16px' }}>
+          <div className="modal-grid-2col admsc-mb-16">
             <div className="form-group">
               <label className="form-label">Category</label>
               <select
@@ -217,21 +216,20 @@ const InternalNoteModal = ({
           </div>
 
           {/* Note Content */}
-          <div className="form-group" style={{ marginBottom: '16px' }}>
+          <div className="form-group admsc-mb-16">
             <label className="form-label"><span>Note & Discussion Details *</span></label>
             <textarea
-              className="form-textarea"
+              className={`form-textarea${fieldErrors.content ? ' admsc-input-error' : ''}`}
               rows={6}
-              style={fieldErrors.content ? { borderColor: '#EF4444' } : {}}
               placeholder="Record detailed notes..."
               value={content}
               onChange={(e) => { setContent(e.target.value); setFieldErrors(p => ({ ...p, content: '' })); }}
             />
-            {fieldErrors.content && <span style={{ color: '#EF4444', fontSize: '0.75rem', marginTop: '4px', display: 'block' }}>{fieldErrors.content}</span>}
+            {fieldErrors.content && <span className="admsc-field-error">{fieldErrors.content}</span>}
           </div>
 
           {/* Pin Checkbox */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 12px', background: '#FFFBF9', border: '1px solid rgba(255, 102, 51, 0.25)', borderRadius: '8px', marginBottom: '16px' }}>
+          <div className="admsc-pin-box">
             <input
               type="checkbox"
               id="pin-note-checkbox"
@@ -239,23 +237,23 @@ const InternalNoteModal = ({
               checked={pinned}
               onChange={(e) => setPinned(e.target.checked)}
             />
-            <label htmlFor="pin-note-checkbox" style={{ fontSize: '0.8125rem', fontWeight: '700', color: '#B45309', cursor: 'pointer', margin: 0 }}>
+            <label htmlFor="pin-note-checkbox" className="admsc-pin-label">
               Pin note to top of this customer's account timeline
             </label>
           </div>
 
           {/* Revision History (Chronological Amendments) */}
           {note?.amendments && note.amendments.length > 0 && (
-            <div style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '8px', padding: '14px 16px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.8125rem', fontWeight: '800', color: 'var(--text-main)', marginBottom: '10px' }}>
+            <div className="admsc-amendments-box">
+              <div className="admsc-amendments-title">
                 <History size={16} color="#6D2CF9" />
                 <span>Chronological Amendment History ({note.amendments.length} revision{note.amendments.length > 1 ? 's' : ''}):</span>
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <div className="admsc-amendments-list">
                 {[...note.amendments].reverse().map((am, idx) => (
-                  <div key={idx} style={{ padding: '8px 10px', background: '#FFFFFF', borderRadius: '6px', border: '1px solid #E2E8F0', fontSize: '0.75rem' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--text-muted)', marginBottom: '4px' }}>
-                      <span style={{ fontWeight: '700', color: '#0F071D' }}>
+                  <div key={idx} className="admsc-amendment-item">
+                    <div className="admsc-amendment-meta">
+                      <span className="admsc-amendment-author">
                         Amended by: {am.amendedByName || am.amendedBy?.name || 'VoPro Staff'}
                       </span>
                       <span>
@@ -263,11 +261,11 @@ const InternalNoteModal = ({
                       </span>
                     </div>
                     {am.reason && (
-                      <div style={{ color: '#B45309', fontWeight: '600', marginBottom: '4px' }}>
+                      <div className="admsc-amendment-reason">
                         Reason: {am.reason}
                       </div>
                     )}
-                    <div style={{ color: 'var(--text-secondary)', fontStyle: 'italic', background: '#F8F9FD', padding: '6px 8px', borderRadius: '4px', whiteSpace: 'pre-wrap' }}>
+                    <div className="admsc-amendment-prev">
                       "{am.previousContent}"
                     </div>
                   </div>
@@ -282,7 +280,7 @@ const InternalNoteModal = ({
           <button type="button" className="btn btn-secondary" onClick={onClose} disabled={loading}>
             Cancel
           </button>
-          <button type="button" className="btn btn-primary" onClick={handleSubmit} disabled={loading} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+          <button type="button" className="btn btn-primary admsc-btn-icon-row" onClick={handleSubmit} disabled={loading}>
             {loading ? (
               <>
                 <Loader2 size={15} className="spin-icon" />

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import Toast from '../components/Toast';
+import toast from 'react-hot-toast';
 import Pagination from '../components/Pagination';
 import {
   Receipt,
@@ -26,7 +26,6 @@ const AdminInvoicesPage = () => {
   const [showCreate, setShowCreate] = useState(false);
   const [editingInvoice, setEditingInvoice] = useState(null);
   const [viewingInvoice, setViewingInvoice] = useState(null);
-  const [feedback, setFeedback] = useState('');
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [filters, setFilters] = useState({ status: 'All', search: '', companyId: 'All' });
   const [invPage, setInvPage] = useState(1);
@@ -69,10 +68,10 @@ const AdminInvoicesPage = () => {
   }, []);
 
   const showFeedback = (msg) => {
-    setFeedback(msg);
+    toast.success(msg);
   };
 
-  const handleDelete = async (id, number) => {
+  const handleDelete = (id, number) => {
     setDeleteTarget({ id, number });
   };
 
@@ -80,11 +79,11 @@ const AdminInvoicesPage = () => {
     if (!deleteTarget) return;
     try {
       await api.delete(`/invoices/${deleteTarget.id}`);
-      showFeedback(`Invoice ${deleteTarget.number} deleted successfully.`);
+      toast.success(`Invoice ${deleteTarget.number} deleted successfully.`);
       setDeleteTarget(null);
       fetchInvoices();
     } catch (e) {
-      showFeedback('Failed to delete invoice.');
+      toast.error('Failed to delete invoice.');
       setDeleteTarget(null);
     }
   };
@@ -95,9 +94,9 @@ const AdminInvoicesPage = () => {
       setInvoices(prev =>
         prev.map(inv => inv._id === id ? { ...inv, status: newStatus } : inv)
       );
-      showFeedback(`Status updated to ${newStatus}.`);
+      toast.success(`Status updated to ${newStatus}.`);
     } catch (e) {
-      alert('Failed to update status.');
+      toast.error('Failed to update status.');
     }
   };
 
@@ -110,11 +109,11 @@ const AdminInvoicesPage = () => {
   const invTotalPages = Math.ceil(invoices.length / INV_PER_PAGE);
   const paginatedInvoices = invoices.slice((invPage - 1) * INV_PER_PAGE, invPage * INV_PER_PAGE);
 
-  const statusSelectStyle = (status) => {
-    if (status === 'Paid') return { background: 'rgba(16,185,129,0.1)', color: '#047857', borderColor: 'rgba(16,185,129,0.3)' };
-    if (status === 'Due') return { background: 'rgba(245,158,11,0.1)', color: '#B45309', borderColor: 'rgba(245,158,11,0.3)' };
-    if (status === 'Overdue') return { background: 'rgba(239,68,68,0.1)', color: '#B91C1C', borderColor: 'rgba(239,68,68,0.3)' };
-    return { background: '#F1F5F9', color: '#64748B', borderColor: '#CBD5E1' };
+  const statusSelectClass = (status) => {
+    if (status === 'Paid') return 'status-select-paid';
+    if (status === 'Due') return 'status-select-due';
+    if (status === 'Overdue') return 'status-select-overdue';
+    return 'status-select-cancelled';
   };
 
   return (
@@ -123,15 +122,15 @@ const AdminInvoicesPage = () => {
       {/* Page Header */}
       <div className="admin-invoices-header-bar">
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <h1 style={{ fontSize: '1rem', fontWeight: '700', color: 'var(--text-main)', margin: 0 }}>
+          <div className="admininv-title-row">
+            <h1 className="admininv-page-title">
               Invoices &amp; Billing
             </h1>
-            <span style={{ fontSize: '0.6875rem', background: 'rgba(109,44,249,0.1)', color: '#6D2CF9', padding: '2px 8px', borderRadius: '20px', fontWeight: '700' }}>
+            <span className="admininv-count-pill">
               {invoices.length} Total
             </span>
           </div>
-          <p style={{ color: 'var(--text-muted)', fontSize: '0.6875rem', marginTop: '2px', marginBottom: 0 }}>
+          <p className="admininv-page-subtitle">
             Create, view, edit and manage customer invoices.
           </p>
         </div>
@@ -144,10 +143,10 @@ const AdminInvoicesPage = () => {
             <Receipt size={20} />
           </div>
           <div>
-            <div style={{ fontSize: '0.9375rem', fontWeight: '800', color: '#0F071D' }}>
+            <div className="admininv-stat-val admininv-stat-val-dark">
               £{totalBilled.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </div>
-            <div style={{ fontSize: '0.6875rem', color: 'var(--text-muted)', fontWeight: '600' }}>Total Billed</div>
+            <div className="admininv-stat-label">Total Billed</div>
           </div>
         </div>
         <div className="admin-invoice-stat-card">
@@ -155,10 +154,10 @@ const AdminInvoicesPage = () => {
             <Receipt size={20} />
           </div>
           <div>
-            <div style={{ fontSize: '0.9375rem', fontWeight: '800', color: '#047857' }}>
+            <div className="admininv-stat-val admininv-stat-val-mint">
               £{totalPaid.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </div>
-            <div style={{ fontSize: '0.6875rem', color: 'var(--text-muted)', fontWeight: '600' }}>Total Paid</div>
+            <div className="admininv-stat-label">Total Paid</div>
           </div>
         </div>
         <div className="admin-invoice-stat-card">
@@ -166,10 +165,10 @@ const AdminInvoicesPage = () => {
             <Receipt size={20} />
           </div>
           <div>
-            <div style={{ fontSize: '0.9375rem', fontWeight: '800', color: '#B45309' }}>
+            <div className="admininv-stat-val admininv-stat-val-amber">
               £{totalDue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </div>
-            <div style={{ fontSize: '0.6875rem', color: 'var(--text-muted)', fontWeight: '600' }}>Outstanding Due</div>
+            <div className="admininv-stat-label">Outstanding Due</div>
           </div>
         </div>
         <div className="admin-invoice-stat-card">
@@ -177,45 +176,39 @@ const AdminInvoicesPage = () => {
             <Receipt size={20} />
           </div>
           <div>
-            <div style={{ fontSize: '0.9375rem', fontWeight: '800', color: '#B91C1C' }}>
+            <div className="admininv-stat-val admininv-stat-val-red">
               £{totalOverdue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </div>
-            <div style={{ fontSize: '0.6875rem', color: 'var(--text-muted)', fontWeight: '600' }}>Overdue</div>
+            <div className="admininv-stat-label">Overdue</div>
           </div>
         </div>
       </div>
 
-      {/* Toast */}
-      <Toast message={feedback} type={feedback?.includes('delet') ? 'delete' : 'success'} onClose={() => setFeedback('')} />
-
       {/* Filter Row */}
       <div className="admin-invoices-filter-row">
         <div className="admin-invoices-filters-left">
-          <div style={{ position: 'relative' }}>
-            <Search size={14} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
+          <div className="admininv-search-wrap">
+            <Search size={14} className="admininv-search-icon" />
             <input
               type="text"
-              className="form-input"
-              style={{ paddingLeft: '28px', width: '160px', fontSize: '0.75rem', padding: '5px 8px 5px 28px', height: 'auto' }}
+              className="form-input admininv-search-input"
               placeholder="Search invoice number..."
               value={filters.search}
               onChange={e => setFilters(f => ({ ...f, search: e.target.value }))}
             />
           </div>
           <select
-            className="form-select"
-            style={{ width: '150px', fontSize: '0.75rem', padding: '5px 8px', height: 'auto' }}
+            className="form-select admininv-filter-select admininv-filter-company"
             value={filters.companyId}
             onChange={e => setFilters(f => ({ ...f, companyId: e.target.value }))}
           >
-            <option value="All">All Customers</option>
+            <option value="All">All Companies</option>
             {companies.map(c => (
-              <option key={c._id} value={c._id}>{c.primaryUserName || c.billingContact?.name || c.companyName} ({c.accountNumber})</option>
+              <option key={c._id} value={c._id}>{c.companyName || c.primaryUserName || c.billingContact?.name} ({c.accountNumber})</option>
             ))}
           </select>
           <select
-            className="form-select"
-            style={{ width: '120px', fontSize: '0.75rem', padding: '5px 8px', height: 'auto' }}
+            className="form-select admininv-filter-select admininv-filter-status"
             value={filters.status}
             onChange={e => setFilters(f => ({ ...f, status: e.target.value }))}
           >
@@ -235,9 +228,8 @@ const AdminInvoicesPage = () => {
           )}
         </div>
         <button
-          className="btn btn-primary btn-sm"
+          className="btn btn-primary btn-sm admininv-new-btn"
           onClick={() => setShowCreate(true)}
-          style={{ display: 'flex', alignItems: 'center', gap: '6px', whiteSpace: 'nowrap' }}
         >
           <Plus size={14} />
           <span>New Invoice</span>
@@ -250,21 +242,21 @@ const AdminInvoicesPage = () => {
           <table className="vopro-table-compact">
             <thead>
               <tr>
-                <th style={{ width: '40px' }}>#</th>
-                <th style={{ width: '160px' }}>Invoice #</th>
-                <th style={{ width: '140px' }}>Customer</th>
-                <th style={{ width: '120px' }}>Amount (GBP)</th>
-                <th style={{ width: '120px' }}>Invoice Date</th>
-                <th style={{ width: '120px' }}>Due Date</th>
-                <th style={{ width: '130px' }}>Status</th>
-                <th style={{ textAlign: 'right', width: '100px' }}>Actions</th>
+                <th className="admininv-col-index">#</th>
+                <th className="admininv-col-num">Invoice #</th>
+                <th className="admininv-col-company">Company</th>
+                <th className="admininv-col-amount">Amount (GBP)</th>
+                <th className="admininv-col-date">Invoice Date</th>
+                <th className="admininv-col-due">Due Date</th>
+                <th className="admininv-col-status">Status</th>
+                <th className="admininv-col-actions">Actions</th>
               </tr>
             </thead>
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan={6} style={{ textAlign: 'center', padding: '40px', color: 'var(--text-muted)' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+                  <td colSpan={6} className="admininv-table-empty">
+                    <div className="admininv-loading-inner">
                       <Loader2 size={16} className="spin-icon" />
                       <span>Loading invoices...</span>
                     </div>
@@ -272,28 +264,28 @@ const AdminInvoicesPage = () => {
                 </tr>
               ) : invoices.length === 0 ? (
                 <tr>
-                  <td colSpan={6} style={{ textAlign: 'center', padding: '40px', color: 'var(--text-muted)' }}>
+                  <td colSpan={6} className="admininv-table-empty">
                     No invoices found. Click <strong>New Invoice</strong> to create one.
                   </td>
                 </tr>
               ) : (
                 paginatedInvoices.map((inv, idx) => (
                   <tr key={inv._id}>
-                    <td style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: '500' }}>
+                    <td className="admininv-cell-index">
                       {(invPage - 1) * INV_PER_PAGE + idx + 1}
                     </td>
                     {/* Invoice # */}
                     <td>
-                      <span className="invoice-number-tag" style={{ cursor: 'pointer' }}
+                      <span className="invoice-number-tag admininv-clickable"
                         onClick={() => setViewingInvoice(inv)} title="View invoice">
                         {inv.invoiceNumber}
                       </span>
                     </td>
 
-                    {/* Customer */}
+                    {/* Company */}
                     <td>
-                      <div style={{ fontSize: '0.75rem', color: 'var(--text-main)' }} className="capitalize-first">
-                        {inv.company?.primaryUserName || inv.company?.billingContact?.name || inv.company?.companyName || '—'}
+                      <div className="capitalize-first admininv-company-name">
+                        {inv.company?.companyName || inv.company?.primaryUserName || inv.company?.billingContact?.name || '—'}
                       </div>
                     </td>
 
@@ -305,22 +297,21 @@ const AdminInvoicesPage = () => {
                     </td>
 
                     {/* Invoice Date */}
-                    <td style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
+                    <td className="admininv-date-cell">
                       {new Date(inv.invoiceDate).toLocaleDateString()}
                     </td>
 
                     {/* Due Date */}
-                    <td style={{ fontSize: '0.75rem', color: inv.status === 'Overdue' ? '#EF4444' : 'var(--text-secondary)', fontWeight: inv.status === 'Overdue' ? '700' : '400' }}>
+                    <td className={`admininv-due-cell ${inv.status === 'Overdue' ? 'admininv-due-overdue' : ''}`}>
                       {new Date(inv.dueDate).toLocaleDateString()}
                     </td>
 
                     {/* Status */}
                     <td>
                       <select
-                        className="status-select-inline"
+                        className={`status-select-inline ${statusSelectClass(inv.status)}`}
                         value={inv.status}
                         onChange={e => handleStatusChange(inv._id, e.target.value)}
-                        style={statusSelectStyle(inv.status)}
                       >
                         <option value="Paid">Paid</option>
                         <option value="Due">Due</option>
@@ -330,17 +321,17 @@ const AdminInvoicesPage = () => {
                     </td>
 
                     {/* Actions — View/Download, Edit, Delete */}
-                    <td style={{ textAlign: 'right' }}>
-                      <div style={{ display: 'inline-flex', gap: '5px', alignItems: 'center' }}>
-                        <button className="btn btn-secondary btn-sm" style={{ padding: '5px 7px' }}
+                    <td className="admininv-cell-right">
+                      <div className="admininv-actions-group">
+                        <button className="btn btn-secondary btn-sm admininv-action-btn"
                           title="View / Download invoice" onClick={() => setViewingInvoice(inv)}>
-                          <Eye size={13} style={{ color: '#6D2CF9' }} />
+                          <Eye size={13} className="admininv-action-icon-purple" />
                         </button>
-                        <button className="btn btn-secondary btn-sm" style={{ padding: '5px 7px' }}
+                        <button className="btn btn-secondary btn-sm admininv-action-btn"
                           title="Edit invoice" onClick={() => setEditingInvoice(inv)}>
-                          <Edit3 size={13} style={{ color: '#6D2CF9' }} />
+                          <Edit3 size={13} className="admininv-action-icon-purple" />
                         </button>
-                        <button className="btn btn-secondary btn-sm" style={{ padding: '5px 7px', color: '#EF4444' }}
+                        <button className="btn btn-secondary btn-sm admininv-action-btn admininv-action-btn-danger"
                           title="Delete invoice" onClick={() => handleDelete(inv._id, inv.invoiceNumber)}>
                           <Trash2 size={13} />
                         </button>

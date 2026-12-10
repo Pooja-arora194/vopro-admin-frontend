@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { X, UserPlus, Save, AlertCircle, Loader2 } from 'lucide-react';
 import api from '../services/api';
 import '../styles/Modals.css';
+import '../styles/AdminSharedComponents.css';
 
 const ContactModal = ({ companyId, contact = null, onClose, onSuccess }) => {
   const isEditing = !!contact;
@@ -79,15 +80,15 @@ const ContactModal = ({ companyId, contact = null, onClose, onSuccess }) => {
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-content" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <div className="admsc-modal-title-row">
             <div className="modal-header-icon-box modal-header-icon-primary">
               <UserPlus size={20} />
             </div>
             <div>
-              <h3 style={{ fontSize: '1.0625rem', fontWeight: '800', color: 'var(--text-main)', margin: 0 }}>
+              <h3 className="admsc-modal-title-lg">
                 {isEditing ? 'Edit Authorised Contact' : 'Add New Authorised Contact'}
               </h3>
-              <p style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', margin: '2px 0 0' }}>
+              <p className="admsc-modal-subtitle">
                 Changes will be permanently recorded in the account audit history.
               </p>
             </div>
@@ -100,7 +101,7 @@ const ContactModal = ({ companyId, contact = null, onClose, onSuccess }) => {
         <form onSubmit={handleSubmit}>
           <div className="modal-body">
             {error && (
-              <div className="scan-progress-banner" style={{ background: 'var(--danger-light)', color: 'var(--danger)', border: '1px solid var(--danger-border)', marginBottom: '18px' }}>
+              <div className="scan-progress-banner admsc-scan-error-banner">
                 <AlertCircle size={18} />
                 <span>{error}</span>
               </div>
@@ -111,27 +112,25 @@ const ContactModal = ({ companyId, contact = null, onClose, onSuccess }) => {
                 <label className="form-label">Full Name *</label>
                 <input
                   type="text"
-                  className="form-input"
-                  style={errors.name ? { borderColor: '#EF4444' } : {}}
+                  className={`form-input${errors.name ? ' admsc-input-error' : ''}`}
                   placeholder="e.g. Rachel Adams"
                   value={name}
                   onChange={(e) => { setName(e.target.value); setErrors(p => ({ ...p, name: '' })); }}
                 />
-                {errors.name && <span style={{ color: '#EF4444', fontSize: '0.75rem', marginTop: '4px', display: 'block' }}>{errors.name}</span>}
+                {errors.name && <span className="admsc-field-error">{errors.name}</span>}
               </div>
 
               <div className="form-group">
                 <label className="form-label">Corporate Email Address *</label>
                 <input
                   type="email"
-                  className="form-input"
-                  style={errors.email ? { borderColor: '#EF4444' } : {}}
+                  className={`form-input${errors.email ? ' admsc-input-error' : ''}`}
                   disabled={isEditing}
                   placeholder="e.g. rachel@company.co.uk"
                   value={email}
                   onChange={(e) => { setEmail(e.target.value); setErrors(p => ({ ...p, email: '' })); }}
                 />
-                {errors.email && <span style={{ color: '#EF4444', fontSize: '0.75rem', marginTop: '4px', display: 'block' }}>{errors.email}</span>}
+                {errors.email && <span className="admsc-field-error">{errors.email}</span>}
               </div>
             </div>
 
@@ -140,13 +139,12 @@ const ContactModal = ({ companyId, contact = null, onClose, onSuccess }) => {
                 <label className="form-label">Telephone Number</label>
                 <input
                   type="text"
-                  className="form-input"
-                  style={errors.phone ? { borderColor: '#EF4444' } : {}}
+                  className={`form-input${errors.phone ? ' admsc-input-error' : ''}`}
                   placeholder="+44 (0) 20 7946 0000"
                   value={phone}
                   onChange={(e) => { setPhone(e.target.value); setErrors(p => ({ ...p, phone: '' })); }}
                 />
-                {errors.phone && <span style={{ color: '#EF4444', fontSize: '0.75rem', marginTop: '4px', display: 'block' }}>{errors.phone}</span>}
+                {errors.phone && <span className="admsc-field-error">{errors.phone}</span>}
               </div>
 
               <div className="form-group">
@@ -173,12 +171,12 @@ const ContactModal = ({ companyId, contact = null, onClose, onSuccess }) => {
             </div>
 
             {/* Authorisation Roles checkboxes */}
-            <div className="modal-highlight-box" style={{ marginTop: '10px' }}>
-              <div style={{ fontSize: '0.8125rem', fontWeight: '700', color: 'var(--text-main)', marginBottom: '10px' }}>
+            <div className="modal-highlight-box admsc-mt-10">
+              <div className="admsc-contact-roles-title">
                 Account Permissions & Designation:
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <div className="admsc-contact-roles-list">
                 <label className="checkbox-label-row">
                   <input
                     type="checkbox"

@@ -108,15 +108,15 @@ const AdminDashboard = () => {
           <div className="dash-card chart-card-wrapper">
             <div className="chart-header-row">
               <span className="dash-card-title">Invoice Amount — Last 3 Months</span>
-              <div style={{ display: 'flex', gap: '14px', alignItems: 'center' }}>
-                <span style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '0.6875rem', fontWeight: '600', color: '#10B981' }}>
-                  <span style={{ width: '10px', height: '3px', background: '#10B981', borderRadius: '2px', display: 'inline-block' }} />Paid
+              <div className="chart-legend-group">
+                <span className="chart-legend-item chart-legend-item-paid">
+                  <span className="chart-legend-line chart-legend-line-paid" />Paid
                 </span>
-                <span style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '0.6875rem', fontWeight: '600', color: '#F59E0B' }}>
-                  <span style={{ width: '10px', height: '3px', background: '#F59E0B', borderRadius: '2px', display: 'inline-block' }} />Due
+                <span className="chart-legend-item chart-legend-item-due">
+                  <span className="chart-legend-line chart-legend-line-due" />Due
                 </span>
-                <span style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '0.6875rem', fontWeight: '600', color: '#EF4444' }}>
-                  <span style={{ width: '10px', height: '3px', background: '#EF4444', borderRadius: '2px', display: 'inline-block' }} />Overdue
+                <span className="chart-legend-item chart-legend-item-overdue">
+                  <span className="chart-legend-line chart-legend-line-overdue" />Overdue
                 </span>
               </div>
             </div>
@@ -257,15 +257,15 @@ const AdminDashboard = () => {
                 </div>
                 <div className="donut-legend">
                   <div className="legend-item">
-                    <div className="legend-color-box" style={{ background: '#10B981' }} />
+                    <div className="legend-color-box legend-color-paid" />
                     <div className="legend-text">Paid</div>
                   </div>
                   <div className="legend-item">
-                    <div className="legend-color-box" style={{ background: '#F59E0B' }} />
+                    <div className="legend-color-box legend-color-due" />
                     <div className="legend-text">Due</div>
                   </div>
                   <div className="legend-item">
-                    <div className="legend-color-box" style={{ background: '#EF4444' }} />
+                    <div className="legend-color-box legend-color-overdue" />
                     <div className="legend-text">Overdue</div>
                   </div>
                 </div>
@@ -301,11 +301,11 @@ const AdminDashboard = () => {
                 </div>
                 <div className="donut-legend">
                   <div className="legend-item">
-                    <div className="legend-color-box" style={{ background: '#6D2CF9' }} />
+                    <div className="legend-color-box legend-color-visible" />
                     <div className="legend-text">Visible</div>
                   </div>
                   <div className="legend-item">
-                    <div className="legend-color-box" style={{ background: '#E2E8F0', border: '1px solid #CBD5E1' }} />
+                    <div className="legend-color-box legend-color-hidden" />
                     <div className="legend-text">Hidden</div>
                   </div>
                 </div>
@@ -323,7 +323,7 @@ const AdminDashboard = () => {
 
           <div className="stores-list">
             {topCustomers.length === 0 ? (
-              <div style={{ textAlign: 'center', padding: '20px', color: 'var(--text-muted)', fontSize: '0.8125rem' }}>
+              <div className="stores-empty-state">
                 No data yet
               </div>
             ) : (() => {
@@ -338,7 +338,7 @@ const AdminDashboard = () => {
                   <div key={i} className="store-row">
                     <span className="store-name" title={name}>{name}</span>
                     <div className="store-bar-track">
-                      <div className="store-bar-fill" style={{ width: `${pct}%` }} />
+                      <div className="store-bar-fill" ref={(el) => { if (el) el.style.width = `${pct}%`; }} />
                     </div>
                     <span className="store-value">{amt}</span>
                   </div>

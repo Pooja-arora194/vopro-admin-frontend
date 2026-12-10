@@ -13,6 +13,7 @@ import {
 import api from '../services/api';
 import '../styles/Modals.css';
 import '../styles/AdminInvoices.css';
+import '../styles/AdminInvoiceModals.css';
 
 const AdminInvoiceEditModal = ({
   invoice,
@@ -106,8 +107,7 @@ const AdminInvoiceEditModal = ({
     const errs = {};
     if (!invoiceNumber.trim()) errs.invoiceNumber = 'Invoice number is required';
     if (!dueDate) errs.dueDate = 'Due date is required';
-    const amount = Number(items[0]?.unitPrice) || 0;
-    if (amount <= 0) errs.amount = 'Amount must be greater than zero';
+    if (subtotal <= 0) errs.amount = 'Total amount must be greater than zero';
     setFieldErrors(errs);
     if (Object.keys(errs).length > 0) return;
 
@@ -137,22 +137,21 @@ const AdminInvoiceEditModal = ({
   return (
     <div className="modal-overlay" onClick={onClose}>
       <div
-        className="modal-content"
-        style={{ maxWidth: '820px', maxHeight: '92vh', display: 'flex', flexDirection: 'column' }}
+        className="modal-content aim-modal-820-flex"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
         <div className="modal-header">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <div className="modal-header-icon-box" style={{ background: 'rgba(109, 44, 249, 0.1)', color: '#6D2CF9' }}>
+          <div className="aim-header-title-row">
+            <div className="modal-header-icon-box aim-icon-purple">
               <Edit3 size={18} />
             </div>
             <div>
-              <h3 style={{ margin: 0, fontSize: '1.0625rem', fontWeight: '800', color: 'var(--text-main)' }}>
+              <h3 className="aim-header-title-md">
                 Edit Invoice {invoice.invoiceNumber}
               </h3>
-              <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                Customer: <strong>{invoice.company?.primaryUserName || invoice.company?.billingContact?.name || invoice.company?.companyName || 'Customer'}</strong> ({invoice.company?.accountNumber || 'VP-CUST'})
+              <p className="aim-header-subtitle">
+                Company: <strong>{invoice.company?.companyName || invoice.company?.primaryUserName || invoice.company?.billingContact?.name || 'Company'}</strong> ({invoice.company?.accountNumber || 'VP-CUST'})
               </p>
             </div>
           </div>
@@ -162,26 +161,25 @@ const AdminInvoiceEditModal = ({
         </div>
 
         {/* Body */}
-        <form onSubmit={handleSubmit} style={{ overflowY: 'auto', padding: '20px', flex: 1 }}>
+        <form onSubmit={handleSubmit} className="aim-form-scroll">
           {error && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 14px', background: '#FEF2F2', border: '1px solid #FCA5A5', borderRadius: '8px', color: '#B91C1C', fontSize: '0.8125rem', marginBottom: '16px' }}>
-              <AlertCircle size={16} style={{ flexShrink: 0 }} />
+            <div className="aim-error-banner">
+              <AlertCircle size={16} className="aim-shrink-0" />
               <span>{error}</span>
             </div>
           )}
 
           {/* Row 1: Invoice Number & Status */}
-          <div className="modal-grid-2col" style={{ marginBottom: '16px' }}>
+          <div className="modal-grid-2col" >
             <div className="form-group">
               <label className="form-label">Invoice Number *</label>
               <input
                 type="text"
-                className="form-input"
-                style={{ fontFamily: 'monospace', fontWeight: '700', ...(fieldErrors.invoiceNumber ? { borderColor: '#EF4444' } : {}) }}
+                className={`form-input aim-input-mono-bold ${fieldErrors.invoiceNumber ? 'aim-input-error' : ''}`}
                 value={invoiceNumber}
                 onChange={(e) => { setInvoiceNumber(e.target.value); setFieldErrors(p => ({ ...p, invoiceNumber: '' })); }}
               />
-              {fieldErrors.invoiceNumber && <span style={{ color: '#EF4444', fontSize: '0.75rem', marginTop: '4px', display: 'block' }}>{fieldErrors.invoiceNumber}</span>}
+              {fieldErrors.invoiceNumber && <span className="aim-field-error">{fieldErrors.invoiceNumber}</span>}
             </div>
 
             <div className="form-group">
@@ -200,9 +198,9 @@ const AdminInvoiceEditModal = ({
           </div>
 
           {/* Row 2: Dates */}
-          <div className="modal-grid-2col" style={{ marginBottom: '16px' }}>
+          <div className="modal-grid-2col" >
             <div className="form-group">
-              <label className="form-label" style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+              <label className="form-label aim-label-icon-5">
                 <Calendar size={12} color="#6D2CF9" />
                 <span>Issue Date</span>
               </label>
@@ -216,35 +214,118 @@ const AdminInvoiceEditModal = ({
             </div>
 
             <div className="form-group">
-              <label className="form-label" style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+              <label className="form-label aim-label-icon-5">
                 <Calendar size={12} color="#FF6633" />
                 <span>Due Date *</span>
               </label>
               <input
                 type="date"
-                className="form-input"
-                style={fieldErrors.dueDate ? { borderColor: '#EF4444' } : {}}
+                className={`form-input ${fieldErrors.dueDate ? 'aim-input-error' : ''}`}
                 value={dueDate}
                 onChange={(e) => { setDueDate(e.target.value); setFieldErrors(p => ({ ...p, dueDate: '' })); }}
               />
-              {fieldErrors.dueDate && <span style={{ color: '#EF4444', fontSize: '0.75rem', marginTop: '4px', display: 'block' }}>{fieldErrors.dueDate}</span>}
+              {fieldErrors.dueDate && <span className="aim-field-error">{fieldErrors.dueDate}</span>}
             </div>
           </div>
 
-          {/* Amount */}
-          <div className="form-group" style={{ marginBottom: '16px' }}>
-            <label className="form-label">Amount (£) *</label>
-            <input
-              type="number"
-              className="form-input"
-              style={fieldErrors.amount ? { borderColor: '#EF4444' } : {}}
-              min="0"
-              step="0.01"
-              placeholder="e.g. 1500.00"
-              value={items[0]?.unitPrice || ''}
-              onChange={(e) => { setItems([{ description: 'Invoice Amount', quantity: 1, unitPrice: Number(e.target.value) }]); setFieldErrors(p => ({ ...p, amount: '' })); }}
-            />
-            {fieldErrors.amount && <span style={{ color: '#EF4444', fontSize: '0.75rem', marginTop: '4px', display: 'block' }}>{fieldErrors.amount}</span>}
+          {/* Line Items */}
+          <div className="form-group aim-mb-8">
+            <div className="aim-items-header">
+              <label className="form-label aim-m-0">Line Items *</label>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm aim-add-item-btn"
+                onClick={handleAddItem}
+              >
+                <Plus size={13} />
+                <span>Add Item</span>
+              </button>
+            </div>
+
+            <div className="aim-items-list">
+              {items.map((item, index) => (
+                <div
+                  key={index}
+                  className="aim-item-card"
+                >
+                  <div className="aim-item-grid">
+                    <div className="form-group aim-mb-0">
+                      <label className="form-label aim-item-label">
+                        Product / Description
+                      </label>
+                      <input
+                        type="text"
+                        className="form-input"
+                        value={item.description}
+                        onChange={(e) => handleItemChange(index, 'description', e.target.value)}
+                        placeholder="e.g. Consulting services"
+                      />
+                    </div>
+
+                    <div className="form-group aim-mb-0">
+                      <label className="form-label aim-item-label">
+                        Qty
+                      </label>
+                      <input
+                        type="number"
+                        className="form-input aim-text-right"
+                        min="1"
+                        value={item.quantity}
+                        onChange={(e) => handleItemChange(index, 'quantity', e.target.value)}
+                      />
+                    </div>
+
+                    <div className="form-group aim-mb-0">
+                      <label className="form-label aim-item-label">
+                        Unit Price (£)
+                      </label>
+                      <input
+                        type="number"
+                        className="form-input aim-text-right"
+                        min="0"
+                        step="0.01"
+                        value={item.unitPrice}
+                        onChange={(e) => {
+                          handleItemChange(index, 'unitPrice', e.target.value);
+                          setFieldErrors(p => ({ ...p, amount: '' }));
+                        }}
+                      />
+                    </div>
+
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm aim-remove-item-btn"
+                      title="Remove item"
+                      onClick={() => handleRemoveItem(index)}
+                    >
+                      <Trash2 size={14} />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {fieldErrors.amount && (
+              <span className="aim-field-error aim-mt-6">
+                {fieldErrors.amount}
+              </span>
+            )}
+
+            {/* Summary Card */}
+            <div className="line-items-summary-card aim-mt-16">
+              <div className="line-items-summary-row">
+                <span>Subtotal</span>
+                <span>£{subtotal.toFixed(2)}</span>
+              </div>
+              <div className="line-items-summary-row">
+                <span>GST (20%)</span>
+                <span>£{vat.toFixed(2)}</span>
+              </div>
+              <div className="line-items-summary-row line-items-summary-total">
+                <span>Grand Total</span>
+                <span>£{grandTotal.toFixed(2)}</span>
+              </div>
+            </div>
           </div>
 
         </form>
@@ -261,10 +342,9 @@ const AdminInvoiceEditModal = ({
           </button>
           <button
             type="button"
-            className="btn btn-primary"
+            className="btn btn-primary aim-btn-icon-md"
             onClick={handleSubmit}
             disabled={loading}
-            style={{ display: 'flex', alignItems: 'center', gap: '6px' }}
           >
             {loading ? (
               <>

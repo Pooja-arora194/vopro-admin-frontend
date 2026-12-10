@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { X, Save, Building, AlertCircle, Loader2 } from 'lucide-react';
 import api from '../services/api';
 import '../styles/Modals.css';
+import '../styles/AccountEditModal.css';
 
 const AccountEditModal = ({ company, onClose, onSuccess }) => {
   const [phone, setPhone] = useState(company?.phone || '');
@@ -68,17 +69,17 @@ const AccountEditModal = ({ company, onClose, onSuccess }) => {
 
   return (
     <div className="modal-overlay" onClick={onClose}>
-      <div className="modal-content" style={{ maxWidth: '680px' }} onClick={(e) => e.stopPropagation()}>
+      <div className="modal-content acem-modal-content" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <div className="acem-header-left">
             <div className="modal-header-icon-box modal-header-icon-primary">
               <Building size={20} />
             </div>
             <div>
-              <h3 style={{ fontSize: '1.0625rem', fontWeight: '800', color: 'var(--text-main)', margin: 0 }}>
+              <h3 className="acem-header-title">
                 Update Permitted Account Details
               </h3>
-              <p style={{ fontSize: '0.8125rem', color: 'var(--text-muted)', margin: '2px 0 0' }}>
+              <p className="acem-header-subtitle">
                 All amendments will be time-stamped and logged in your account audit trail.
               </p>
             </div>
@@ -91,7 +92,7 @@ const AccountEditModal = ({ company, onClose, onSuccess }) => {
         <form onSubmit={handleSubmit}>
           <div className="modal-body">
             {error && (
-              <div className="scan-progress-banner" style={{ background: 'var(--danger-light)', color: 'var(--danger)', border: '1px solid var(--danger-border)', marginBottom: '18px' }}>
+              <div className="scan-progress-banner acem-error-banner">
                 <AlertCircle size={18} />
                 <span>{error}</span>
               </div>
@@ -102,12 +103,11 @@ const AccountEditModal = ({ company, onClose, onSuccess }) => {
               <label className="form-label">Company Legal Name (Registered)</label>
               <input
                 type="text"
-                className="form-input"
+                className="form-input acem-input-disabled"
                 disabled
                 value={company?.companyName || ''}
-                style={{ background: '#F1F5F9', color: '#64748B' }}
               />
-              <span style={{ fontSize: '0.6875rem', color: 'var(--text-muted)' }}>
+              <span className="acem-field-hint">
                 Legal entity name modifications require VoPro contract amendment.
               </span>
             </div>
@@ -179,14 +179,14 @@ const AccountEditModal = ({ company, onClose, onSuccess }) => {
             </div>
 
             {/* Billing Contact Section */}
-            <div className="modal-highlight-box" style={{ marginTop: '10px' }}>
-              <div style={{ fontSize: '0.8125rem', fontWeight: '700', color: 'var(--text-main)', marginBottom: '12px' }}>
+            <div className="modal-highlight-box acem-billing-box">
+              <div className="acem-billing-title">
                 Billing & Accounts Payable Contact Details:
               </div>
 
-              <div className="modal-grid-2col" style={{ marginBottom: '12px' }}>
+              <div className="modal-grid-2col acem-grid-mb">
                 <div>
-                  <label className="form-label" style={{ fontSize: '0.75rem' }}>Billing Contact Name</label>
+                  <label className="form-label acem-sub-label">Billing Contact Name</label>
                   <input
                     type="text"
                     className="form-input"
@@ -196,7 +196,7 @@ const AccountEditModal = ({ company, onClose, onSuccess }) => {
                 </div>
 
                 <div>
-                  <label className="form-label" style={{ fontSize: '0.75rem' }}>Billing Email</label>
+                  <label className="form-label acem-sub-label">Billing Email</label>
                   <input
                     type="email"
                     className="form-input"
@@ -208,7 +208,7 @@ const AccountEditModal = ({ company, onClose, onSuccess }) => {
 
               <div className="modal-grid-2col">
                 <div>
-                  <label className="form-label" style={{ fontSize: '0.75rem' }}>Billing Telephone</label>
+                  <label className="form-label acem-sub-label">Billing Telephone</label>
                   <input
                     type="text"
                     className="form-input"
@@ -218,7 +218,7 @@ const AccountEditModal = ({ company, onClose, onSuccess }) => {
                 </div>
 
                 <div>
-                  <label className="form-label" style={{ fontSize: '0.75rem' }}>Billing Address</label>
+                  <label className="form-label acem-sub-label">Billing Address</label>
                   <input
                     type="text"
                     className="form-input"

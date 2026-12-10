@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import '../styles/Modals.css';
 import '../styles/AdminDocuments.css';
+import '../styles/AdminDocumentModals.css';
 
 const AdminDocumentUploadModal = ({ companies = [], defaultCompanyId = '', onClose, onSuccess }) => {
   const [companyId, setCompanyId] = useState(defaultCompanyId || (companies[0]?._id || ''));
@@ -50,7 +51,7 @@ const AdminDocumentUploadModal = ({ companies = [], defaultCompanyId = '', onClo
     e.preventDefault();
     setError(null);
     const errs = {};
-    if (!companyId) errs.companyId = 'Please select a customer account';
+    if (!companyId) errs.companyId = 'Please select a company';
     if (!title.trim() || title.trim().length < 2) errs.title = 'Document title must be at least 2 characters';
     if (!file) errs.file = 'Please select a file to upload';
     setFieldErrors(errs);
@@ -97,17 +98,17 @@ const AdminDocumentUploadModal = ({ companies = [], defaultCompanyId = '', onClo
 
   return (
     <div className="modal-overlay" onClick={onClose}>
-      <div className="modal-content" style={{ maxWidth: '650px' }} onClick={(e) => e.stopPropagation()}>
+      <div className="modal-content adm-modal-650" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <div className="modal-header-icon-box" style={{ background: 'rgba(109, 44, 249, 0.12)', color: '#6D2CF9' }}>
+          <div className="adm-header-title-row">
+            <div className="modal-header-icon-box adm-icon-purple-12">
               <Upload size={18} />
             </div>
             <div>
-              <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: '800' }}>
+              <h3 className="adm-header-title-sm">
                 Upload Customer Document
               </h3>
-              <p style={{ margin: '2px 0 0', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+              <p className="adm-header-subtitle">
                 Publish contracts, SLAs, amendments or compliance files
               </p>
             </div>
@@ -119,45 +120,43 @@ const AdminDocumentUploadModal = ({ companies = [], defaultCompanyId = '', onClo
         </div>
 
         <form onSubmit={handleSubmit}>
-          <div className="modal-body" style={{ maxHeight: '75vh', overflowY: 'auto' }}>
+          <div className="modal-body adm-body-scroll-75">
             {error && (
-              <div className="scan-progress-banner" style={{ background: 'var(--danger-light)', color: 'var(--danger)', marginBottom: '14px' }}>
+              <div className="scan-progress-banner adm-error-banner">
                 <AlertCircle size={16} />
                 <span>{error}</span>
               </div>
             )}
 
             {/* Target Company + Title + Version — single row */}
-            <div className="modal-grid-3col" style={{ marginBottom: '12px' }}>
+            <div className="modal-grid-3col adm-mb-12">
               <div className="form-group">
-                <label className="form-label">Customer Account*</label>
+                <label className="form-label">Company *</label>
                 <select
-                  className="form-select"
-                  style={fieldErrors.companyId ? { borderColor: '#EF4444' } : {}}
+                  className={`form-select ${fieldErrors.companyId ? 'adm-input-error' : ''}`}
                   value={companyId}
                   onChange={(e) => { setCompanyId(e.target.value); setFieldErrors(p => ({ ...p, companyId: '' })); }}
                 >
-                  <option value="">Select customer company...</option>
+                  <option value="">Select company...</option>
                   {companies.map((c) => (
                     <option key={c._id} value={c._id}>
-                      {c.primaryUserName || c.billingContact?.name || c.companyName} ({c.accountNumber})
+                      {c.companyName || c.primaryUserName || c.billingContact?.name} ({c.accountNumber})
                     </option>
                   ))}
                 </select>
-                {fieldErrors.companyId && <span style={{ color: '#EF4444', fontSize: '0.75rem', marginTop: '4px', display: 'block' }}>{fieldErrors.companyId}</span>}
+                {fieldErrors.companyId && <span className="adm-field-error">{fieldErrors.companyId}</span>}
               </div>
 
               <div className="form-group">
                 <label className="form-label">Document Title *</label>
                 <input
                   type="text"
-                  className="form-input"
-                  style={fieldErrors.title ? { borderColor: '#EF4444' } : {}}
+                  className={`form-input ${fieldErrors.title ? 'adm-input-error' : ''}`}
                   placeholder="Document Title"
                   value={title}
                   onChange={(e) => { setTitle(e.target.value); setFieldErrors(p => ({ ...p, title: '' })); }}
                 />
-                {fieldErrors.title && <span style={{ color: '#EF4444', fontSize: '0.75rem', marginTop: '4px', display: 'block' }}>{fieldErrors.title}</span>}
+                {fieldErrors.title && <span className="adm-field-error">{fieldErrors.title}</span>}
               </div>
 
               <div className="form-group">
@@ -173,7 +172,7 @@ const AdminDocumentUploadModal = ({ companies = [], defaultCompanyId = '', onClo
             </div>
 
             {/* Category & Status */}
-            <div className="modal-grid-2col" style={{ marginBottom: '12px' }}>
+            <div className="modal-grid-2col adm-mb-12">
               <div className="form-group">
                 <label className="form-label">Document Category</label>
                 <select
@@ -210,44 +209,43 @@ const AdminDocumentUploadModal = ({ companies = [], defaultCompanyId = '', onClo
             <div className="form-group">
               <label className="form-label">Document File (PDF, DOCX, ZIP, etc.)</label>
               <div
-                className="admin-file-dropzone"
+                className={`admin-file-dropzone ${file ? 'adm-dropzone-active' : fieldErrors.file ? 'adm-dropzone-error' : ''}`}
                 onClick={() => document.getElementById('admin-doc-file-input').click()}
-                style={file ? { background: 'rgba(109,44,249,0.04)', borderColor: '#6D2CF9' } : fieldErrors.file ? { borderColor: '#EF4444' } : {}}
               >
                 {file ? (
                   <>
-                    <FileText size={28} color="#6D2CF9" style={{ margin: '0 auto 8px' }} />
-                    <div style={{ fontSize: '0.875rem', fontWeight: '700', color: 'var(--text-main)' }}>
+                    <FileText size={28} color="#6D2CF9" className="adm-upload-file-icon" />
+                    <div className="adm-upload-file-name">
                       {file.name}
                     </div>
-                    <div style={{ fontSize: '0.75rem', color: '#6D2CF9', marginTop: '4px', fontWeight: '600' }}>
+                    <div className="adm-upload-file-meta">
                       {formatFileSize(file.size)} · Click to change file
                     </div>
                     <button
                       type="button"
                       onClick={(e) => { e.stopPropagation(); setFile(null); }}
-                      style={{ marginTop: '10px', background: '#FEE2E2', border: 'none', borderRadius: '6px', padding: '4px 10px', fontSize: '0.75rem', fontWeight: '700', color: '#EF4444', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                      className="adm-upload-remove-btn"
                     >
                       <X size={12} /> Remove
                     </button>
                   </>
                 ) : (
                   <>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                    <div className="adm-upload-placeholder-row">
                       <Paperclip size={13} color="#6D2CF9" />
-                      <span style={{ fontSize: '0.75rem', fontWeight: '600', color: 'var(--text-muted)' }}>
+                      <span className="adm-upload-placeholder-text">
                         Click to select or drag & drop · PDF, DOCX, XLSX, PNG (Max 15MB)
                       </span>
                     </div>
                   </>
                 )}
               </div>
-              {fieldErrors.file && <span style={{ color: '#EF4444', fontSize: '0.75rem', marginTop: '4px', display: 'block' }}>{fieldErrors.file}</span>}
+              {fieldErrors.file && <span className="adm-field-error">{fieldErrors.file}</span>}
 
               <input
                 id="admin-doc-file-input"
                 type="file"
-                style={{ display: 'none' }}
+                className="adm-hidden-input"
                 onChange={handleFileChange}
               />
             </div>

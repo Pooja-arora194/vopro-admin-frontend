@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
+import { Toaster } from 'react-hot-toast';
 import { useAuth } from './context/AuthContext';
 
 import Navbar from './components/Navbar';
@@ -20,7 +21,7 @@ const AdminProtectedLayout = () => {
 
   if (loading) {
     return (
-      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#FFFFFF', color: '#0F071D' }}>
+      <div className="app-auth-loading">
         Loading VoPro Administration session...
       </div>
     );
@@ -61,10 +62,46 @@ const AdminProtectedLayout = () => {
 
 const App = () => {
   return (
-    <Routes>
-      <Route path="/login" element={<LoginPage />} />
-      <Route path="/*" element={<AdminProtectedLayout />} />
-    </Routes>
+    <>
+      <Toaster
+        position="top-center"
+        containerStyle={{
+          top: 18,
+        }}
+        toastOptions={{
+          duration: 3000,
+          style: {
+            background: '#FFFFFF',
+            color: '#0F172A',
+            fontSize: '0.8125rem',
+            fontWeight: 600,
+            padding: '10px 16px',
+            borderRadius: '12px',
+            border: '1px solid rgba(109, 44, 249, 0.22)',
+            boxShadow: '0 10px 28px rgba(15, 23, 42, 0.12)',
+          },
+          success: {
+            iconTheme: {
+              primary: '#10B981',
+              secondary: '#FFFFFF',
+            },
+          },
+          error: {
+            iconTheme: {
+              primary: '#EF4444',
+              secondary: '#FFFFFF',
+            },
+            style: {
+              border: '1px solid rgba(239, 68, 68, 0.28)',
+            },
+          },
+        }}
+      />
+      <Routes>
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/*" element={<AdminProtectedLayout />} />
+      </Routes>
+    </>
   );
 };
 

@@ -1,16 +1,18 @@
 import React, { useEffect, useState } from 'react';
+import toast from 'react-hot-toast';
 import { X, FileText, Loader2, Eye, Clock, Upload } from 'lucide-react';
 import api from '../services/api';
 import AdminDocumentUploadModal from './AdminDocumentUploadModal';
 import '../styles/Modals.css';
+import '../styles/AdminDocumentModals.css';
 
-const categoryColors = {
-  Agreement:   { bg: 'rgba(109,44,249,0.08)', color: '#6D2CF9' },
-  SLA:         { bg: 'rgba(6,182,212,0.08)',  color: '#0891B2' },
-  Amendment:   { bg: 'rgba(255,102,51,0.08)', color: '#EA580C' },
-  Compliance:  { bg: 'rgba(16,185,129,0.08)', color: '#059669' },
-  Supporting:  { bg: 'rgba(100,116,139,0.08)',color: '#475569' },
-  Other:       { bg: '#F1F5F9',               color: '#64748B' },
+const categoryClassMap = {
+  Agreement: 'adm-cat-agreement',
+  SLA: 'adm-cat-sla',
+  Amendment: 'adm-cat-amendment',
+  Compliance: 'adm-cat-compliance',
+  Supporting: 'adm-cat-supporting',
+  Other: 'adm-cat-other',
 };
 
 const CompanyDocumentsModal = ({ company, companies = [], onClose }) => {
@@ -35,17 +37,17 @@ const CompanyDocumentsModal = ({ company, companies = [], onClose }) => {
   return (
     <>
       <div className="modal-overlay" onClick={onClose}>
-        <div className="modal-content" style={{ maxWidth: '600px' }} onClick={e => e.stopPropagation()}>
+        <div className="modal-content adm-modal-600" onClick={e => e.stopPropagation()}>
 
           {/* Header */}
           <div className="modal-header">
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <div className="modal-header-icon-box" style={{ background: 'rgba(6,182,212,0.1)', color: '#0891B2' }}>
+            <div className="adm-header-title-row">
+              <div className="modal-header-icon-box adm-icon-cyan-10">
                 <FileText size={18} />
               </div>
               <div>
-                <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: '700' }}>Documents</h3>
-                <p style={{ margin: '2px 0 0', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                <h3 className="adm-header-title-sm-700">Documents</h3>
+                <p className="adm-header-subtitle">
                   {(() => { const n = company.primaryUserName || company.companyName || ''; return n ? n.charAt(0).toUpperCase() + n.slice(1) : ''; })()}
                 </p>
               </div>
@@ -54,51 +56,41 @@ const CompanyDocumentsModal = ({ company, companies = [], onClose }) => {
           </div>
 
           {/* Body */}
-          <div className="modal-body" style={{ maxHeight: '65vh', overflowY: 'auto' }}>
+          <div className="modal-body adm-body-scroll-65">
             {loading ? (
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '40px', color: 'var(--text-muted)' }}>
+              <div className="adm-loading-state">
                 <Loader2 size={16} className="spin-icon" color="#0891B2" />
                 <span>Loading documents...</span>
               </div>
             ) : docs.length === 0 ? (
-              <div style={{ textAlign: 'center', padding: '40px 20px', color: 'var(--text-muted)' }}>
-                <FileText size={32} style={{ opacity: 0.3, marginBottom: '8px' }} />
-                <div style={{ fontWeight: '600', fontSize: '0.875rem', marginBottom: '12px' }}>No documents yet</div>
+              <div className="adm-empty-state">
+                <FileText size={32} className="adm-empty-icon" />
+                <div className="adm-empty-title">No documents yet</div>
                 <button className="btn btn-primary btn-sm" onClick={() => setShowUpload(true)}>
                   <Upload size={13} /><span>Upload Document</span>
                 </button>
               </div>
             ) : (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <div className="adm-docs-list">
                 {docs.map(doc => {
-                  const cat = categoryColors[doc.category] || categoryColors.Other;
+                  const catClass = categoryClassMap[doc.category] || 'adm-cat-other';
                   return (
-                    <div key={doc._id} style={{
-                      display: 'flex', alignItems: 'center', gap: '12px',
-                      padding: '10px 14px',
-                      background: '#FAFBFF',
-                      border: '1px solid rgba(109,44,249,0.1)',
-                      borderRadius: '10px',
-                    }}>
-                      <div style={{
-                        width: '36px', height: '36px', borderRadius: '8px',
-                        background: 'rgba(6,182,212,0.08)', color: '#0891B2',
-                        display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
-                      }}>
+                    <div key={doc._id} className="adm-doc-card">
+                      <div className="adm-doc-icon-box">
                         <FileText size={16} />
                       </div>
-                      <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ fontSize: '0.8125rem', fontWeight: '600', color: 'var(--text-main)', marginBottom: '3px' }}>
+                      <div className="adm-doc-info">
+                        <div className="adm-doc-title">
                           {(() => { const t = doc.title || ''; return t ? t.charAt(0).toUpperCase() + t.slice(1) : ''; })()}
                         </div>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                          <span style={{ fontSize: '0.6875rem', fontWeight: '700', padding: '1px 7px', borderRadius: '4px', background: cat.bg, color: cat.color }}>
+                        <div className="adm-doc-meta-row">
+                          <span className={`adm-cat-badge ${catClass}`}>
                             {doc.category}
                           </span>
                           {doc.version && (
-                            <span style={{ fontSize: '0.6875rem', color: 'var(--text-muted)' }}>v{doc.version}</span>
+                            <span className="adm-doc-version">v{doc.version}</span>
                           )}
-                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', fontSize: '0.6875rem', color: 'var(--text-muted)' }}>
+                          <span className="adm-doc-date">
                             <Clock size={10} />
                             {new Date(doc.createdAt).toLocaleDateString()}
                           </span>
@@ -110,9 +102,9 @@ const CompanyDocumentsModal = ({ company, companies = [], onClose }) => {
                             try {
                               const res = await api.get(`/documents/${doc._id}/download`);
                               if (res.data.presignedUrl) window.open(res.data.presignedUrl, '_blank');
-                            } catch (e) { alert('Download failed.'); }
+                            } catch (e) { toast.error('Download failed.'); }
                           }}
-                          style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '30px', height: '30px', borderRadius: '7px', background: 'rgba(109,44,249,0.07)', color: '#6D2CF9', border: '1px solid rgba(109,44,249,0.15)', cursor: 'pointer' }}
+                          className="adm-doc-view-btn"
                           title="View / Download"
                         >
                           <Eye size={13} />

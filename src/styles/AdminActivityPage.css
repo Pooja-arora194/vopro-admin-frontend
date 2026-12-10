@@ -1,0 +1,255 @@
+/* ==========================================================================
+   VoPro Solutions - Admin Activity History Page Styles
+   ========================================================================== */
+
+.admact-header-row {
+  align-items: flex-end;
+  margin-bottom: 16px;
+}
+
+.admact-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.admact-page-title {
+  font-size: 1.375rem;
+  font-weight: 800;
+  margin: 0;
+  color: var(--text-main);
+}
+
+.admact-count-pill {
+  font-size: 0.6875rem;
+  background: rgba(109, 44, 249, 0.1);
+  color: #6D2CF9;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 700;
+}
+
+.admact-page-subtitle {
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  margin-top: 3px;
+  margin-bottom: 0;
+}
+
+.admact-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.admact-stat-card {
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admact-stat-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admact-stat-icon-purple {
+  background: rgba(109, 44, 249, 0.1);
+  color: #6D2CF9;
+}
+
+.admact-stat-icon-cyan {
+  background: rgba(6, 182, 212, 0.1);
+  color: #06B6D4;
+}
+
+.admact-stat-icon-mint {
+  background: rgba(16, 185, 129, 0.1);
+  color: #10B981;
+}
+
+.admact-stat-icon-peach {
+  background: rgba(255, 102, 51, 0.1);
+  color: #FF6633;
+}
+
+.admact-stat-val {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.admact-stat-val-main { color: var(--text-main); }
+.admact-stat-val-cyan { color: #0891B2; }
+.admact-stat-val-mint { color: #047857; }
+.admact-stat-val-peach { color: #EA580C; }
+
+.admact-stat-label {
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.admact-filter-card {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+}
+
+.admact-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.admact-filters-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.admact-company-select-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.admact-filter-select,
+.form-select.admact-filter-select {
+  height: 34px;
+  font-size: 0.8125rem;
+  box-sizing: border-box;
+}
+
+.admact-filter-company,
+.form-select.admact-filter-company { width: 230px; }
+.admact-filter-action,
+.form-select.admact-filter-action { width: 220px; }
+
+.admact-search-wrap {
+  position: relative;
+  width: 220px;
+}
+
+.admact-search-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.admact-search-input,
+.form-input.admact-search-input {
+  height: 34px;
+  padding-left: 32px;
+  font-size: 0.8125rem;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .admact-company-select-wrap,
+  .form-select.admact-filter-company,
+  .form-select.admact-filter-action,
+  .admact-search-wrap,
+  .form-input.admact-search-input {
+    width: 100%;
+  }
+}
+
+.admact-timeline-card {
+  padding: 20px 24px;
+}
+
+.admact-loading-box {
+  text-align: center;
+  padding: 40px;
+  color: var(--text-muted);
+}
+
+.admact-loading-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.admact-empty-box {
+  text-align: center;
+  padding: 48px 20px;
+}
+
+.admact-empty-icon {
+  margin: 0 auto 10px;
+  opacity: 0.6;
+}
+
+.admact-empty-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0 0 4px;
+}
+
+.admact-empty-desc {
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  margin: 0;
+}
+
+.admact-entry-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.admact-account-tag {
+  cursor: pointer;
+  font-size: 0.75rem;
+}
+
+.admact-account-icon {
+  margin-right: 3px;
+}
+
+.admact-ref-invoice {
+  color: #047857;
+  font-weight: 600;
+}
+
+.admact-ref-file {
+  color: #0891B2;
+  font-weight: 600;
+}
+
+.admact-internal-tag {
+  color: #FF6633;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+@media (max-width: 900px) {
+  .admact-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .admact-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}

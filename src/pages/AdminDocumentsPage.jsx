@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import api from '../services/api';
-import Toast from '../components/Toast';
+import toast from 'react-hot-toast';
 import Pagination from '../components/Pagination';
 import DeleteConfirmModal from '../components/DeleteConfirmModal';
 import {
@@ -17,11 +17,13 @@ import {
   Filter,
   CheckCircle2,
   AlertCircle,
+  AlertTriangle,
   Loader2,
   Building2,
   FileCheck,
   Shield,
   ShieldCheck,
+  X,
   Lock,
   Layers,
   LayoutList
@@ -48,14 +50,14 @@ const AdminDocumentsPage = () => {
   const [statusFilter, setStatusFilter] = useState('All');
   const [visibilityFilter, setVisibilityFilter] = useState('All');
   const [deleteTarget, setDeleteTarget] = useState(null);
+  const [visibilityConfirmTarget, setVisibilityConfirmTarget] = useState(null);
+  const [visibilityUpdating, setVisibilityUpdating] = useState(false);
 
   // Modals
   const [showUploadModal, setShowUploadModal] = useState(false);
   const [preselectedCompanyId, setPreselectedCompanyId] = useState('');
   const [editingDoc, setEditingDoc] = useState(null);
 
-  // Notifications
-  const [feedback, setFeedback] = useState(null);
   const [docPage, setDocPage] = useState(1);
   const DOC_PER_PAGE = 10;
 
@@ -102,8 +104,9 @@ const AdminDocumentsPage = () => {
     fetchDocuments();
   }, [companyFilter, categoryFilter, statusFilter]);
 
-  const handleToggleVisibility = async (docId, currentTitle) => {
+  const executeToggleVisibility = async (docId, currentTitle) => {
     try {
+      setVisibilityUpdating(true);
       const res = await api.patch(`/documents/${docId}/visibility`);
       if (res.data.success) {
         const isNowVisible = res.data.visibleToCustomer;
@@ -112,16 +115,27 @@ const AdminDocumentsPage = () => {
             d._id === docId ? { ...d, visibleToCustomer: isNowVisible } : d
           )
         );
-        setFeedback(
+        toast.success(
           isNowVisible
-            ? `${currentTitle}' is now Visible to Customer in their portal.`
-            : `'${currentTitle}' is now Hidden from Customer (Internal Admin only).`
+            ? `'${currentTitle}' is now Visible to Customer in their portal.`
+            : `'${currentTitle}' is now Hidden from Customer.`
         );
-
       }
     } catch (err) {
+      toast.error('Failed to toggle visibility.');
       console.error('Failed to toggle visibility:', err);
+    } finally {
+      setVisibilityUpdating(false);
+      setVisibilityConfirmTarget(null);
     }
+  };
+
+  const handleToggleVisibility = (docId, currentTitle, currentIsVisible) => {
+    if (!currentIsVisible) {
+      setVisibilityConfirmTarget({ id: docId, title: currentTitle });
+      return;
+    }
+    executeToggleVisibility(docId, currentTitle);
   };
 
   const handleDeleteDocument = (docId, title) => {
@@ -134,10 +148,10 @@ const AdminDocumentsPage = () => {
       const res = await api.delete(`/documents/${deleteTarget.id}`);
       if (res.data.success) {
         setDocuments(prev => prev.filter(d => d._id !== deleteTarget.id));
-        setFeedback(`Document '${deleteTarget.title}' successfully deleted.`);
+        toast.success(`Document '${deleteTarget.title}' successfully deleted.`);
       }
     } catch (err) {
-      setFeedback(err.response?.data?.message || 'Failed to delete document.');
+      toast.error(err.response?.data?.message || 'Failed to delete document.');
     } finally {
       setDeleteTarget(null);
     }
@@ -149,10 +163,10 @@ const AdminDocumentsPage = () => {
       if (res.data.success && res.data.presignedUrl) {
         window.open(res.data.presignedUrl, '_blank');
       } else {
-        alert('Could not generate download link.');
+        toast.error('Could not generate download link.');
       }
     } catch (err) {
-      alert('Download failed: ' + (err.response?.data?.message || err.message));
+      toast.error('Download failed: ' + (err.response?.data?.message || err.message));
     }
   };
 
@@ -197,15 +211,15 @@ const AdminDocumentsPage = () => {
       {/* Top Header Row */}
       <div className="admin-docs-header-bar">
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <h1 style={{ fontSize: '1rem', fontWeight: '700', margin: 0 }}>
+          <div className="admdoc-title-row">
+            <h1 className="admdoc-page-title">
               Customer Documents & Agreements
             </h1>
-            <span style={{ fontSize: '0.6875rem', fontWeight: '700', padding: '2px 8px', borderRadius: '999px', background: 'rgba(109, 44, 249, 0.15)', color: '#6D2CF9', border: '1px solid rgba(109, 44, 249, 0.3)' }}>
+            <span className="admdoc-count-pill">
               {totalDocs} Documents
             </span>
           </div>
-          <p style={{ color: 'var(--text-muted)', fontSize: '0.6875rem', marginTop: '2px' }}>
+          <p className="admdoc-page-subtitle">
             Upload contracts, SLAs, amendments and control customer visibility in their portal.
           </p>
         </div>
@@ -229,10 +243,10 @@ const AdminDocumentsPage = () => {
             <FileText size={20} />
           </div>
           <div>
-            <div style={{ fontSize: '0.9375rem', fontWeight: '600', color: 'var(--text-main)', lineHeight: 1.1 }}>
+            <div className="admdoc-stat-val">
               {totalDocs}
             </div>
-            <div style={{ fontSize: '0.6875rem', color: 'var(--text-muted)', fontWeight: '600', marginTop: '2px' }}>
+            <div className="admdoc-stat-label">
               Total Uploaded
             </div>
           </div>
@@ -243,10 +257,10 @@ const AdminDocumentsPage = () => {
             <FileCheck size={20} />
           </div>
           <div>
-            <div style={{ fontSize: '0.9375rem', fontWeight: '600', color: 'var(--text-main)', lineHeight: 1.1 }}>
+            <div className="admdoc-stat-val">
               {agreementCount}
             </div>
-            <div style={{ fontSize: '0.6875rem', color: 'var(--text-muted)', fontWeight: '600', marginTop: '2px' }}>
+            <div className="admdoc-stat-label">
               Agreements & SLAs
             </div>
           </div>
@@ -257,10 +271,10 @@ const AdminDocumentsPage = () => {
             <Eye size={20} />
           </div>
           <div>
-            <div style={{ fontSize: '0.9375rem', fontWeight: '600', color: '#10B981', lineHeight: 1.1 }}>
+            <div className="admdoc-stat-val admdoc-stat-val-mint">
               {visibleCount}
             </div>
-            <div style={{ fontSize: '0.6875rem', color: 'var(--text-muted)', fontWeight: '600', marginTop: '2px' }}>
+            <div className="admdoc-stat-label">
               Visible to Customers
             </div>
           </div>
@@ -271,29 +285,25 @@ const AdminDocumentsPage = () => {
             <EyeOff size={20} />
           </div>
           <div>
-            <div style={{ fontSize: '0.9375rem', fontWeight: '600', color: '#FF6633', lineHeight: 1.1 }}>
+            <div className="admdoc-stat-val admdoc-stat-val-peach">
               {hiddenCount}
             </div>
-            <div style={{ fontSize: '0.6875rem', color: 'var(--text-muted)', fontWeight: '600', marginTop: '2px' }}>
+            <div className="admdoc-stat-label">
               Hidden / Internal Only
             </div>
           </div>
         </div>
       </div>
 
-      {/* Toast */}
-      <Toast message={feedback} type={feedback?.includes('delet') ? 'delete' : 'success'} onClose={() => setFeedback(null)} />
-
       {/* Controls & Filter Row */}
       <div className="admin-docs-filter-row">
         <div className="admin-docs-filters-left">
           {/* Search Box */}
-          <div style={{ position: 'relative', width: '160px' }}>
-            <Search size={13} style={{ position: 'absolute', left: '8px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', pointerEvents: 'none' }} />
+          <div className="admdoc-search-wrap">
+            <Search size={13} className="admdoc-search-icon" />
             <input
               type="text"
-              className="form-select"
-              style={{ fontSize: '0.75rem', padding: '5px 8px 5px 26px', width: '100%' }}
+              className="form-select admdoc-search-input"
               placeholder="Search..."
               value={searchTerm}
               onChange={(e) => { setSearchTerm(e.target.value); setDocPage(1); }}
@@ -302,8 +312,7 @@ const AdminDocumentsPage = () => {
 
           {/* Company Filter */}
           <select
-            className="form-select"
-            style={{ width: '160px', fontSize: '0.75rem', padding: '5px 8px', height: 'auto' }}
+            className="form-select admdoc-filter-select admdoc-filter-company"
             value={companyFilter}
             onChange={(e) => {
               setCompanyFilter(e.target.value);
@@ -315,18 +324,17 @@ const AdminDocumentsPage = () => {
               setSearchParams(searchParams);
             }}
           >
-            <option value="All">All Customer Accounts</option>
+            <option value="All">All Companies</option>
             {companies.map((c) => (
               <option key={c._id} value={c._id}>
-                {c.primaryUserName || c.billingContact?.name || c.companyName} ({c.accountNumber})
+                {c.companyName || c.primaryUserName || c.billingContact?.name} ({c.accountNumber})
               </option>
             ))}
           </select>
 
           {/* Category Filter */}
           <select
-            className="form-select"
-            style={{ width: '130px', fontSize: '0.75rem', padding: '5px 8px', height: 'auto' }}
+            className="form-select admdoc-filter-select admdoc-filter-category"
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
           >
@@ -341,8 +349,7 @@ const AdminDocumentsPage = () => {
 
           {/* Status Filter */}
           <select
-            className="form-select"
-            style={{ width: '110px', fontSize: '0.75rem', padding: '5px 8px', height: 'auto' }}
+            className="form-select admdoc-filter-select admdoc-filter-status"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
           >
@@ -352,25 +359,25 @@ const AdminDocumentsPage = () => {
             <option value="Signed">Signed</option>
             <option value="Archived">Archived</option>
           </select>
-        </div>
 
-        {/* Clear Filters if any applied */}
-        {(companyFilter !== 'All' || categoryFilter !== 'All' || statusFilter !== 'All' || visibilityFilter !== 'All' || searchTerm) && (
-          <button
-            className="btn btn-secondary btn-sm"
-            onClick={() => {
-              setCompanyFilter('All');
-              setCategoryFilter('All');
-              setStatusFilter('All');
-              setVisibilityFilter('All');
-              setSearchTerm('');
-              searchParams.delete('companyId');
-              setSearchParams(searchParams);
-            }}
-          >
-            Reset Filters
-          </button>
-        )}
+          {/* Clear Filters if any applied */}
+          {(companyFilter !== 'All' || categoryFilter !== 'All' || statusFilter !== 'All' || visibilityFilter !== 'All' || searchTerm) && (
+            <button
+              className="btn btn-secondary btn-sm"
+              onClick={() => {
+                setCompanyFilter('All');
+                setCategoryFilter('All');
+                setStatusFilter('All');
+                setVisibilityFilter('All');
+                setSearchTerm('');
+                searchParams.delete('companyId');
+                setSearchParams(searchParams);
+              }}
+            >
+              Reset Filters
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Main Documents Management Table */}
@@ -379,20 +386,20 @@ const AdminDocumentsPage = () => {
           <table className="vopro-table-compact">
             <thead>
               <tr>
-                <th style={{ width: '40px' }}>#</th>
-                <th style={{ width: '220px' }}>Document / File Title</th>
-                <th style={{ width: '150px' }}>Customer Account</th>
-                <th style={{ width: '100px' }}>Category</th>
-                <th style={{ width: '160px' }}>File Info</th>
-                <th style={{ width: '160px' }}>Customer Visibility</th>
-                <th style={{ textAlign: 'right', width: '90px' }}>Actions</th>
+                <th className="admdoc-col-index">#</th>
+                <th className="admdoc-col-title">Document / File Title</th>
+                <th className="admdoc-col-company">Company</th>
+                <th className="admdoc-col-category">Category</th>
+                <th className="admdoc-col-fileinfo">File Info</th>
+                <th className="admdoc-col-visibility">Customer Visibility</th>
+                <th className="admdoc-col-actions">Actions</th>
               </tr>
             </thead>
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan={7} style={{ textAlign: 'center', padding: '40px', color: 'var(--text-muted)' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+                  <td colSpan={7} className="admdoc-table-empty">
+                    <div className="admdoc-loading-inner">
                       <Loader2 size={16} className="spin-icon" />
                       <span>Loading customer documents and visibility settings...</span>
                     </div>
@@ -400,7 +407,7 @@ const AdminDocumentsPage = () => {
                 </tr>
               ) : filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={7} style={{ textAlign: 'center', padding: '40px', color: 'var(--text-muted)' }}>
+                  <td colSpan={7} className="admdoc-table-empty">
                     No customer documents found matching current filters.
                   </td>
                 </tr>
@@ -410,16 +417,16 @@ const AdminDocumentsPage = () => {
                   const isVisible = !!doc.visibleToCustomer;
                   return (
                     <tr key={doc._id}>
-                      <td style={{ fontSize: '0.6875rem', color: 'var(--text-muted)', fontWeight: '500' }}>
+                      <td className="admdoc-cell-index">
                         {(docPage - 1) * DOC_PER_PAGE + idx + 1}
                       </td>
                       <td>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                          <FileText size={12} color="#6D2CF9" style={{ flexShrink: 0 }} />
-                          <div style={{ minWidth: 0 }}>
-                            <div style={{ fontWeight: '700', color: 'var(--text-main)', fontSize: '0.6875rem', display: 'flex', alignItems: 'center', gap: '4px', overflow: 'hidden' }}>
-                              <span className="capitalize-first" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '160px' }}>{doc.title}</span>
-                              <span style={{ fontSize: '0.5625rem', padding: '1px 4px', borderRadius: '4px', background: '#F1F5F9', color: '#475569', fontWeight: '700', flexShrink: 0 }}>
+                        <div className="admdoc-title-cell">
+                          <FileText size={12} color="#6D2CF9" className="admdoc-file-icon" />
+                          <div className="admdoc-title-inner">
+                            <div className="admdoc-title-line">
+                              <span className="capitalize-first admdoc-title-text">{doc.title}</span>
+                              <span className="admdoc-version-badge">
                                 v{doc.version || '1.0'}
                               </span>
                             </div>
@@ -431,14 +438,13 @@ const AdminDocumentsPage = () => {
                       <td>
                         {doc.company ? (
                           <div
-                            style={{ fontWeight: '400', color: 'var(--text-main)', fontSize: '0.6875rem', cursor: 'pointer', whiteSpace: 'nowrap' }}
-                            className="capitalize-first"
+                            className="capitalize-first admdoc-company-link"
                             onClick={() => navigate(`/admin/companies/${doc.company._id || doc.company}`)}
                           >
-                            {doc.company.primaryUserName || doc.company.companyName}
+                            {doc.company.companyName || doc.company.primaryUserName}
                           </div>
                         ) : (
-                          <span style={{ color: 'var(--text-muted)', fontSize: '0.6875rem' }}>Global</span>
+                          <span className="admdoc-company-global">Global</span>
                         )}
                       </td>
 
@@ -451,20 +457,20 @@ const AdminDocumentsPage = () => {
 
                       {/* File Details */}
                       <td>
-                        <div style={{ fontSize: '0.6875rem', color: 'var(--text-main)', fontWeight: '500', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '150px' }}>
+                        <div className="admdoc-file-name">
                           {doc.originalName || doc.fileName || 'document.pdf'}
                         </div>
-                        <div style={{ fontSize: '0.625rem', color: 'var(--text-muted)' }}>
+                        <div className="admdoc-file-meta">
                           {formatFileSize(doc.fileSize)} • {new Date(doc.createdAt).toLocaleDateString()}
                         </div>
                       </td>
 
                       {/* Explicit Interactive Customer Visibility Toggle Switch */}
-                      <td style={{ textAlign: 'center' }}>
+                      <td className="admdoc-cell-center">
                         <div
                           className={`visibility-switch-pill ${isVisible ? 'is-visible' : 'is-hidden'}`}
                           title={isVisible ? "Click to hide from customer portal" : "Click to publish to customer portal"}
-                          onClick={() => handleToggleVisibility(doc._id, doc.title)}
+                          onClick={() => handleToggleVisibility(doc._id, doc.title, isVisible)}
                         >
                           <div className="switch-slider-track">
                             <div className="switch-slider-thumb" />
@@ -473,29 +479,26 @@ const AdminDocumentsPage = () => {
                       </td>
 
                       {/* Actions: Download, Edit, Delete */}
-                      <td style={{ textAlign: 'right' }}>
-                        <div style={{ display: 'inline-flex', gap: '5px', alignItems: 'center' }}>
+                      <td className="admdoc-cell-right">
+                        <div className="admdoc-actions-group">
                           <button
-                            className="btn btn-secondary btn-sm"
-                            style={{ padding: '5px 7px' }}
+                            className="btn btn-secondary btn-sm admdoc-action-btn"
                             title="Download document file"
                             onClick={() => handleDownload(doc)}
                           >
-                            <Download size={13} style={{ color: '#6D2CF9' }} />
+                            <Download size={13} className="admdoc-action-icon-purple" />
                           </button>
 
                           <button
-                            className="btn btn-secondary btn-sm"
-                            style={{ padding: '5px 7px' }}
+                            className="btn btn-secondary btn-sm admdoc-action-btn"
                             title="Edit metadata"
                             onClick={() => setEditingDoc(doc)}
                           >
-                            <Edit3 size={13} style={{ color: '#6D2CF9' }} />
+                            <Edit3 size={13} className="admdoc-action-icon-purple" />
                           </button>
 
                           <button
-                            className="btn btn-secondary btn-sm"
-                            style={{ padding: '5px 7px', color: '#EF4444' }}
+                            className="btn btn-secondary btn-sm admdoc-action-btn admdoc-action-btn-danger"
                             title="Delete document"
                             onClick={() => handleDeleteDocument(doc._id, doc.title)}
                           >
@@ -532,7 +535,7 @@ const AdminDocumentsPage = () => {
             setShowUploadModal(false);
             setPreselectedCompanyId('');
             fetchDocuments();
-            setFeedback(`Document '${newDoc.title}' uploaded and published successfully.`);
+            toast.success(`Document '${newDoc.title}' uploaded and published successfully.`);
           }}
         />
       )}
@@ -545,7 +548,7 @@ const AdminDocumentsPage = () => {
           onSuccess={(updated) => {
             setEditingDoc(null);
             fetchDocuments();
-            setFeedback(`Document '${updated.title}' updated successfully.`);
+            toast.success(`Document '${updated.title}' updated successfully.`);
           }}
         />
       )}
@@ -559,6 +562,79 @@ const AdminDocumentsPage = () => {
           onConfirm={confirmDeleteDocument}
           onCancel={() => setDeleteTarget(null)}
         />
+      )}
+
+      {/* Customer Visibility Warning Confirmation Modal */}
+      {visibilityConfirmTarget && (
+        <div
+          className="admdoc-modal-overlay"
+          onClick={() => !visibilityUpdating && setVisibilityConfirmTarget(null)}
+        >
+          <div
+            className="admdoc-modal-card"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Header */}
+            <div className="admdoc-modal-header">
+              <div className="admdoc-modal-header-left">
+                <div className="admdoc-modal-icon-box">
+                  <AlertTriangle size={15} />
+                </div>
+                <div>
+                  <h3 className="admdoc-modal-title">
+                    Publish to Customer Portal?
+                  </h3>
+                  <div className="admdoc-modal-subtitle">
+                    This document will become visible to the customer
+                  </div>
+                </div>
+              </div>
+              <button
+                type="button"
+                className="btn-close"
+                onClick={() => setVisibilityConfirmTarget(null)}
+                disabled={visibilityUpdating}
+              >
+                <X size={15} />
+              </button>
+            </div>
+
+            {/* Body */}
+            <div className="admdoc-modal-body">
+              Are you sure you want to publish this document to the customer portal?
+            </div>
+
+            {/* Footer */}
+            <div className="admdoc-modal-footer">
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={() => setVisibilityConfirmTarget(null)}
+                disabled={visibilityUpdating}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={() => executeToggleVisibility(visibilityConfirmTarget.id, visibilityConfirmTarget.title)}
+                disabled={visibilityUpdating}
+              >
+                {visibilityUpdating ? (
+                  <>
+                    <Loader2 size={13} className="spin-icon" />
+                    <span>Publishing...</span>
+                  </>
+                ) : (
+                  <>
+                    <Eye size={13} />
+                    <span>Confirm Publish</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );

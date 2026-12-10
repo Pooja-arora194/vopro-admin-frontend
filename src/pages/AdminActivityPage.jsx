@@ -19,6 +19,7 @@ import {
   Filter
 } from 'lucide-react';
 import '../styles/AdminCompanyDetails.css';
+import '../styles/AdminActivityPage.css';
 
 const AdminActivityPage = () => {
   const navigate = useNavigate();
@@ -147,75 +148,75 @@ const AdminActivityPage = () => {
   return (
     <div className="page-container">
       {/* Header Bar */}
-      <div className="page-header-row" style={{ alignItems: 'flex-end', marginBottom: '16px' }}>
+      <div className="page-header-row admact-header-row">
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <h1 style={{ fontSize: '1.375rem', fontWeight: '800', margin: 0, color: 'var(--text-main)' }}>
+          <div className="admact-title-row">
+            <h1 className="admact-page-title">
               Account Activity History
             </h1>
-            <span style={{ fontSize: '0.6875rem', background: 'rgba(109,44,249,0.1)', color: '#6D2CF9', padding: '2px 8px', borderRadius: '20px', fontWeight: '700' }}>
+            <span className="admact-count-pill">
               {totalEvents} Recorded Events
             </span>
           </div>
-          <p style={{ color: 'var(--text-muted)', fontSize: '0.8125rem', marginTop: '3px', marginBottom: 0 }}>
+          <p className="admact-page-subtitle">
             Chronological audit history of important customer account activity: documents, files, invoices, contact updates, notes and users.
           </p>
         </div>
       </div>
 
       {/* Summary Metric Cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '14px', marginBottom: '16px' }}>
-        <div className="vopro-card" style={{ padding: '14px 18px', display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: 'rgba(109, 44, 249, 0.1)', color: '#6D2CF9', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div className="admact-stats-grid">
+        <div className="vopro-card admact-stat-card">
+          <div className="admact-stat-icon admact-stat-icon-purple">
             <History size={18} />
           </div>
           <div>
-            <div style={{ fontSize: '1.25rem', fontWeight: '800', color: 'var(--text-main)', lineHeight: 1.1 }}>
+            <div className="admact-stat-val admact-stat-val-main">
               {totalEvents}
             </div>
-            <div style={{ fontSize: '0.6875rem', color: 'var(--text-muted)', fontWeight: '600', marginTop: '2px' }}>
+            <div className="admact-stat-label">
               Total Activities
             </div>
           </div>
         </div>
 
-        <div className="vopro-card" style={{ padding: '14px 18px', display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: 'rgba(6, 182, 212, 0.1)', color: '#06B6D4', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div className="vopro-card admact-stat-card">
+          <div className="admact-stat-icon admact-stat-icon-cyan">
             <FileText size={18} />
           </div>
           <div>
-            <div style={{ fontSize: '1.25rem', fontWeight: '800', color: '#0891B2', lineHeight: 1.1 }}>
+            <div className="admact-stat-val admact-stat-val-cyan">
               {docEventsCount}
             </div>
-            <div style={{ fontSize: '0.6875rem', color: 'var(--text-muted)', fontWeight: '600', marginTop: '2px' }}>
+            <div className="admact-stat-label">
               Documents & Files
             </div>
           </div>
         </div>
 
-        <div className="vopro-card" style={{ padding: '14px 18px', display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: 'rgba(16, 185, 129, 0.1)', color: '#10B981', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div className="vopro-card admact-stat-card">
+          <div className="admact-stat-icon admact-stat-icon-mint">
             <Receipt size={18} />
           </div>
           <div>
-            <div style={{ fontSize: '1.25rem', fontWeight: '800', color: '#047857', lineHeight: 1.1 }}>
+            <div className="admact-stat-val admact-stat-val-mint">
               {invoiceEventsCount}
             </div>
-            <div style={{ fontSize: '0.6875rem', color: 'var(--text-muted)', fontWeight: '600', marginTop: '2px' }}>
+            <div className="admact-stat-label">
               Invoices Generated
             </div>
           </div>
         </div>
 
-        <div className="vopro-card" style={{ padding: '14px 18px', display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: 'rgba(255, 102, 51, 0.1)', color: '#FF6633', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div className="vopro-card admact-stat-card">
+          <div className="admact-stat-icon admact-stat-icon-peach">
             <StickyNote size={18} />
           </div>
           <div>
-            <div style={{ fontSize: '1.25rem', fontWeight: '800', color: '#EA580C', lineHeight: 1.1 }}>
+            <div className="admact-stat-val admact-stat-val-peach">
               {noteEventsCount}
             </div>
-            <div style={{ fontSize: '0.6875rem', color: 'var(--text-muted)', fontWeight: '600', marginTop: '2px' }}>
+            <div className="admact-stat-label">
               Private Notes & Audit
             </div>
           </div>
@@ -223,15 +224,14 @@ const AdminActivityPage = () => {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="vopro-card" style={{ marginBottom: '16px', padding: '12px 16px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+      <div className="vopro-card admact-filter-card">
+        <div className="admact-filter-bar">
+          <div className="admact-filters-left">
             {/* Customer Account Selector */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <div className="admact-company-select-wrap">
               <Building2 size={15} color="#6D2CF9" />
               <select
-                className="form-select"
-                style={{ width: '230px', height: '34px', fontSize: '0.8125rem' }}
+                className="form-select admact-filter-select admact-filter-company"
                 value={selectedCompId}
                 onChange={(e) => {
                   setSelectedCompId(e.target.value);
@@ -254,8 +254,7 @@ const AdminActivityPage = () => {
 
             {/* Event Action Type Filter */}
             <select
-              className="form-select"
-              style={{ width: '220px', height: '34px', fontSize: '0.8125rem' }}
+              className="form-select admact-filter-select admact-filter-action"
               value={selectedActionType}
               onChange={(e) => {
                 setSelectedActionType(e.target.value);
@@ -278,12 +277,11 @@ const AdminActivityPage = () => {
             </select>
 
             {/* Search Box */}
-            <div style={{ position: 'relative', width: '220px' }}>
-              <Search size={14} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
+            <div className="admact-search-wrap">
+              <Search size={14} className="admact-search-icon" />
               <input
                 type="text"
-                className="form-input"
-                style={{ height: '34px', paddingLeft: '32px', fontSize: '0.8125rem' }}
+                className="form-input admact-search-input"
                 placeholder="Search events, user, keyword..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
@@ -311,21 +309,21 @@ const AdminActivityPage = () => {
       </div>
 
       {/* Main Chronological Timeline Card */}
-      <div className="vopro-card" style={{ padding: '20px 24px' }}>
+      <div className="vopro-card admact-timeline-card">
         {loading ? (
-          <div style={{ textAlign: 'center', padding: '40px', color: 'var(--text-muted)' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+          <div className="admact-loading-box">
+            <div className="admact-loading-inner">
               <Loader2 size={18} className="spin-icon" color="#6D2CF9" />
               <span>Loading chronological activity history...</span>
             </div>
           </div>
         ) : activities.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '48px 20px' }}>
-            <History size={36} color="#6D2CF9" style={{ margin: '0 auto 10px', opacity: 0.6 }} />
-            <h3 style={{ fontSize: '1rem', fontWeight: '800', color: 'var(--text-main)', margin: '0 0 4px' }}>
+          <div className="admact-empty-box">
+            <History size={36} color="#6D2CF9" className="admact-empty-icon" />
+            <h3 className="admact-empty-title">
               No Activity Recorded
             </h3>
-            <p style={{ color: 'var(--text-muted)', fontSize: '0.8125rem', margin: 0 }}>
+            <p className="admact-empty-desc">
               No account activity logs matched your current filter criteria.
             </p>
           </div>
@@ -346,16 +344,15 @@ const AdminActivityPage = () => {
                   {/* Card Content */}
                   <div className="admin-timeline-card">
                     <div className="admin-timeline-header">
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                      <div className="admact-entry-badges">
                         {/* Customer Company Account Tag */}
                         {act.company && (
                           <span
-                            className="account-tag"
-                            style={{ cursor: 'pointer', fontSize: '0.75rem' }}
+                            className="account-tag admact-account-tag"
                             onClick={() => navigate(`/admin/companies/${act.company._id || act.company}`)}
                             title="View Customer Account Page"
                           >
-                            <Building2 size={11} style={{ marginRight: '3px' }} />
+                            <Building2 size={11} className="admact-account-icon" />
                             {act.company.primaryUserName || act.company.companyName || 'Customer Account'} ({act.company.accountNumber || 'VP-CUST'})
                           </span>
                         )}
@@ -387,17 +384,17 @@ const AdminActivityPage = () => {
                       </span>
 
                       {act.metadata?.invoiceId && (
-                        <span style={{ color: '#047857', fontWeight: '600' }}>
+                        <span className="admact-ref-invoice">
                           • Ref: Invoice
                         </span>
                       )}
                       {act.metadata?.fileId && (
-                        <span style={{ color: '#0891B2', fontWeight: '600' }}>
+                        <span className="admact-ref-file">
                           • Ref: File Scanned
                         </span>
                       )}
                       {!act.visibleToCustomer && (
-                        <span style={{ color: '#FF6633', fontWeight: '700', display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                        <span className="admact-internal-tag">
                           <Lock size={10} /> Internal Staff Record
                         </span>
                       )}

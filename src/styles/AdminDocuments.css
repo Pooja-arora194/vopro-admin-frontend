@@ -387,11 +387,356 @@
     align-items: flex-start;
     gap: 8px;
   }
-  .admin-docs-filters-left { flex-wrap: wrap; width: 100%; }
+
+  .admin-docs-filters-left {
+    flex-wrap: wrap;
+    width: 100%;
+  }
 }
+
 @media (max-width: 600px) {
+
   .vopro-table-compact th:nth-child(4),
   .vopro-table-compact td:nth-child(4),
   .vopro-table-compact th:nth-child(5),
-  .vopro-table-compact td:nth-child(5) { display: none; }
+  .vopro-table-compact td:nth-child(5) {
+    display: none;
+  }
 }
+
+/* ==========================================================================
+   AdminDocumentsPage Extracted Styles
+   ========================================================================== */
+
+.admdoc-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.admdoc-page-title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.admdoc-count-pill {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(109, 44, 249, 0.15);
+  color: #6D2CF9;
+  border: 1px solid rgba(109, 44, 249, 0.3);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.admdoc-page-subtitle {
+  color: var(--text-muted);
+  font-size: 0.6875rem;
+  margin-top: 2px;
+}
+
+.admdoc-stat-val {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text-main);
+  line-height: 1.1;
+}
+
+.admdoc-stat-val-mint {
+  color: #10B981;
+}
+
+.admdoc-stat-val-peach {
+  color: #FF6633;
+}
+
+.admdoc-stat-label {
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.admdoc-search-wrap {
+  position: relative;
+  width: 170px;
+  flex: 0 0 auto;
+}
+
+.admdoc-search-icon {
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.admdoc-search-input,
+.form-select.admdoc-search-input,
+.form-input.admdoc-search-input {
+  font-size: 0.75rem;
+  padding: 5px 8px 5px 28px !important;
+  width: 100% !important;
+  height: 32px;
+  box-sizing: border-box;
+  background-image: none;
+}
+
+.admdoc-filter-select,
+.form-select.admdoc-filter-select {
+  font-size: 0.75rem;
+  padding: 5px 26px 5px 8px;
+  height: 32px;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+}
+
+.admdoc-filter-company,
+.form-select.admdoc-filter-company {
+  width: 165px !important;
+}
+
+.admdoc-filter-category,
+.form-select.admdoc-filter-category {
+  width: 135px !important;
+}
+
+.admdoc-filter-status,
+.form-select.admdoc-filter-status {
+  width: 120px !important;
+}
+
+@media (max-width: 640px) {
+  .admdoc-search-wrap,
+  .form-select.admdoc-filter-company,
+  .form-select.admdoc-filter-category,
+  .form-select.admdoc-filter-status {
+    width: 100% !important;
+  }
+}
+
+          .admdoc-col-index {
+            width: 40px;
+          }
+
+          .admdoc-col-title {
+            width: 220px;
+          }
+
+          .admdoc-col-company {
+            width: 150px;
+          }
+
+          .admdoc-col-category {
+            width: 100px;
+          }
+
+          .admdoc-col-fileinfo {
+            width: 160px;
+          }
+
+          .admdoc-col-visibility {
+            width: 160px;
+          }
+
+          .admdoc-col-actions {
+            text-align: right;
+            width: 90px;
+          }
+
+          .admdoc-table-empty {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+          }
+
+          .admdoc-loading-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+          }
+
+          .admdoc-cell-index {
+            font-size: 0.6875rem;
+            color: var(--text-muted);
+            font-weight: 500;
+          }
+
+          .admdoc-title-cell {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+          }
+
+          .admdoc-file-icon {
+            flex-shrink: 0;
+          }
+
+          .admdoc-title-inner {
+            min-width: 0;
+          }
+
+          .admdoc-title-line {
+            font-weight: 700;
+            color: var(--text-main);
+            font-size: 0.6875rem;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            overflow: hidden;
+          }
+
+          .admdoc-title-text {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 160px;
+          }
+
+          .admdoc-version-badge {
+            font-size: 0.5625rem;
+            padding: 1px 4px;
+            border-radius: 4px;
+            background: #F1F5F9;
+            color: #475569;
+            font-weight: 700;
+            flex-shrink: 0;
+          }
+
+          .admdoc-company-link {
+            font-weight: 400;
+            color: var(--text-main);
+            font-size: 0.6875rem;
+            cursor: pointer;
+            white-space: nowrap;
+          }
+
+          .admdoc-company-global {
+            color: var(--text-muted);
+            font-size: 0.6875rem;
+          }
+
+          .admdoc-file-name {
+            font-size: 0.6875rem;
+            color: var(--text-main);
+            font-weight: 500;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 150px;
+          }
+
+          .admdoc-file-meta {
+            font-size: 0.625rem;
+            color: var(--text-muted);
+          }
+
+          .admdoc-cell-center {
+            text-align: center;
+          }
+
+          .admdoc-cell-right {
+            text-align: right;
+          }
+
+          .admdoc-actions-group {
+            display: inline-flex;
+            gap: 5px;
+            align-items: center;
+          }
+
+          .admdoc-action-btn {
+            padding: 5px 7px;
+          }
+
+          .admdoc-action-btn-danger {
+            color: #EF4444;
+          }
+
+          .admdoc-action-icon-purple {
+            color: #6D2CF9;
+          }
+
+          .admdoc-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 300;
+            padding: 20px;
+          }
+
+          .admdoc-modal-card {
+            background: #FFFFFF;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 390px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            animation: modalEnter 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+          }
+
+          .admdoc-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px 14px;
+            border-bottom: 1px solid #F1F5F9;
+          }
+
+          .admdoc-modal-header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+          }
+
+          .admdoc-modal-icon-box {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: rgba(109, 44, 249, 0.1);
+            color: #6D2CF9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+          }
+
+          .admdoc-modal-title {
+            margin: 0;
+            font-size: 0.9375rem;
+            font-weight: 800;
+            color: #0F172A;
+          }
+
+          .admdoc-modal-subtitle {
+            font-size: 0.72rem;
+            color: #64748B;
+            margin-top: 1px;
+          }
+
+          .admdoc-modal-body {
+            padding: 18px 20px;
+            font-size: 0.8125rem;
+            color: #475569;
+            line-height: 1.55;
+          }
+
+          .admdoc-modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            padding: 12px 20px;
+            border-top: 1px solid #F1F5F9;
+            background: #FAFBFF;
+          }

@@ -1,0 +1,60 @@
+/* AccountEditModal styles */
+
+.acem-modal-content {
+  max-width: 680px;
+}
+
+.acem-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.acem-header-title {
+  font-size: 1.0625rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.acem-header-subtitle {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  margin: 2px 0 0;
+}
+
+.acem-error-banner {
+  background: var(--danger-light);
+  color: var(--danger);
+  border: 1px solid var(--danger-border);
+  margin-bottom: 18px;
+}
+
+.acem-input-disabled {
+  background: #F1F5F9;
+  color: #64748B;
+}
+
+.acem-field-hint {
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+}
+
+.acem-billing-box {
+  margin-top: 10px;
+}
+
+.acem-billing-title {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 12px;
+}
+
+.acem-grid-mb {
+  margin-bottom: 12px;
+}
+
+.acem-sub-label {
+  font-size: 0.75rem;
+}

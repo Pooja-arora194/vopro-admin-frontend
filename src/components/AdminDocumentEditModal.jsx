@@ -10,6 +10,7 @@ import {
   Download
 } from 'lucide-react';
 import '../styles/Modals.css';
+import '../styles/AdminDocumentModals.css';
 
 const AdminDocumentEditModal = ({ doc, onClose, onSuccess }) => {
   const [title, setTitle] = useState(doc?.title || '');
@@ -75,18 +76,18 @@ const AdminDocumentEditModal = ({ doc, onClose, onSuccess }) => {
 
   return (
     <div className="modal-overlay" onClick={onClose}>
-      <div className="modal-content" style={{ maxWidth: '600px' }} onClick={(e) => e.stopPropagation()}>
+      <div className="modal-content adm-modal-600" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <div className="modal-header-icon-box" style={{ background: 'rgba(109, 44, 249, 0.12)', color: '#6D2CF9' }}>
+          <div className="adm-header-title-row">
+            <div className="modal-header-icon-box adm-icon-purple-12">
               <FileText size={18} />
             </div>
             <div>
-              <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: '800' }}>
+              <h3 className="adm-header-title-sm">
                 Edit Document Metadata
               </h3>
-              <p style={{ margin: '2px 0 0', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                {doc?.company?.primaryUserName || doc?.company?.billingContact?.name || doc?.company?.companyName || 'Update document classification & customer visibility'}
+              <p className="adm-header-subtitle">
+                {doc?.company?.companyName || doc?.company?.primaryUserName || doc?.company?.billingContact?.name || 'Update document classification & customer visibility'}
               </p>
             </div>
           </div>
@@ -99,41 +100,39 @@ const AdminDocumentEditModal = ({ doc, onClose, onSuccess }) => {
         <form onSubmit={handleSubmit}>
           <div className="modal-body">
             {error && (
-              <div className="scan-progress-banner" style={{ background: 'var(--danger-light)', color: 'var(--danger)', marginBottom: '14px' }}>
+              <div className="scan-progress-banner adm-error-banner">
                 <AlertCircle size={16} />
                 <span>{error}</span>
               </div>
             )}
 
-            <div className="modal-grid-2col" style={{ marginBottom: '12px' }}>
+            <div className="modal-grid-2col adm-mb-12">
               <div className="form-group">
                 <label className="form-label">Document Title *</label>
                 <input
                   type="text"
-                  className="form-input"
-                  style={fieldErrors.title ? { borderColor: '#EF4444' } : {}}
+                  className={`form-input ${fieldErrors.title ? 'adm-input-error' : ''}`}
                   placeholder="Document Title"
                   value={title}
                   onChange={(e) => { setTitle(e.target.value); setFieldErrors(p => ({ ...p, title: '' })); }}
                 />
-                {fieldErrors.title && <span style={{ color: '#EF4444', fontSize: '0.75rem', marginTop: '4px', display: 'block' }}>{fieldErrors.title}</span>}
+                {fieldErrors.title && <span className="adm-field-error">{fieldErrors.title}</span>}
               </div>
 
               <div className="form-group">
                 <label className="form-label">Version</label>
                 <input
                   type="text"
-                  className="form-input"
-                  style={fieldErrors.version ? { borderColor: '#EF4444' } : {}}
+                  className={`form-input ${fieldErrors.version ? 'adm-input-error' : ''}`}
                   placeholder="1.0"
                   value={version}
                   onChange={(e) => { setVersion(e.target.value); setFieldErrors(p => ({ ...p, version: '' })); }}
                 />
-                {fieldErrors.version && <span style={{ color: '#EF4444', fontSize: '0.75rem', marginTop: '4px', display: 'block' }}>{fieldErrors.version}</span>}
+                {fieldErrors.version && <span className="adm-field-error">{fieldErrors.version}</span>}
               </div>
             </div>
 
-            <div className="modal-grid-2col" style={{ marginBottom: '12px' }}>
+            <div className="modal-grid-2col adm-mb-12">
               <div className="form-group">
                 <label className="form-label">Category</label>
                 <select
@@ -170,36 +169,35 @@ const AdminDocumentEditModal = ({ doc, onClose, onSuccess }) => {
             <div className="form-group">
               <label className="form-label">Document File</label>
               <div
-                className="admin-file-dropzone"
+                className={`admin-file-dropzone ${newFile ? 'adm-dropzone-active' : ''}`}
                 onClick={() => document.getElementById('edit-doc-file-input').click()}
-                style={newFile ? { background: 'rgba(109,44,249,0.04)', borderColor: '#6D2CF9' } : {}}
               >
                 {newFile ? (
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <Paperclip size={13} color="#6D2CF9" style={{ flexShrink: 0 }} />
-                    <span style={{ fontSize: '0.75rem', fontWeight: '600', color: 'var(--text-main)', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  <div className="adm-file-row">
+                    <Paperclip size={13} color="#6D2CF9" className="adm-shrink-0" />
+                    <span className="adm-file-name-truncate">
                       {newFile.name}
                     </span>
-                    <span style={{ fontSize: '0.6875rem', color: '#6D2CF9', flexShrink: 0 }}>{formatFileSize(newFile.size)}</span>
+                    <span className="adm-file-size-purple">{formatFileSize(newFile.size)}</span>
                     <button type="button" onClick={(e) => { e.stopPropagation(); setNewFile(null); }}
-                      style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#EF4444', display: 'flex', padding: 0 }}>
+                      className="adm-file-clear-btn">
                       <X size={13} />
                     </button>
                   </div>
                 ) : (
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <Paperclip size={13} color="#6D2CF9" style={{ flexShrink: 0 }} />
-                    <span style={{ fontSize: '0.75rem', fontWeight: '600', color: 'var(--text-main)', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  <div className="adm-file-row">
+                    <Paperclip size={13} color="#6D2CF9" className="adm-shrink-0" />
+                    <span className="adm-file-name-truncate">
                       {doc?.originalName || doc?.fileName || 'No file attached'}
                     </span>
                     {doc?.fileSize && (
-                      <span style={{ fontSize: '0.6875rem', color: 'var(--text-muted)', flexShrink: 0 }}>{formatFileSize(doc.fileSize)}</span>
+                      <span className="adm-file-size-muted">{formatFileSize(doc.fileSize)}</span>
                     )}
-                    <span style={{ fontSize: '0.6875rem', color: '#6D2CF9', flexShrink: 0, fontWeight: '600' }}>Replace</span>
+                    <span className="adm-file-replace-label">Replace</span>
                   </div>
                 )}
               </div>
-              <input id="edit-doc-file-input" type="file" style={{ display: 'none' }}
+              <input id="edit-doc-file-input" type="file" className="adm-hidden-input"
                 onChange={(e) => { if (e.target.files[0]) setNewFile(e.target.files[0]); }} />
             </div>
 
