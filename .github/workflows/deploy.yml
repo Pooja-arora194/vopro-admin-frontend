@@ -29,8 +29,10 @@ jobs:
 
       - name: Build frontend
         run: npm run build
+        env:
+          NODE_OPTIONS: --max-old-space-size=768
 
       - name: Deploy to EC2
         run: |
-          mkdir -p /var/www/html/admin
-          rsync -av --delete dist/ /var/www/html/admin/
+          sudo mkdir -p /var/www/html/admin
+          sudo rsync -av --delete dist/ /var/www/html/admin/
