@@ -198,12 +198,22 @@ const AdminCompanyDetailsPage = () => {
 
   const handleViewDoc = async (doc) => {
     try {
-      const res = await api.get(`/documents/${doc._id}/download`);
-      if (res.data.presignedUrl) {
-        window.open(res.data.presignedUrl, '_blank');
-      } else if (doc.fileUrl) {
-        window.open(doc.fileUrl, '_blank');
+      const res = await api.get(`/documents/${doc._id}/download`, { responseType: 'blob' });
+      const contentType = res.headers?.['content-type'] || '';
+      if (contentType.includes('application/json')) {
+        const json = JSON.parse(await res.data.text());
+        if (json.success && json.presignedUrl) {
+          window.open(json.presignedUrl, '_blank', 'noopener,noreferrer');
+          return;
+        }
+        toast.error(json.message || 'Could not open document.');
+        return;
       }
+      const mimeType = doc.mimeType || contentType || 'application/octet-stream';
+      const blob = new Blob([res.data], { type: mimeType });
+      const blobUrl = URL.createObjectURL(blob);
+      window.open(blobUrl, '_blank', 'noopener,noreferrer');
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
     } catch (e) {
       toast.error('Could not open document: ' + (e.response?.data?.message || e.message));
     }

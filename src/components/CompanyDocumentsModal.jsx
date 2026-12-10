@@ -32,6 +32,29 @@ const CompanyDocumentsModal = ({ company, companies = [], onClose }) => {
     }
   };
 
+  const handleViewDocument = async (doc) => {
+    try {
+      const res = await api.get(`/documents/${doc._id}/download`, { responseType: 'blob' });
+      const contentType = res.headers?.['content-type'] || '';
+      if (contentType.includes('application/json')) {
+        const json = JSON.parse(await res.data.text());
+        if (json.success && json.presignedUrl) {
+          window.open(json.presignedUrl, '_blank', 'noopener,noreferrer');
+          return;
+        }
+        toast.error(json.message || 'Could not open document.');
+        return;
+      }
+      const mimeType = doc.mimeType || contentType || 'application/octet-stream';
+      const blob = new Blob([res.data], { type: mimeType });
+      const blobUrl = URL.createObjectURL(blob);
+      window.open(blobUrl, '_blank', 'noopener,noreferrer');
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+    } catch (e) {
+      toast.error('Failed to open document.');
+    }
+  };
+
   useEffect(() => { fetchDocs(); }, [company._id]);
 
   return (
@@ -98,14 +121,9 @@ const CompanyDocumentsModal = ({ company, companies = [], onClose }) => {
                       </div>
                       {doc.fileUrl && (
                         <button
-                          onClick={async () => {
-                            try {
-                              const res = await api.get(`/documents/${doc._id}/download`);
-                              if (res.data.presignedUrl) window.open(res.data.presignedUrl, '_blank');
-                            } catch (e) { toast.error('Download failed.'); }
-                          }}
+                          onClick={() => handleViewDocument(doc)}
                           className="adm-doc-view-btn"
-                          title="View / Download"
+                          title="View Document"
                         >
                           <Eye size={13} />
                         </button>
