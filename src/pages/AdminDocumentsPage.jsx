@@ -159,12 +159,25 @@ const AdminDocumentsPage = () => {
 
   const handleDownload = async (doc) => {
     try {
-      const res = await api.get(`/documents/${doc._id}/download`);
-      if (res.data.success && res.data.presignedUrl) {
-        window.open(res.data.presignedUrl, '_blank');
-      } else {
-        toast.error('Could not generate download link.');
+      const res = await api.get(`/documents/${doc._id}/download`, { responseType: 'blob' });
+      const contentType = res.headers?.['content-type'] || '';
+      if (contentType.includes('application/json')) {
+        const json = JSON.parse(await res.data.text());
+        if (json.success && json.presignedUrl) {
+          window.open(json.presignedUrl, '_blank');
+          return;
+        }
+        toast.error(json.message || 'Could not generate download link.');
+        return;
       }
+      const blobUrl = URL.createObjectURL(res.data);
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.download = doc.originalName || doc.title || 'document';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(blobUrl);
     } catch (err) {
       toast.error('Download failed: ' + (err.response?.data?.message || err.message));
     }
