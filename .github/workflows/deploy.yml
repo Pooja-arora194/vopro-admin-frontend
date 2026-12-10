@@ -11,9 +11,9 @@ permissions:
   contents: read
 
 jobs:
-  deploy:
-    runs-on: self-hosted
-    timeout-minutes: 20
+
+  build:
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
@@ -22,7 +22,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
@@ -30,10 +30,25 @@ jobs:
 
       - name: Build frontend
         run: npm run build
-        env:
-          NODE_OPTIONS: --max-old-space-size=2048
+
+      - name: Upload frontend build
+        uses: actions/upload-artifact@v4
+        with:
+          name: admin-frontend
+          path: dist/
+
+  deploy:
+    needs: build
+    runs-on: self-hosted
+
+    steps:
+      - name: Download frontend build
+        uses: actions/download-artifact@v4
+        with:
+          name: admin-frontend
+          path: dist/
 
       - name: Deploy to EC2
         run: |
           sudo mkdir -p /var/www/html/admin
-          sudo rsync -av --delete dist/ /var/www/html/admin/ 
+          sudo rsync -av --delete dist/ /var/www/html/admin/
