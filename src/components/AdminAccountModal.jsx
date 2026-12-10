@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../services/api';
+import PhoneInputWithCode from './PhoneInputWithCode';
 import {
   Building2,
   X,
@@ -616,12 +617,10 @@ const AdminAccountModal = ({ companyId, initialTab = 'overview', onClose, onComp
                     <div className="form-grid-2col">
                       <div className="form-group">
                         <label className="form-label">Main Telephone</label>
-                        <input
-                          type="text"
-                          className="form-input"
-                          placeholder="e.g. +44 121 496 0888"
+                        <PhoneInputWithCode
                           value={formData.phone}
-                          onChange={(e) => handleInputChange('phone', e.target.value)}
+                          onChange={(val) => handleInputChange('phone', val)}
+                          placeholder="121 496 0888"
                         />
                       </div>
 
@@ -758,11 +757,10 @@ const AdminAccountModal = ({ companyId, initialTab = 'overview', onClose, onComp
                     <div className="form-grid-2col">
                       <div className="form-group">
                         <label className="form-label">Billing Direct Telephone</label>
-                        <input
-                          type="text"
-                          className="form-input"
+                        <PhoneInputWithCode
                           value={formData.billingPhone}
-                          onChange={(e) => handleInputChange('billingPhone', e.target.value)}
+                          onChange={(val) => handleInputChange('billingPhone', val)}
+                          placeholder="20 7946 0000"
                         />
                       </div>
 

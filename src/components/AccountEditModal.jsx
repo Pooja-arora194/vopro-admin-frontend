@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, Save, Building, AlertCircle, Loader2 } from 'lucide-react';
 import api from '../services/api';
+import PhoneInputWithCode from './PhoneInputWithCode';
 import '../styles/Modals.css';
 import '../styles/AccountEditModal.css';
 
@@ -116,11 +117,10 @@ const AccountEditModal = ({ company, onClose, onSuccess }) => {
             <div className="modal-grid-2col">
               <div className="form-group">
                 <label className="form-label">Main Switchboard Telephone</label>
-                <input
-                  type="text"
-                  className="form-input"
+                <PhoneInputWithCode
                   value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
+                  onChange={setPhone}
+                  placeholder="20 7946 0000"
                 />
               </div>
 
@@ -209,11 +209,10 @@ const AccountEditModal = ({ company, onClose, onSuccess }) => {
               <div className="modal-grid-2col">
                 <div>
                   <label className="form-label acem-sub-label">Billing Telephone</label>
-                  <input
-                    type="text"
-                    className="form-input"
+                  <PhoneInputWithCode
                     value={billingPhone}
-                    onChange={(e) => setBillingPhone(e.target.value)}
+                    onChange={setBillingPhone}
+                    placeholder="20 7946 0000"
                   />
                 </div>
 

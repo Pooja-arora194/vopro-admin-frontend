@@ -193,9 +193,8 @@ const AdminInvoiceCreateModal = ({
           {/* Row 1: Customer Account & Invoice Number */}
           <div className="modal-grid-2col" >
             <div className="form-group">
-              <label className="form-label aim-label-icon-6">
-                <Building2 size={13} color="#6D2CF9" />
-                <span>Company *</span>
+              <label className="form-label">
+                Company *
               </label>
               <select
                 className={`form-select ${fieldErrors.companyId ? 'aim-input-error' : ''}`}
@@ -241,9 +240,8 @@ const AdminInvoiceCreateModal = ({
           {/* Row 2: Dates & Status */}
           <div className="modal-grid-3col">
             <div className="form-group">
-              <label className="form-label aim-label-icon-5">
-                <Calendar size={12} color="#6D2CF9" />
-                <span>Issue Date</span>
+              <label className="form-label">
+                Issue Date
               </label>
               <input
                 type="date"
@@ -254,9 +252,8 @@ const AdminInvoiceCreateModal = ({
             </div>
 
             <div className="form-group">
-              <label className="form-label aim-label-icon-5">
-                <Calendar size={12} color="#FF6633" />
-                <span>Payment Due Date *</span>
+              <label className="form-label">
+                Payment Due Date *
               </label>
               <input
                 type="date"

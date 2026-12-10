@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, Save, Loader2, AlertCircle, CheckCircle2, UserCog, Eye, EyeOff } from 'lucide-react';
 import api from '../services/api';
+import PhoneInputWithCode from './PhoneInputWithCode';
 import '../styles/Modals.css';
 import '../styles/EditCustomerModal.css';
 
@@ -201,11 +202,11 @@ const EditCustomerModal = ({ companyId, company: initialCompany, onClose, onSucc
 
                 <div className="form-group">
                   <label className="form-label">Telephone *</label>
-                  <input
-                    type="text" className={`form-input${errors.phone ? ' ecm-input-error' : ''}`}
-                    placeholder="e.g. +44 121 496 0888"
+                  <PhoneInputWithCode
                     value={form.phone}
-                    onChange={e => { set('phone', e.target.value); setErrors(p => ({ ...p, phone: '' })); }}
+                    onChange={(val) => { set('phone', val); setErrors(p => ({ ...p, phone: '' })); }}
+                    placeholder="121 496 0888"
+                    hasError={Boolean(errors.phone)}
                   />
                   {errors.phone && <span className="ecm-field-error">{errors.phone}</span>}
                 </div>

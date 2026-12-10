@@ -458,9 +458,14 @@
   padding: 12px 14px;
 }
 
+.aim-mb-0,
+.form-group.aim-mb-0 {
+  margin-bottom: 0;
+}
+
 .aim-item-grid {
   display: grid;
-  grid-template-columns: minmax(200px, 1fr) 85px 120px 34px;
+  grid-template-columns: minmax(200px, 1fr) 85px 120px 38px;
   gap: 10px;
   align-items: end;
 }
@@ -470,9 +475,10 @@
   margin-bottom: 4px;
 }
 
-.aim-remove-item-btn {
-  height: 34px;
-  width: 34px;
+.aim-remove-item-btn,
+.btn.aim-remove-item-btn {
+  height: 38px;
+  width: 38px;
   padding: 0;
   display: flex;
   align-items: center;
@@ -480,6 +486,7 @@
   color: #EF4444;
   border-color: #FECACA;
   background: #FEF2F2;
+  flex-shrink: 0;
 }
 
 @media (max-width: 640px) {

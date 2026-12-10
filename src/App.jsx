@@ -21,8 +21,9 @@ const AdminProtectedLayout = () => {
 
   if (loading) {
     return (
-      <div className="app-auth-loading">
-        Loading VoPro Administration session...
+      <div className="app-auth-loading" role="status" aria-live="polite">
+        <div className="vopro-admin-spinner" />
+        <span className="vopro-admin-loader-text">Loading VoPro Administration...</span>
       </div>
     );
   }

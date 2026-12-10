@@ -200,9 +200,8 @@ const AdminInvoiceEditModal = ({
           {/* Row 2: Dates */}
           <div className="modal-grid-2col" >
             <div className="form-group">
-              <label className="form-label aim-label-icon-5">
-                <Calendar size={12} color="#6D2CF9" />
-                <span>Issue Date</span>
+              <label className="form-label">
+                Issue Date
               </label>
               <input
                 type="date"
@@ -214,9 +213,8 @@ const AdminInvoiceEditModal = ({
             </div>
 
             <div className="form-group">
-              <label className="form-label aim-label-icon-5">
-                <Calendar size={12} color="#FF6633" />
-                <span>Due Date *</span>
+              <label className="form-label">
+                Due Date *
               </label>
               <input
                 type="date"

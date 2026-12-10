@@ -6,6 +6,7 @@ import {
   Users, PlusCircle, Trash2, Edit2, Eye, EyeOff
 } from 'lucide-react';
 import LocationSelector from './LocationSelector';
+import PhoneInputWithCode from './PhoneInputWithCode';
 import '../styles/Modals.css';
 import '../styles/AccountDetailsModal.css';
 import '../styles/LocationSelector.css';
@@ -389,15 +390,19 @@ const AdminAccountEditModal = ({ companyId, company: initialCompany, onClose, on
                     </div>
                     <div className="form-group">
                       <label className="form-label">Telephone</label>
-                      <input type="text" className="form-input" placeholder="Landline e.g. +44 20 7946 0000"
+                      <PhoneInputWithCode
                         value={newContact.phone}
-                        onChange={e => setNewContact(p => ({ ...p, phone: e.target.value }))} />
+                        onChange={(val) => setNewContact(p => ({ ...p, phone: val }))}
+                        placeholder="20 7946 0000"
+                      />
                     </div>
                     <div className="form-group">
                       <label className="form-label">Mobile</label>
-                      <input type="text" className="form-input" placeholder="Mobile e.g. +44 7700 900077"
+                      <PhoneInputWithCode
                         value={newContact.mobile}
-                        onChange={e => setNewContact(p => ({ ...p, mobile: e.target.value }))} />
+                        onChange={(val) => setNewContact(p => ({ ...p, mobile: val }))}
+                        placeholder="7700 900077"
+                      />
                     </div>
                   </div>
                   <div className="accd-actions-row">

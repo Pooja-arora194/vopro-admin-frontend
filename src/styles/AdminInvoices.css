@@ -532,8 +532,10 @@
   padding: 5px 7px;
 }
 
-.admininv-action-btn-danger {
+.admininv-action-btn-danger,
+.btn.admininv-action-btn-danger {
   color: #EF4444;
+  border-color: rgba(239, 68, 68, 0.25);
 }
 
 .admininv-action-icon-purple {

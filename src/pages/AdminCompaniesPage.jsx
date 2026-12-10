@@ -27,6 +27,7 @@ import AdminAccountDetailsModal from '../components/AdminAccountDetailsModal';
 import toast from 'react-hot-toast';
 import AdminAccountEditModal from '../components/AdminAccountEditModal';
 import Pagination from '../components/Pagination';
+import PhoneInputWithCode from '../components/PhoneInputWithCode';
 import '../styles/AdminDashboard.css';
 import '../styles/AdminCompaniesPage.css';
 import '../styles/Modals.css';
@@ -547,12 +548,11 @@ const AdminCompaniesPage = () => {
 
                   <div className="form-group">
                     <label className="form-label">Telephone *</label>
-                    <input
-                      type="text"
-                      className={`form-input ${formErrors.companyPhone ? 'acp-input-error' : ''}`}
-                      placeholder="e.g. +44 121 496 0888"
+                    <PhoneInputWithCode
                       value={companyPhone}
-                      onChange={(e) => { setCompanyPhone(e.target.value); setFormErrors(p => ({ ...p, companyPhone: '' })); }}
+                      onChange={(val) => { setCompanyPhone(val); setFormErrors(p => ({ ...p, companyPhone: '' })); }}
+                      placeholder="121 496 0888"
+                      hasError={Boolean(formErrors.companyPhone)}
                     />
                     {formErrors.companyPhone && <span className="acp-field-error">{formErrors.companyPhone}</span>}
                   </div>

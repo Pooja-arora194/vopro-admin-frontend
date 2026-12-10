@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, UserPlus, Save, AlertCircle, Loader2 } from 'lucide-react';
 import api from '../services/api';
+import PhoneInputWithCode from './PhoneInputWithCode';
 import '../styles/Modals.css';
 import '../styles/AdminSharedComponents.css';
 
@@ -137,12 +138,11 @@ const ContactModal = ({ companyId, contact = null, onClose, onSuccess }) => {
             <div className="modal-grid-2col">
               <div className="form-group">
                 <label className="form-label">Telephone Number</label>
-                <input
-                  type="text"
-                  className={`form-input${errors.phone ? ' admsc-input-error' : ''}`}
-                  placeholder="+44 (0) 20 7946 0000"
+                <PhoneInputWithCode
                   value={phone}
-                  onChange={(e) => { setPhone(e.target.value); setErrors(p => ({ ...p, phone: '' })); }}
+                  onChange={(val) => { setPhone(val); setErrors(p => ({ ...p, phone: '' })); }}
+                  placeholder="20 7946 0000"
+                  hasError={Boolean(errors.phone)}
                 />
                 {errors.phone && <span className="admsc-field-error">{errors.phone}</span>}
               </div>

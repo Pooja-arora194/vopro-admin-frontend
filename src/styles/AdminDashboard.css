@@ -506,10 +506,34 @@
 .app-auth-loading {
   min-height: 100vh;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: #FFFFFF;
-  color: #0F071D;
+  gap: 12px;
+  background: #F8F9FD;
+}
+
+.vopro-admin-spinner {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 3px solid rgba(109, 44, 249, 0.15);
+  border-top-color: #6D2CF9;
+  border-right-color: #9B51E0;
+  animation: voproAdminSpin 0.75s linear infinite;
+}
+
+.vopro-admin-loader-text {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #64748B;
+  letter-spacing: 0.01em;
+}
+
+@keyframes voproAdminSpin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .chart-legend-group {

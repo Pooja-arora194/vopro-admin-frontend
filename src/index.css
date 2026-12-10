@@ -533,3 +533,26 @@ button, input, select, textarea {
     display: none;
   }
 }
+
+/* Phone Input with Country Dial Code */
+.accd-phone-group {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.form-select.accd-phone-code-select {
+  width: 96px;
+  flex-shrink: 0;
+  padding: 6px 20px 6px 8px;
+  font-size: 0.75rem;
+}
+
+.form-input.accd-phone-num-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.form-input.accd-phone-num-input.accd-phone-input-error {
+  border-color: #EF4444;
+}

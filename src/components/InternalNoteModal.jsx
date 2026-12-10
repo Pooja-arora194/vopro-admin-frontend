@@ -141,9 +141,8 @@ const InternalNoteModal = ({
             {/* Customer Account - always show when companies available */}
             {(companies.length > 0) ? (
               <div className="form-group">
-                <label className="form-label admsc-label-icon-row">
-                  <Building2 size={13} color="#6D2CF9" />
-                  <span>Company *</span>
+                <label className="form-label">
+                  Company *
                 </label>
                 {isEditing ? (
                   <select

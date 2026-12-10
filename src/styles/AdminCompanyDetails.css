@@ -1206,7 +1206,8 @@
   font-size: 0.75rem;
 }
 
-.note-delete-btn {
+.note-delete-btn,
+.btn.note-delete-btn {
   padding: 4px 8px;
   color: #EF4444;
 }
