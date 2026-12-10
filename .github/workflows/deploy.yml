@@ -36,4 +36,4 @@ jobs:
       - name: Deploy to EC2
         run: |
           sudo mkdir -p /var/www/html/admin
-          sudo rsync -av --delete dist/ /var/www/html/admin/
+          sudo rsync -av --delete dist/ /var/www/html/admin/ 
