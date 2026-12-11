@@ -121,10 +121,10 @@ const InvoiceModal = ({ invoice, onClose }) => {
                       {item.quantity}
                     </td>
                     <td className="aim-item-price">
-                      £{Number(item.unitPrice).toFixed(2)}
+                      ₹{Number(item.unitPrice).toFixed(2)}
                     </td>
                     <td className="aim-item-total">
-                      £{Number(item.total).toFixed(2)}
+                      ₹{Number(item.total).toFixed(2)}
                     </td>
                   </tr>
                 ))
@@ -132,8 +132,8 @@ const InvoiceModal = ({ invoice, onClose }) => {
                 <tr>
                   <td>VoPro Unified Telephony Recurring Cloud PBX & Trunking Retainer</td>
                   <td className="aim-text-center">1</td>
-                  <td className="aim-text-right">£{Number(invoice.amount * 0.833).toFixed(2)}</td>
-                  <td className="aim-text-right">£{Number(invoice.amount * 0.833).toFixed(2)}</td>
+                  <td className="aim-text-right">₹{Number(invoice.amount * 0.833).toFixed(2)}</td>
+                  <td className="aim-text-right">₹{Number(invoice.amount * 0.833).toFixed(2)}</td>
                 </tr>
               )}
             </tbody>
@@ -145,19 +145,19 @@ const InvoiceModal = ({ invoice, onClose }) => {
               <div className="invoice-total-line">
                 <span>Subtotal:</span>
                 <span className="aim-font-mono">
-                  £{Number(invoice.subtotal || invoice.amount * 0.833).toFixed(2)}
+                  ₹{Number(invoice.subtotal || invoice.amount * 0.833).toFixed(2)}
                 </span>
               </div>
               <div className="invoice-total-line">
-                <span>UK VAT (20.0%):</span>
+                <span>GST (20.0%):</span>
                 <span className="aim-font-mono">
-                  £{Number(invoice.tax || invoice.amount * 0.167).toFixed(2)}
+                  ₹{Number(invoice.tax || invoice.amount * 0.167).toFixed(2)}
                 </span>
               </div>
               <div className="invoice-grand-total">
                 <span>Total Amount:</span>
                 <span className="aim-grand-total-val">
-                  £{Number(invoice.amount).toFixed(2)}
+                  ₹{Number(invoice.amount).toFixed(2)}
                 </span>
               </div>
             </div>

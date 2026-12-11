@@ -144,7 +144,7 @@ const AdminInvoicesPage = () => {
           </div>
           <div>
             <div className="admininv-stat-val admininv-stat-val-dark">
-              £{totalBilled.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+              ₹{totalBilled.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </div>
             <div className="admininv-stat-label">Total Billed</div>
           </div>
@@ -155,7 +155,7 @@ const AdminInvoicesPage = () => {
           </div>
           <div>
             <div className="admininv-stat-val admininv-stat-val-mint">
-              £{totalPaid.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+              ₹{totalPaid.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </div>
             <div className="admininv-stat-label">Total Paid</div>
           </div>
@@ -166,7 +166,7 @@ const AdminInvoicesPage = () => {
           </div>
           <div>
             <div className="admininv-stat-val admininv-stat-val-amber">
-              £{totalDue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+              ₹{totalDue.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </div>
             <div className="admininv-stat-label">Outstanding Due</div>
           </div>
@@ -177,7 +177,7 @@ const AdminInvoicesPage = () => {
           </div>
           <div>
             <div className="admininv-stat-val admininv-stat-val-red">
-              £{totalOverdue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+              ₹{totalOverdue.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </div>
             <div className="admininv-stat-label">Overdue</div>
           </div>
@@ -245,7 +245,7 @@ const AdminInvoicesPage = () => {
                 <th className="admininv-col-index">#</th>
                 <th className="admininv-col-num">Invoice #</th>
                 <th className="admininv-col-company">Company</th>
-                <th className="admininv-col-amount">Amount (GBP)</th>
+                <th className="admininv-col-amount">Amount (INR)</th>
                 <th className="admininv-col-date">Invoice Date</th>
                 <th className="admininv-col-due">Due Date</th>
                 <th className="admininv-col-status">Status</th>
@@ -292,7 +292,7 @@ const AdminInvoicesPage = () => {
                     {/* Amount */}
                     <td>
                       <span className="invoice-amount-tag">
-                        £{Number(inv.amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                        ₹{Number(inv.amount || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                       </span>
                     </td>
 

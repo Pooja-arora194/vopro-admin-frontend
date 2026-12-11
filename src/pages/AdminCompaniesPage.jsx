@@ -243,7 +243,7 @@ const AdminCompaniesPage = () => {
             <thead>
               <tr>
                 <th className="acp-col-index">#</th>
-                <th className="acp-col-customer">Customer</th>
+                <th className="acp-col-customer">Company</th>
                 <th>Email</th>
                 <th>Contact Number</th>
                 <th className="acp-col-status">Status</th>
@@ -640,7 +640,7 @@ const AdminCompaniesPage = () => {
                   </div>
                   <div className="modal-grid-2col">
                     <div className="form-group">
-                      <label className="form-label">Billing per Month (£)</label>
+                      <label className="form-label">Billing per Month (₹)</label>
                       <input
                         type="number" min="0" step="0.01" className="form-input"
                         placeholder="e.g. 1500.00"

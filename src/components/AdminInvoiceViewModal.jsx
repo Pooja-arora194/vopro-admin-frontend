@@ -120,10 +120,10 @@ const AdminInvoiceViewModal = ({
                     </td>
                     <td className="aim-view-td-qty">{it.quantity}</td>
                     <td className="aim-view-td-money">
-                      £{Number(it.unitPrice || 0).toFixed(2)}
+                      ₹{Number(it.unitPrice || 0).toFixed(2)}
                     </td>
                     <td className="aim-view-td-money">
-                      £{Number(it.total || (it.quantity * it.unitPrice) || 0).toFixed(2)}
+                      ₹{Number(it.total || (it.quantity * it.unitPrice) || 0).toFixed(2)}
                     </td>
                   </tr>
                 ))
@@ -131,8 +131,8 @@ const AdminInvoiceViewModal = ({
                 <tr>
                   <td className="aim-text-ink">Enterprise Telecommunications Billing Period</td>
                   <td className="aim-text-center">1</td>
-                  <td className="aim-view-td-money-plain">£{total.toFixed(2)}</td>
-                  <td className="aim-view-td-money-plain">£{total.toFixed(2)}</td>
+                  <td className="aim-view-td-money-plain">₹{total.toFixed(2)}</td>
+                  <td className="aim-view-td-money-plain">₹{total.toFixed(2)}</td>
                 </tr>
               )}
             </tbody>
@@ -143,16 +143,16 @@ const AdminInvoiceViewModal = ({
             <div className="invoice-preview-totals-box">
               <div className="aim-view-total-row">
                 <span>Subtotal (Net):</span>
-                <span className="aim-mono">£{Number(subtotal).toFixed(2)}</span>
+                <span className="aim-mono">₹{Number(subtotal).toFixed(2)}</span>
               </div>
               <div className="aim-view-total-row">
                 <span>VAT @ 20.0%:</span>
-                <span className="aim-mono">£{Number(tax).toFixed(2)}</span>
+                <span className="aim-mono">₹{Number(tax).toFixed(2)}</span>
               </div>
               <div className="aim-view-total-due-row">
                 <span>Total Amount Due:</span>
                 <span className="aim-view-total-due-val">
-                  £{Number(total).toFixed(2)}
+                  ₹{Number(total).toFixed(2)}
                 </span>
               </div>
             </div>

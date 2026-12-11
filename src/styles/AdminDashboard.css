@@ -1,19 +1,21 @@
 /* ==========================================================================
-   VoPro Admin - Modern Dashboard Styles (White Right-Side Theme + VoPro Colors)
-   Canvas White (#FFFFFF), Clean Cards (#FFFFFF), Purple (#6D2CF9), Orange (#FF6633)
+   VoPro Admin - Modern Executive Dashboard Styles
    ========================================================================== */
 
 .dashboard-viewport {
-  padding: 12px 20px 28px;
+  padding: 12px 18px 20px;
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  background: #FFFFFF;
+  gap: 11px;
+  background: #F8F9FC;
+  min-height: 100%;
 }
 
-/* Header Greeting Bar */
-.dashboard-top-bar {
+/* ==========================================================================
+   Hero Welcome & Quick Actions Bar
+   ========================================================================== */
+.dash-hero-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -21,324 +23,339 @@
   flex-wrap: wrap;
 }
 
-.greeting-text {
+.dash-hero-title {
   font-family: var(--font-heading);
-  font-size: 1.5rem;
+  font-size: 1.125rem;
   font-weight: 800;
-  color: var(--text-main);
+  color: #0F172A;
   letter-spacing: -0.02em;
+  margin: 0;
+  line-height: 1.2;
 }
 
-.greeting-subtitle {
-  font-size: 0.8125rem;
-  color: var(--text-muted);
-  margin-top: 2px;
+.dash-hero-subtitle {
+  font-size: 0.72rem;
+  color: #64748B;
+  margin: 2px 0 0;
+  font-weight: 500;
 }
 
-.dashboard-search-pill {
+/* ==========================================================================
+   Top 4 KPI Cards
+   ========================================================================== */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.kpi-card {
+  text-align: left;
+  background: #FFFFFF;
+  border: 1px solid #E8ECF4;
+  border-radius: 10px;
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
   position: relative;
+  overflow: hidden;
+}
+
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  opacity: 0.85;
+}
+
+.kpi-card-emerald::before { background: linear-gradient(90deg, #10B981, #34D399); }
+.kpi-card-purple::before  { background: linear-gradient(90deg, #6D2CF9, #A78BFA); }
+.kpi-card-cyan::before    { background: linear-gradient(90deg, #06B6D4, #38BDF8); }
+.kpi-card-orange::before  { background: linear-gradient(90deg, #FF6633, #FB923C); }
+
+.kpi-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(109, 44, 249, 0.25);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+}
+
+.kpi-card-top {
   display: flex;
   align-items: center;
-  background: #F8F9FD;
-  border: 1px solid rgba(109, 44, 249, 0.2);
-  border-radius: 9999px;
-  padding: 0 16px 0 38px;
-  height: 38px;
-  width: 240px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
-  transition: all 0.2s ease;
+  justify-content: space-between;
+  gap: 8px;
 }
 
-.dashboard-search-pill:focus-within {
-  border-color: #6D2CF9;
-  box-shadow: 0 0 0 3px rgba(109, 44, 249, 0.15);
-  width: 280px;
+.kpi-icon-badge {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
-.search-pill-icon {
-  position: absolute;
-  left: 14px;
-  color: var(--text-muted);
+.kpi-icon-emerald { background: rgba(16, 185, 129, 0.12); color: #059669; }
+.kpi-icon-purple  { background: rgba(109, 44, 249, 0.12); color: #6D2CF9; }
+.kpi-icon-cyan    { background: rgba(6, 182, 212, 0.12);  color: #0891B2; }
+.kpi-icon-orange  { background: rgba(255, 102, 51, 0.12); color: #EA580C; }
+
+.kpi-meta-pill {
+  font-size: 0.625rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  letter-spacing: 0.01em;
 }
 
-.dashboard-search-input {
-  border: none;
-  background: transparent;
-  outline: none;
-  font-size: 0.8125rem;
-  color: var(--text-main);
-  width: 100%;
+.kpi-pill-emerald { background: #ECFDF5; color: #047857; }
+.kpi-pill-purple  { background: #F3E8FF; color: #6D2CF9; }
+.kpi-pill-cyan    { background: #ECFEFF; color: #0E7490; }
+.kpi-pill-orange  { background: #FFF7ED; color: #C2410C; }
+
+.kpi-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
-.dashboard-search-input::placeholder {
-  color: var(--text-muted);
+.kpi-value {
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: #0F172A;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
 }
 
-/* Base Card */
+.kpi-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #64748B;
+}
+
+/* ==========================================================================
+   Base Dashboard Card
+   ========================================================================== */
 .dash-card {
   background: #FFFFFF;
   border-radius: 12px;
-  border: 1px solid rgba(109, 44, 249, 0.12);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-  padding: 14px 16px;
+  border: 1px solid #E8ECF4;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  padding: 13px 16px;
+  display: flex;
+  flex-direction: column;
 }
 
 .dash-card-header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
+  gap: 8px;
   margin-bottom: 10px;
+}
+
+.dash-card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .dash-card-title {
   font-family: var(--font-heading);
   font-size: 0.8125rem;
   font-weight: 700;
-  color: var(--text-main);
+  color: #0F172A;
 }
 
-/* ==========================================================================
-   Section 1: Over View Container (Top 4 Stat Cards)
-   ========================================================================== */
-
-.overview-card-container {
-  background: #FFFFFF;
-  border-radius: 12px;
-  border: 1px solid rgba(109, 44, 249, 0.12);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-  padding: 12px 16px;
-}
-
-.overview-title {
-  font-family: var(--font-heading);
-  font-size: 0.875rem;
-  font-weight: 700;
-  color: var(--text-main);
-  margin-bottom: 10px;
-}
-
-.overview-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-}
-
-.overview-stat-box {
-  background: #F8F9FD;
-  border: 1px solid rgba(109, 44, 249, 0.1);
-  border-radius: 10px;
-  padding: 10px 12px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  position: relative;
-  transition: transform 0.18s ease, border-color 0.18s ease;
-}
-
-.overview-stat-box:hover {
-  transform: translateY(-2px);
-  border-color: rgba(109, 44, 249, 0.35);
-  box-shadow: 0 4px 12px rgba(109, 44, 249, 0.08);
-}
-
-.overview-stat-alert {
-  background: #FFF7F2;
-  border-color: rgba(255, 102, 51, 0.3);
-}
-
-.stat-icon-wrapper {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.stat-icon-mint {
-  background: rgba(16, 185, 129, 0.15);
-  color: #10B981;
-}
-
-.stat-icon-cyan {
-  background: rgba(6, 182, 212, 0.15);
-  color: #06B6D4;
-}
-
-.stat-icon-green {
-  background: rgba(109, 44, 249, 0.15);
-  color: #6D2CF9;
-}
-
-.stat-icon-peach {
-  background: rgba(255, 102, 51, 0.15);
-  color: #FF6633;
-}
-
-.overview-stat-info {
-  display: flex;
-  flex-direction: column;
-}
-
-.stat-big-number {
-  font-family: var(--font-heading);
-  font-size: 1.125rem;
-  font-weight: 800;
-  color: var(--text-main);
-  line-height: 1.15;
-}
-
-.stat-sub-label {
+.dash-card-subtitle {
   font-size: 0.6875rem;
-  color: var(--text-muted);
+  color: #64748B;
+  margin: 1px 0 0;
   font-weight: 500;
-  margin-top: 1px;
 }
 
-.stat-info-badge {
-  position: absolute;
-  bottom: 8px;
-  right: 10px;
-  color: #FF6633;
-  opacity: 0.7;
+.dash-header-icon {
+  color: #6D2CF9;
+  opacity: 0.8;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.dash-link-btn {
+  background: transparent;
+  border: none;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #6D2CF9;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+  transition: background 0.15s ease;
+}
+
+.dash-link-btn:hover {
+  background: rgba(109, 44, 249, 0.08);
 }
 
 /* ==========================================================================
-   Section 2: Middle & Bottom Content Grid
+   Middle Grid: Revenue Chart + Top Customers
    ========================================================================== */
-
-.dashboard-main-grid {
+.dash-middle-grid {
   display: grid;
-  grid-template-columns: 2.1fr 1fr;
-  gap: 14px;
+  grid-template-columns: 1.75fr 1fr;
+  gap: 12px;
+  align-items: stretch;
 }
 
-.grid-left-col {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.grid-left-top-row {
-  display: grid;
-  grid-template-columns: 0.9fr 1.3fr;
-  gap: 14px;
-}
-
-/* Card: No of Users / Reach */
-.user-reach-card {
-  display: flex;
-  flex-direction: column;
+.chart-card-wrapper {
   justify-content: space-between;
 }
 
-.reach-metric-box {
+.chart-header-row {
   display: flex;
-  flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
-  margin: 6px 0 2px;
-}
-
-.reach-icon-box {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: rgba(109, 44, 249, 0.1);
-  color: #6D2CF9;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.reach-big-metric {
-  font-family: var(--font-heading);
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: var(--text-main);
-  line-height: 1;
-}
-
-.reach-label {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  font-weight: 500;
-}
-
-/* Card: Donut Chart (Inventory Values / Service Distribution) */
-.donut-card-content {
-  display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  padding: 4px 0;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
 }
 
-.donut-svg-wrapper {
-  position: relative;
-  width: 110px;
-  height: 110px;
-  flex-shrink: 0;
+.chart-total-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: #6D2CF9;
+  background: #F3E8FF;
+  padding: 2px 8px;
+  border-radius: 999px;
 }
 
-.donut-legend {
+.chart-legend-group {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
 }
 
-.legend-item {
+.chart-legend-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-}
-
-.legend-color-box {
-  width: 11px;
-  height: 11px;
-  border-radius: 3px;
-  flex-shrink: 0;
-}
-
-.legend-text {
-  font-size: 0.75rem;
-  color: var(--text-secondary);
+  gap: 6px;
+  font-size: 0.72rem;
   font-weight: 600;
 }
 
-/* Card: Top 10 Stores / Top Customer Accounts */
+.chart-legend-item-paid { color: #059669; }
+.chart-legend-item-due { color: #D97706; }
+.chart-legend-item-overdue { color: #DC2626; }
+
+.chart-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.chart-legend-dot-paid { background: #10B981; }
+.chart-legend-dot-due { background: #F59E0B; }
+.chart-legend-dot-overdue { background: #EF4444; }
+
+.chart-svg-container {
+  width: 100%;
+  position: relative;
+}
+
+.dash-line-svg {
+  width: 100%;
+  height: auto;
+  max-height: 165px;
+  display: block;
+}
+
+/* Top Customers */
 .top-stores-card {
-  display: flex;
-  flex-direction: column;
+  justify-content: flex-start;
 }
 
 .stores-list {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin-top: 6px;
+  gap: 10px;
+  flex: 1;
 }
 
 .store-row {
-  display: grid;
-  grid-template-columns: 110px 1fr 45px;
+  width: 100%;
+  background: #F8FAFC;
+  border: 1px solid #EEF2F6;
+  border-radius: 10px;
+  padding: 9px 11px;
+  display: flex;
   align-items: center;
   gap: 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.store-row:hover {
+  border-color: rgba(109, 44, 249, 0.28);
+  background: #FAF8FF;
+}
+
+.store-rank {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #EDE9FE;
+  color: #6D2CF9;
+  font-size: 0.7rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.store-info-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.store-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .store-name {
-  font-size: 0.75rem;
-  color: var(--text-secondary);
-  font-weight: 500;
+  font-size: 0.78rem;
+  color: #1E293B;
+  font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .store-bar-track {
-  height: 9px;
-  background: #F1F3F9;
+  height: 6px;
+  background: #E2E8F0;
   border-radius: 999px;
   overflow: hidden;
 }
@@ -347,92 +364,186 @@
   height: 100%;
   background: linear-gradient(90deg, #6D2CF9 0%, #FF6633 100%);
   border-radius: 999px;
-  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .store-value {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  color: #FF6633;
-  text-align: right;
+  color: #0F172A;
   font-family: var(--font-mono);
+  flex-shrink: 0;
+}
+
+.stores-empty-state {
+  text-align: center;
+  padding: 28px 12px;
+  color: #94A3B8;
+  font-size: 0.8rem;
 }
 
 /* ==========================================================================
-   Section 3: Bottom Dual-Line Area Chart (Expense vs Profit / Revenue)
+   Bottom 3-Column Row: Donuts + Recent Activity
    ========================================================================== */
-
-.chart-card-wrapper {
-  display: flex;
-  flex-direction: column;
+.dash-bottom-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
 
-.chart-header-row {
+.donut-card-content {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 18px;
+  gap: 14px;
+  padding: 2px 0;
+  flex: 1;
 }
 
-.chart-subtitle-time {
-  font-size: 0.75rem;
-  color: var(--text-muted);
+.donut-svg-wrapper {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  flex-shrink: 0;
+}
+
+.donut-legend {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: #F8FAFC;
+}
+
+.legend-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-color-box {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.legend-text {
+  font-size: 0.7rem;
+  color: #475569;
   font-weight: 600;
 }
 
-.chart-svg-container {
-  width: 100%;
-  position: relative;
+.legend-count {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #0F172A;
+  font-variant-numeric: tabular-nums;
 }
 
-/* Floating Callout Badges on Chart */
-.chart-callout-pill {
-  position: absolute;
-  padding: 3px 8px;
-  border-radius: 4px;
-  font-size: 0.625rem;
+.legend-color-paid { background: #10B981; }
+.legend-color-due { background: #F59E0B; }
+.legend-color-overdue { background: #EF4444; }
+.legend-color-visible { background: #6D2CF9; }
+.legend-color-hidden { background: #CBD5E1; }
+
+/* Document Visibility Bar Chart */
+.docvis-total-pill {
+  font-size: 0.65rem;
   font-weight: 700;
+  color: #6D2CF9;
+  background: #F3E8FF;
+  padding: 2px 8px;
+  border-radius: 999px;
   white-space: nowrap;
-  pointer-events: none;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
 }
 
-.callout-expense {
-  background: #FF6633;
-  color: #FFFFFF;
+.docvis-chart-wrap {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: center;
 }
 
-.callout-profit {
-  background: #10B981;
-  color: #FFFFFF;
+.docvis-bar-svg {
+  width: 100%;
+  height: auto;
+  max-height: 140px;
+  display: block;
 }
 
-/* Responsive */
-@media (max-width: 1100px) {
-  .dashboard-main-grid {
-    grid-template-columns: 1fr;
-  }
-  .overview-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+/* Recent Activity List */
+.dash-activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
 }
 
-@media (max-width: 650px) {
-  .overview-grid {
-    grid-template-columns: 1fr;
-  }
-  .grid-left-top-row {
-    grid-template-columns: 1fr;
-  }
-  .dashboard-viewport {
-    padding: 16px;
-  }
+.dash-activity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.dash-activity-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.dash-activity-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6D2CF9;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.dash-activity-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.dash-activity-title {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #1E293B;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dash-activity-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 1px;
+  font-size: 0.64rem;
+  color: #64748B;
+}
+
+.dash-activity-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
 }
 
 /* ==========================================================================
-   Internal Notes Page Styles
+   Internal Notes Page Styles (preserved)
    ========================================================================== */
-
 .note-card {
   background: #FFFFFF;
   border: 1px solid var(--border);
@@ -482,26 +593,7 @@
 }
 
 /* ==========================================================================
-   Dashboard Responsive
-   ========================================================================== */
-@media (max-width: 1100px) {
-  .dashboard-main-grid { grid-template-columns: 1fr; }
-  .grid-left-top-row   { grid-template-columns: 1fr 1fr; }
-}
-@media (max-width: 768px) {
-  .dashboard-viewport  { padding: 12px 12px 24px; gap: 12px; }
-  .overview-grid       { grid-template-columns: repeat(2,1fr); gap: 8px; }
-  .grid-left-top-row   { grid-template-columns: 1fr; }
-  .store-row           { grid-template-columns: 100px 1fr 40px; }
-}
-@media (max-width: 480px) {
-  .overview-grid { grid-template-columns: 1fr 1fr; }
-  .store-row     { grid-template-columns: 80px 1fr 36px; }
-  .store-name    { font-size: 0.6875rem; }
-}
-
-/* ==========================================================================
-   Auth Loading Screen & Dashboard Chart/Legend Modifiers
+   Auth Loading Screen (preserved)
    ========================================================================== */
 .app-auth-loading {
   min-height: 100vh;
@@ -536,47 +628,40 @@
   }
 }
 
-.chart-legend-group {
-  display: flex;
-  gap: 14px;
-  align-items: center;
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1180px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dash-middle-grid {
+    grid-template-columns: 1fr;
+  }
+  .dash-bottom-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-.chart-legend-item {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 0.6875rem;
-  font-weight: 600;
+@media (max-width: 768px) {
+  .dashboard-viewport {
+    padding: 14px 14px 24px;
+    gap: 14px;
+  }
+  .dash-bottom-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
-.chart-legend-item-paid { color: #10B981; }
-.chart-legend-item-due { color: #F59E0B; }
-.chart-legend-item-overdue { color: #EF4444; }
-
-.chart-legend-line {
-  width: 10px;
-  height: 3px;
-  border-radius: 2px;
-  display: inline-block;
-}
-
-.chart-legend-line-paid { background: #10B981; }
-.chart-legend-line-due { background: #F59E0B; }
-.chart-legend-line-overdue { background: #EF4444; }
-
-.legend-color-paid { background: #10B981; }
-.legend-color-due { background: #F59E0B; }
-.legend-color-overdue { background: #EF4444; }
-.legend-color-visible { background: #6D2CF9; }
-.legend-color-hidden {
-  background: #E2E8F0;
-  border: 1px solid #CBD5E1;
-}
-
-.stores-empty-state {
-  text-align: center;
-  padding: 20px;
-  color: var(--text-muted);
-  font-size: 0.8125rem;
+@media (max-width: 520px) {
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+  .donut-card-content {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .donut-svg-wrapper {
+    margin: 0 auto;
+  }
 }

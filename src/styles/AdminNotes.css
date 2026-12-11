@@ -103,7 +103,7 @@
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   flex-wrap: nowrap;
   margin-bottom: 14px;
 }
@@ -117,7 +117,8 @@
 
 .notes-search-box {
   position: relative;
-  width: 160px;
+  width: 180px;
+  flex-shrink: 0;
 }
 
 .notes-search-icon {
@@ -466,7 +467,7 @@
 .admnotes-search-input,
 .form-select.admnotes-search-input,
 .form-input.admnotes-search-input {
-  width: 170px;
+  width: 100%;
   font-size: 0.75rem;
   padding: 5px 8px 5px 28px;
   height: 32px;

@@ -555,7 +555,7 @@ const AdminCompanyDetailsPage = () => {
                       Billing / Month
                     </div>
                     <div className="acd-billing-stat-amount">
-                      £{Number(company?.billingSummary?.monthlyAmount || 0).toFixed(2)}
+                      ₹{Number(company?.billingSummary?.monthlyAmount || 0).toFixed(2)}
                     </div>
                   </div>
                 </div>
@@ -606,80 +606,80 @@ const AdminCompanyDetailsPage = () => {
 
             {/* Assigned Contacts */}
             <div className="acd-assigned-contacts-block">
-        <div className="acd-card-header acd-card-header-compact">
-          <div className="acd-card-title">
-            <GradientIcon icon={Users} size={16} />
-            <span>Assigned Contacts ({contacts.filter(c => !c.isPrimaryContact).length})</span>
-          </div>
-          <button
-            type="button"
-            className="btn btn-primary btn-sm acd-btn-inline"
-            onClick={() => { setEditingContactTarget(null); setShowDetailsModal(true); }}
-          >
-            <PlusCircle size={13} />
-            <span>Add Contact</span>
-          </button>
-        </div>
+              <div className="acd-card-header acd-card-header-compact">
+                <div className="acd-card-title">
+                  <GradientIcon icon={Users} size={16} />
+                  <span>Assigned Contacts ({contacts.filter(c => !c.isPrimaryContact).length})</span>
+                </div>
+                <button
+                  type="button"
+                  className="btn btn-primary btn-sm acd-btn-inline"
+                  onClick={() => { setEditingContactTarget(null); setShowDetailsModal(true); }}
+                >
+                  <PlusCircle size={13} />
+                  <span>Add Contact</span>
+                </button>
+              </div>
 
-        {contacts.filter(c => !c.isPrimaryContact).length === 0 ? (
-          <div className="cd-empty-state">No contacts assigned to this company yet</div>
-        ) : (
-          <div className="table-responsive acd-table-wrap">
-            <table className="vopro-table-compact acd-table">
-              <thead>
-                <tr>
-                  <th className="acd-th-index">#</th>
-                  <th>Name</th>
-                  <th>Position</th>
-                  <th>Email</th>
-                  <th>Telephone</th>
-                  <th>Mobile</th>
-                  <th className="acd-th-actions">Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                {contacts.filter(c => !c.isPrimaryContact).map((c, idx) => (
-                  <tr
-                    key={c._id}
-                    className="acd-row-clickable"
-                    onClick={() => { setEditingContactTarget(c); setShowDetailsModal(true); }}
-                  >
-                    <td className="acd-td-index">{idx + 1}</td>
-                    <td className="capitalize-first acd-td-name">{c.name}</td>
-                    <td>
-                      {c.jobTitle
-                        ? <span className="acd-job-badge">{c.jobTitle}</span>
-                        : <span className="cd-empty">—</span>}
-                    </td>
-                    <td className="acd-td-text">{c.email}</td>
-                    <td className="acd-td-text">{c.phone || <span className="cd-empty">—</span>}</td>
-                    <td className="acd-td-text">{c.mobile || <span className="cd-empty">—</span>}</td>
-                    <td className="acd-td-right" onClick={(e) => e.stopPropagation()}>
-                      <div className="acd-contact-actions">
-                        <button
-                          type="button"
-                          className="btn btn-secondary btn-sm acd-contact-action-btn"
-                          title="Open / Edit Contact"
+              {contacts.filter(c => !c.isPrimaryContact).length === 0 ? (
+                <div className="cd-empty-state">No contacts assigned to this company yet</div>
+              ) : (
+                <div className="table-responsive acd-table-wrap">
+                  <table className="vopro-table-compact acd-table">
+                    <thead>
+                      <tr>
+                        <th className="acd-th-index">#</th>
+                        <th>Name</th>
+                        <th>Position</th>
+                        <th>Email</th>
+                        <th>Telephone</th>
+                        <th>Mobile</th>
+                        <th className="acd-th-actions">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {contacts.filter(c => !c.isPrimaryContact).map((c, idx) => (
+                        <tr
+                          key={c._id}
+                          className="acd-row-clickable"
                           onClick={() => { setEditingContactTarget(c); setShowDetailsModal(true); }}
                         >
-                          <Edit2 size={12} className="acd-icon-purple" />
-                        </button>
-                        <button
-                          type="button"
-                          className="btn btn-secondary btn-sm acd-contact-action-btn acd-contact-delete-btn"
-                          title="Delete Contact"
-                          onClick={() => setContactToDelete(c)}
-                        >
-                          <Trash2 size={12} className="acd-icon-danger" />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
+                          <td className="acd-td-index">{idx + 1}</td>
+                          <td className="capitalize-first acd-td-name">{c.name}</td>
+                          <td>
+                            {c.jobTitle
+                              ? <span className="acd-job-badge">{c.jobTitle}</span>
+                              : <span className="cd-empty">—</span>}
+                          </td>
+                          <td className="acd-td-text">{c.email}</td>
+                          <td className="acd-td-text">{c.phone || <span className="cd-empty">—</span>}</td>
+                          <td className="acd-td-text">{c.mobile || <span className="cd-empty">—</span>}</td>
+                          <td className="acd-td-right" onClick={(e) => e.stopPropagation()}>
+                            <div className="acd-contact-actions">
+                              <button
+                                type="button"
+                                className="btn btn-secondary btn-sm acd-contact-action-btn"
+                                title="Open / Edit Contact"
+                                onClick={() => { setEditingContactTarget(c); setShowDetailsModal(true); }}
+                              >
+                                <Edit2 size={12} className="acd-icon-purple" />
+                              </button>
+                              <button
+                                type="button"
+                                className="btn btn-secondary btn-sm acd-contact-action-btn acd-contact-delete-btn"
+                                title="Delete Contact"
+                                onClick={() => setContactToDelete(c)}
+                              >
+                                <Trash2 size={12} className="acd-icon-danger" />
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
             </div>
           </div>
         )}
@@ -1030,7 +1030,7 @@ const AdminCompanyDetailsPage = () => {
               <div className="modal-body">
                 <div className="modal-grid-2col">
                   <div className="form-group">
-                    <label className="form-label">Billing per Month (£)</label>
+                    <label className="form-label">Billing per Month (₹)</label>
                     <input
                       type="number"
                       min="0"

@@ -275,7 +275,7 @@ const AdminInvoiceEditModal = ({
 
                     <div className="form-group aim-mb-0">
                       <label className="form-label aim-item-label">
-                        Unit Price (£)
+                        Unit Price (₹)
                       </label>
                       <input
                         type="number"
@@ -313,15 +313,15 @@ const AdminInvoiceEditModal = ({
             <div className="line-items-summary-card aim-mt-16">
               <div className="line-items-summary-row">
                 <span>Subtotal</span>
-                <span>£{subtotal.toFixed(2)}</span>
+                <span>₹{subtotal.toFixed(2)}</span>
               </div>
               <div className="line-items-summary-row">
                 <span>GST (20%)</span>
-                <span>£{vat.toFixed(2)}</span>
+                <span>₹{vat.toFixed(2)}</span>
               </div>
               <div className="line-items-summary-row line-items-summary-total">
                 <span>Grand Total</span>
-                <span>£{grandTotal.toFixed(2)}</span>
+                <span>₹{grandTotal.toFixed(2)}</span>
               </div>
             </div>
           </div>
